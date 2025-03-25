@@ -7,7 +7,7 @@ export default function Feed() {
     <>
       <Header />
       <div className='p-4 pb-16'>
-        <h1 className='text-accent'>friend's activity</h1>
+        <h2 className='text-accent'>friend's activity</h2>
         <div>
           <Card
             username='analwra'
@@ -15,7 +15,8 @@ export default function Feed() {
             rating={4}
             albumImage='https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/c1/31/18/c131181b-ca3e-d945-16b2-48ea6bcd64d4/23UM1IM11868.rgb.jpg/600x600bb.jpg'
             albumTitle="1989 (Taylor's Version)"
-            albumSubtitle='Taylor Swift (2023)'
+            artist='Taylor Swift'
+            year={2023}
             reviewText='Amo a diva, mas ainda prefiro o Red'
             timeAgo='2 hours ago'
           />
@@ -25,7 +26,8 @@ export default function Feed() {
             rating={5}
             albumImage='https://upload.wikimedia.org/wikipedia/commons/7/7b/I_Am_Music_by_Playboi_Carti.jpg'
             albumTitle='MUSIC'
-            albumSubtitle='Playboi Carti (2025)'
+            artist='Playboi Carti'
+            year={2025}
             reviewText='Carti é diferenciado mesmo, tem como não.'
             timeAgo='1 day ago'
           />
@@ -35,7 +37,8 @@ export default function Feed() {
             rating={5}
             albumImage='https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/49/ab/fe/49abfef6-0cd9-aa1f-05c3-3eb85d3fe3f5/886445635843.jpg/600x600bb.jpg'
             albumTitle='Wish You Were Here'
-            albumSubtitle='Pink Floyd (1975)'
+            artist='Pink Floyd'
+            year={1975}
             reviewText='A psicotrópica e melancólica viagem pelo espaço-tempo. Um dos melhores álbuns de rock progressivo de todos os tempos.'
             timeAgo='3 days ago'
           />

@@ -1,6 +1,4 @@
 import '../../assets/index.css'
-
-import React from 'react';
 import { faStar } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
@@ -11,21 +9,13 @@ interface CardProps {
   rating: number;
   albumImage: string;
   albumTitle: string;
-  albumSubtitle: string;
+  artist: string;
+  year: number;
   reviewText: string;
   timeAgo: string;
 }
 
-const Card: React.FC<CardProps> = ({
-  username,
-  profileImage,
-  rating,
-  albumImage,
-  albumTitle,
-  albumSubtitle,
-  reviewText,
-  timeAgo,
-}) => {
+export default function Card({ username, profileImage, rating, albumImage, albumTitle, artist, year, reviewText, timeAgo }: CardProps) {
   return (
     <div className='mt-4 p-4 bg-background-secondary rounded-lg shadow-md space-y-4'>
       {/* profile card */}
@@ -48,7 +38,7 @@ const Card: React.FC<CardProps> = ({
         <img src={albumImage} alt={albumTitle} className='w-16' />
         <div>
           <h3>{albumTitle}</h3>
-          <p className='opacity-50 text-xs'>{albumSubtitle}</p>
+          <p className='opacity-50 text-xs'>{artist} ({year})</p>
         </div>
       </div>
       <div>
@@ -59,4 +49,3 @@ const Card: React.FC<CardProps> = ({
   )
 }
 
-export default Card;
