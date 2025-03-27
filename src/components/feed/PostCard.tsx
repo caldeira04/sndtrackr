@@ -4,6 +4,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 // Definindo a interface para os props
 interface CardProps {
+  id: string;
   username: string;
   profileImage: string;
   rating: number;
@@ -15,7 +16,7 @@ interface CardProps {
   timeAgo: string;
 }
 
-export default function Card({ username, profileImage, rating, albumImage, albumTitle, artist, year, reviewText, timeAgo }: CardProps) {
+export default function Card({ id, username, profileImage, rating, albumImage, albumTitle, artist, year, reviewText, timeAgo }: CardProps) {
   return (
     <div className='mt-4 p-4 bg-background-secondary rounded-lg shadow-md space-y-4'>
       {/* profile card */}
