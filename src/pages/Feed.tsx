@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom'
 import Footer from '../components/Footer'
 
 interface Post {
+  id: number
   rating: number
   albumImage: string
   albumTitle: string
@@ -13,33 +14,32 @@ interface Post {
   year: number
   reviewText: string
   timeAgo: string
-  user: User[]
-}
-
-interface User {
-  id: number
-  username: string
-  profileImage: string
-  posts: Post[]
+  user: {
+    id: number
+    username: string
+    profileImage: string
+  }
 }
 
 export default function Feed() {
   const [posts, setPosts] = useState<Post[]>([])
-  const [users, setUsers] = useState<User[]>([])
 
-  const fetchUsers = async () => {
+  const fetchFeed = async () => {
     try {
-      const response = await fetch('http://localhost:3001/users')
+      const response = await fetch('http://localhost:3001/feed')
       if (!response.ok) {
         throw new Error('Network response was not ok')
       }
-      const data = await response.json()
-      setUsers(data)
+      const data: Post[] = await response.json()
+      setPosts(data)
     } catch (error) {
-      console.error('Error fetching users:', error)
-      setUsers([])
+      console.error('Error fetching feed:', error)
     }
   }
+
+  useEffect(() => {
+    fetchFeed()
+  }, [])
 
   // Hardcoding data is becoming messy, will start working on the backend
 
@@ -53,13 +53,12 @@ export default function Feed() {
             <Link to={`/post/${post.id}`} key={post.id}>
               <Card
                 key={post.id}
-                id={post.id}
-                username={post.username}
-                profileImage={post.profileImage}
+                username={post.user.username}
+                profileImage={post.user.profileImage}
                 rating={post.rating}
                 albumImage={post.albumImage}
-                albumTitle={post.albumTitle}
-                artist={post.artist}
+                albumName={post.albumName}
+                artistName={post.artistName}
                 year={post.year}
                 reviewText={post.reviewText}
                 timeAgo={post.timeAgo}
