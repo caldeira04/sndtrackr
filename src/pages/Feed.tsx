@@ -1,9 +1,45 @@
 import '../assets/index.css'
 import Header from '../components/Header'
 import Card from '../components/feed/PostCard'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Footer from '../components/Footer'
+
+interface Post {
+  rating: number
+  albumImage: string
+  albumTitle: string
+  artist: string
+  year: number
+  reviewText: string
+  timeAgo: string
+  user: User[]
+}
+
+interface User {
+  id: number
+  username: string
+  profileImage: string
+  posts: Post[]
+}
+
 export default function Feed() {
+  const [posts, setPosts] = useState<Post[]>([])
+  const [users, setUsers] = useState<User[]>([])
+
+  const fetchUsers = async () => {
+    try {
+      const response = await fetch('http://localhost:3001/users')
+      if (!response.ok) {
+        throw new Error('Network response was not ok')
+      }
+      const data = await response.json()
+      setUsers(data)
+    } catch (error) {
+      console.error('Error fetching users:', error)
+      setUsers([])
+    }
+  }
 
   // Hardcoding data is becoming messy, will start working on the backend
 
