@@ -44,7 +44,6 @@ export default function Post() {
       const userData = await userResponse.json();
       setPost(data);
       setUser(userData);
-      console.log(data)
     } catch (error) {
       console.error("Error fetching post:", error);
     }

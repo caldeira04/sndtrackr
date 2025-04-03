@@ -1,5 +1,5 @@
 interface ProfileProps {
-  id: string;
+  id: number;
   username: string;
   actualName: string;
   profileImage: string;
