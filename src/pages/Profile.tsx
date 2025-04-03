@@ -31,7 +31,7 @@ interface Post {
 
 export default function Profile() {
   const { username } = useParams()
-  const [user, setUser] = useState<User>({})
+  const [user, setUser] = useState<User>()
   const fetchUser = async () => {
     try {
       const response = await fetch(`http://localhost:3001/users?username=${username}`)
@@ -43,11 +43,18 @@ export default function Profile() {
       const postsResponse = await fetch(`http://localhost:3001/posts?userId=${userData.id}`)
       const postsData = await postsResponse.json()
       userData.posts = postsData
+      // order posts by createdAt
+      userData.posts.sort((a: Post, b: Post) => {
+        return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+      })
       const totalReviews = postsData.length
       const averageGrade =
         postsData.reduce((acc: number, post: Post) => acc + post.rating, 0) / totalReviews
       userData.totalReviews = totalReviews
       userData.averageGrade = averageGrade.toFixed(1)
+      userData.followers = userData.followers || 0
+      userData.following = userData.following || 0
+
       setUser(userData)
     } catch (error) {
       console.error('Error fetching user:', error)

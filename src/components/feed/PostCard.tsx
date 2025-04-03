@@ -42,10 +42,13 @@ export default function Card({ username, profileImage, rating, albumImage, album
         </div>
 
       ) : (
-        <div>
-          {[...Array(5)].map((_, index) => (
-            <FontAwesomeIcon key={index} icon={faStar} className={index < rating ? 'text-accent' : 'text-main'} />
-          ))}
+        <div className='flex items-center justify-between'>
+          <div>
+            {[...Array(5)].map((_, index) => (
+              <FontAwesomeIcon key={index} icon={faStar} className={index < rating ? 'text-accent' : 'text-main'} />
+            ))}
+          </div>
+          <p className='opacity-50 text-xs'>{timeAgo}</p>
         </div>
       )
       }
