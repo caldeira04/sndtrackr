@@ -5,7 +5,7 @@ import PlayBtn from './playBtn'
 
 export default function Footer() {
   const navItems = [
-    { path: '/', icon: faNewspaper },
+    { path: '/feed', icon: faNewspaper },
     { path: '/explore', icon: faCompass },
     { path: '/log', component: PlayBtn, isPlayButton: true },
     { path: '/messages', icon: faEnvelope },
