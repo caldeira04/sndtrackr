@@ -3,7 +3,6 @@ interface CardProps {
   artist: string;
   album: string;
   year: number;
-  genre: string;
   albumCover: string;
 }
 
@@ -15,7 +14,6 @@ export default function Card({ artist, album, year, genre, albumCover }: CardPro
         <div className='flex flex-col justify-between w-full p-4'>
           <p className='opacity-50 text-xs'>{artist} ({year})</p>
           <h3>{album}</h3>
-          <p>{genre}</p>
         </div>
       </div>
     </div>
