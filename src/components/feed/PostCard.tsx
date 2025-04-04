@@ -4,35 +4,54 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 // Definindo a interface para os props
 interface CardProps {
-  username: string;
-  profileImage: string;
+  id: number
+  username?: string;
+  profileImage?: string;
   rating: number;
   albumImage: string;
   albumName: string;
   artistName: string;
   year: number;
   reviewText: string;
-  timeAgo: string;
+  createdAt: string;
 }
 
-export default function Card({ username, profileImage, rating, albumImage, albumName, artistName, year, reviewText, timeAgo }: CardProps) {
+export default function Card({ username, profileImage, rating, albumImage, albumName, artistName, year, reviewText, createdAt }: CardProps) {
+  const timeAgo = new Date(createdAt).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric'
+  })
   return (
     <div className='mt-4 p-4 bg-background-secondary rounded-lg shadow-md space-y-4'>
       {/* profile card */}
-      <div className='flex items-center space-x-4'>
-        <img src={profileImage} alt={username} className='w-12 rounded-full' />
-        <div className='flex items-center justify-between w-full'>
-          <div>
-            <h2>{username}</h2>
+      {username && profileImage ? (
+        <div className='flex items-center space-x-4'>
+          <img src={profileImage} alt={username} className='w-12 rounded-full' />
+          <div className='flex items-center justify-between w-full'>
             <div>
-              {[...Array(5)].map((_, index) => (
-                <FontAwesomeIcon key={index} icon={faStar} className={index < rating ? 'text-accent' : 'text-main'} />
-              ))}
+              <h2>{username}</h2>
+              <div>
+                {[...Array(5)].map((_, index) => (
+                  <FontAwesomeIcon key={index} icon={faStar} className={index < rating ? 'text-accent' : 'text-main'} />
+                ))}
+              </div>
             </div>
+            <p className='opacity-50 text-xs'>{timeAgo}</p>
+          </div>
+        </div>
+
+      ) : (
+        <div className='flex items-center justify-between'>
+          <div>
+            {[...Array(5)].map((_, index) => (
+              <FontAwesomeIcon key={index} icon={faStar} className={index < rating ? 'text-accent' : 'text-main'} />
+            ))}
           </div>
           <p className='opacity-50 text-xs'>{timeAgo}</p>
         </div>
-      </div>
+      )
+      }
       {/* album card */}
       <div className='flex items-center space-x-4'>
         <img src={albumImage} alt={albumName} className='w-16' />
