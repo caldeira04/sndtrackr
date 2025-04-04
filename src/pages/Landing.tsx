@@ -6,7 +6,7 @@ export default function Landing() {
   const [signUpUsername, setSignUpUsername] = useState("");
   const [signUpActualName, setSignUpActualName] = useState("");
   const [signUpEmail, setSignUpEmail] = useState("");
-  const [signUpProfileImage, setSignUpProfileImage] = useState("");
+  const [signUpProfileImage, setSignUpProfileImage] = useState<File | null>(null);
   const [signUpPassword, setSignUpPassword] = useState("");
   const [loginUsername, setLoginUsername] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
@@ -34,7 +34,7 @@ export default function Landing() {
     setSignUpUsername("");
     setSignUpActualName("");
     setSignUpEmail("");
-    setSignUpProfileImage("");
+    setSignUpProfileImage(null);
     setSignUpPassword("");
     setError("");
   };
@@ -43,20 +43,18 @@ export default function Landing() {
     e.preventDefault();
     setError("");
 
-    const signUpData = {
-      username: signUpUsername,
-      actualName: signUpActualName,
-      email: signUpEmail,
-      profileImage: signUpProfileImage,
-      password: signUpPassword
-    };
+    const formData = new FormData();
+    formData.append('username', signUpUsername);
+    formData.append('actualName', signUpActualName);
+    formData.append('email', signUpEmail);
+    if (signUpProfileImage) formData.append('profileImage', signUpProfileImage)
 
     try {
       const response = await fetch('http://localhost:3001/register', {
         method: 'POST',
 
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(signUpData)
+        body: formData
       })
 
       if (!response.ok) {
@@ -133,7 +131,7 @@ export default function Landing() {
             <input required onChange={(e) => setSignUpUsername(e.target.value)} value={signUpUsername} type="text" placeholder="Username" className="mt-2 px-4 py-2 rounded-md" />
             <input required onChange={(e) => setSignUpActualName(e.target.value)} value={signUpActualName} type="text" placeholder="Actual Name" className="mt-2 px-4 py-2 rounded-md" />
             <input required onChange={(e) => setSignUpEmail(e.target.value)} value={signUpEmail} type="email" placeholder="Email" className="mt-2 px-4 py-2 rounded-md" />
-            <input required onChange={(e) => setSignUpProfileImage(e.target.value)} value={signUpProfileImage} type="text" placeholder="Profile Image URL" className="mt-2 px-4 py-2 rounded-md" />
+            <input required onChange={(e) => setSignUpProfileImage(e.target.files?.[0] || null)} type="file" accept="image/*" placeholder="Profile Image URL" className="mt-2 px-4 py-2 rounded-md" />
             <input required onChange={(e) => setSignUpPassword(e.target.value)} value={signUpPassword} type="password" placeholder="Password" className="mt-2 px-4 py-2 rounded-md" />
             {error && <p className="text-red-500">{error}</p>}
             <div className="flex w-full justify-between mt-4">
