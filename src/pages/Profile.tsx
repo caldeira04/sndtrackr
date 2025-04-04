@@ -72,7 +72,7 @@ export default function Profile() {
         id={user?.id}
         username={user?.username}
         actualName={user?.actualName}
-        profileImage={user?.profileImage}
+        profileImage={`http://localhost:3001${user?.profileImage}`}
         following={user?.following}
         followers={user?.followers}
         totalReviews={user?.totalReviews}

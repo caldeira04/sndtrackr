@@ -47,13 +47,12 @@ export default function Landing() {
     formData.append('username', signUpUsername);
     formData.append('actualName', signUpActualName);
     formData.append('email', signUpEmail);
+    formData.append('password', signUpPassword);
     if (signUpProfileImage) formData.append('profileImage', signUpProfileImage)
 
     try {
       const response = await fetch('http://localhost:3001/register', {
         method: 'POST',
-
-        headers: { 'Content-Type': 'application/json' },
         body: formData
       })
 

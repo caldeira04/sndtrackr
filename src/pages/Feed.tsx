@@ -13,7 +13,7 @@ interface Post {
   artist: string
   year: number
   reviewText: string
-  timeAgo: string
+  createdAt: string
   user: {
     id: number
     username: string
@@ -23,6 +23,11 @@ interface Post {
 
 export default function Feed() {
   const [posts, setPosts] = useState<Post[]>([])
+  const timeAgo = new Date().toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric'
+  })
 
   const fetchFeed = async () => {
     try {
@@ -61,7 +66,7 @@ export default function Feed() {
                 artistName={post.artistName}
                 year={post.year}
                 reviewText={post.reviewText}
-                timeAgo={post.timeAgo}
+                createdAt={timeAgo}
               />
             </Link>
           ))}
