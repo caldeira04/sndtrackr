@@ -3,20 +3,112 @@ import { useState } from "react";
 export default function Landing() {
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
   const [isSignUpModalOpen, setIsSignUpModalOpen] = useState(false);
+  const [signUpUsername, setSignUpUsername] = useState("");
+  const [signUpActualName, setSignUpActualName] = useState("");
+  const [signUpEmail, setSignUpEmail] = useState("");
+  const [signUpProfileImage, setSignUpProfileImage] = useState("");
+  const [signUpPassword, setSignUpPassword] = useState("");
+  const [loginUsername, setLoginUsername] = useState("");
+  const [loginPassword, setLoginPassword] = useState("");
+
+  const [error, setError] = useState("");
+
 
   const handleLoginModalOpen = () => {
     setIsLoginModalOpen(true);
+    setError("");
   };
   const handleLoginModalClose = () => {
     setIsLoginModalOpen(false);
+    setLoginUsername("");
+    setLoginPassword("");
+    setError("");
   };
 
   const handleSignUpModalOpen = () => {
     setIsSignUpModalOpen(true);
+    setError("");
   };
   const handleSignUpModalClose = () => {
     setIsSignUpModalOpen(false);
+    setSignUpUsername("");
+    setSignUpActualName("");
+    setSignUpEmail("");
+    setSignUpProfileImage("");
+    setSignUpPassword("");
+    setError("");
   };
+
+  const handleSignUpSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+
+    const signUpData = {
+      username: signUpUsername,
+      actualName: signUpActualName,
+      email: signUpEmail,
+      profileImage: signUpProfileImage,
+      password: signUpPassword
+    };
+
+    try {
+      const response = await fetch('http://localhost:3001/register', {
+        method: 'POST',
+
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(signUpData)
+      })
+
+      if (!response.ok) {
+        const data = await response.json();
+        setError(data.message);
+      }
+
+      if (!signUpUsername || !signUpActualName || !signUpEmail || !signUpProfileImage || !signUpPassword) {
+        setError("Please fill in all fields.");
+        return;
+      }
+
+      const { token, user } = await response.json();
+      localStorage.setItem('token', token);
+      localStorage.setItem('user', JSON.stringify(user));
+      handleSignUpModalClose();
+      window.location.href = '/feed';
+    } catch (error) {
+      console.error('Error:', error);
+    }
+  }
+
+  const handleLoginSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+
+    const loginData = {
+      username: loginUsername,
+      password: loginPassword
+    };
+
+    try {
+      const response = await fetch('http://localhost:3001/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(loginData)
+      });
+
+      if (!response.ok) {
+        const data = await response.json();
+        setError(data.message);
+      }
+
+      const { token, user } = await response.json();
+      localStorage.setItem('token', token);
+      localStorage.setItem('user', JSON.stringify(user));
+      handleLoginModalClose();
+      window.location.href = '/feed';
+    } catch (error) {
+      console.error('Error:', error);
+    }
+  }
 
   return (
     <>
@@ -37,10 +129,13 @@ export default function Landing() {
       {isSignUpModalOpen && (
         <div className="fixed inset-0 flex flex-col items-center justify-center bg-black bg-opacity-50">
           <h2 className="text-xl text-accent">sign up</h2>
-          <form className="w-2/3 p-4 flex flex-col items-center justify-center">
-            <input type="text" placeholder="Username" className="mt-2 px-4 py-2 rounded-md" />
-            <input type="email" placeholder="Email" className="mt-2 px-4 py-2 rounded-md" />
-            <input type="password" placeholder="Password" className="mt-2 px-4 py-2 rounded-md" />
+          <form onSubmit={handleSignUpSubmit} className="w-2/3 p-4 flex flex-col items-center justify-center">
+            <input required onChange={(e) => setSignUpUsername(e.target.value)} value={signUpUsername} type="text" placeholder="Username" className="mt-2 px-4 py-2 rounded-md" />
+            <input required onChange={(e) => setSignUpActualName(e.target.value)} value={signUpActualName} type="text" placeholder="Actual Name" className="mt-2 px-4 py-2 rounded-md" />
+            <input required onChange={(e) => setSignUpEmail(e.target.value)} value={signUpEmail} type="email" placeholder="Email" className="mt-2 px-4 py-2 rounded-md" />
+            <input required onChange={(e) => setSignUpProfileImage(e.target.value)} value={signUpProfileImage} type="text" placeholder="Profile Image URL" className="mt-2 px-4 py-2 rounded-md" />
+            <input required onChange={(e) => setSignUpPassword(e.target.value)} value={signUpPassword} type="password" placeholder="Password" className="mt-2 px-4 py-2 rounded-md" />
+            {error && <p className="text-red-500">{error}</p>}
             <div className="flex w-full justify-between mt-4">
               <button type="submit" className="bg-accent px-4 py-2 text-black rounded-md">Sign Up</button>
               <button type="button" onClick={handleSignUpModalClose}>
@@ -55,9 +150,10 @@ export default function Landing() {
       {isLoginModalOpen && (
         <div className="fixed inset-0 flex flex-col items-center justify-center bg-black bg-opacity-50">
           <h2 className="text-xl text-accent">log in</h2>
-          <form className="w-2/3 p-4 flex flex-col items-center justify-center">
-            <input type="text" placeholder="Username" className="mt-2 px-4 py-2 rounded-md" />
-            <input type="password" placeholder="Password" className="mt-2 px-4 py-2 rounded-md" />
+          <form onSubmit={handleLoginSubmit} className="w-2/3 p-4 flex flex-col items-center justify-center">
+            <input onChange={(e) => setLoginUsername(e.target.value)} value={loginUsername} type="text" placeholder="Username" className="mt-2 px-4 py-2 rounded-md" />
+            <input onChange={(e) => setLoginPassword(e.target.value)} value={loginPassword} type="password" placeholder="Password" className="mt-2 px-4 py-2 rounded-md" />
+            {error && <p className="text-red-500">{error}</p>}
             <div className="flex w-full justify-between mt-4">
               <button type="submit" className="bg-accent px-4 py-2 text-black rounded-md">Log In</button>
               <button type="button" onClick={handleLoginModalClose}>
