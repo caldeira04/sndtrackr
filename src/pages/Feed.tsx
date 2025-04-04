@@ -31,11 +31,15 @@ export default function Feed() {
 
   const fetchFeed = async () => {
     try {
-      const response = await fetch('http://localhost:3001/feed')
+      const response = await fetch('http://localhost:3001/feed', {
+        headers: {
+          'Authorization': `Bearer ${localStorage.getItem('token')}`,
+        }
+      })
       if (!response.ok) {
         throw new Error('Network response was not ok')
       }
-      const data: Post[] = await response.json()
+      const data = await response.json()
       setPosts(data)
     } catch (error) {
       console.error('Error fetching feed:', error)
