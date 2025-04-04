@@ -1,6 +1,6 @@
 import { useParams } from 'react-router-dom'
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import PostCard from '../components/feed/PostCard'
@@ -32,6 +32,8 @@ interface Post {
 export default function Profile() {
   const { username } = useParams()
   const [user, setUser] = useState<User>()
+  const navigate = useNavigate()
+
   const fetchUser = async () => {
     try {
       const response = await fetch(`http://localhost:3001/users?username=${username}`)
@@ -65,14 +67,26 @@ export default function Profile() {
     fetchUser()
   }, [username])
 
+  const handleLogout = () => {
+    localStorage.removeItem('user')
+    localStorage.removeItem('token')
+    navigate('/')
+  }
+
   return (
     <>
       <Header />
+      <button
+        className='cursor-pointer bg-black text-white border border-accent py-2 px-4 rounded'
+        onClick={handleLogout}
+      >
+        Logout
+      </button>
       <ProfileCard
         id={user?.id}
         username={user?.username}
         actualName={user?.actualName}
-        profileImage={user?.profileImage}
+        profileImage={`http://localhost:3001${user?.profileImage}`}
         following={user?.following}
         followers={user?.followers}
         totalReviews={user?.totalReviews}

@@ -63,14 +63,17 @@ export default function Log() {
       year: selectedAlbum.year,
       rating,
       reviewText,
-      userId: 1 // Replace with actual user ID
     }
+
+    const token = localStorage.getItem('token')
+    console.log('Token:', token)
 
     try {
       const response = await fetch('http://localhost:3001/posts', {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json'
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
         },
         body: JSON.stringify(reviewData)
       })
@@ -78,7 +81,6 @@ export default function Log() {
       if (!response.ok) throw new Error('Network response was not ok')
       const newPost = await response.json()
       console.log('New post created:', newPost)
-
       setIsModalOpen(false)
       setSelectedAlbum(null)
     } catch (error) {
@@ -89,8 +91,8 @@ export default function Log() {
   return (
     <>
       <Header />
-      <main className='flex flex-col items-center justify-center h-full text-white'>
-        <h1 className='text-4xl'>Log</h1>
+      <main className='flex flex-col h-full text-white'>
+        <h1 className='text-accent'>log a new album</h1>
         <input
           type='text'
           className='mt-4 py-1 px-4 rounded-lg bg-gray-800 text-white w-full'
