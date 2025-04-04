@@ -14,6 +14,11 @@ export default function Footer() {
     { path: '/messages', icon: faEnvelope },
     { path: `/profile/${username}`, icon: faUser },
   ]
+
+  if (!user.username) {
+    navItems[4].path = '/'
+  }
+
   return (
     <footer className='text-main text-xs fixed bottom-0 left-0 w-full h-20 justify-center items-center '>
       <div className='flex px-8 justify-between items-center h-full' style={{ background: 'linear-gradient(180deg, #000 0%, #002F2F 100%)' }}>
