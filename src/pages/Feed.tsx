@@ -22,6 +22,7 @@ interface Post {
 }
 
 export default function Feed() {
+  const DB_URL = 'https://532d-189-112-9-69.ngrok-free.app'
   const [posts, setPosts] = useState<Post[]>([])
   const timeAgo = new Date().toLocaleDateString('en-US', {
     year: 'numeric',
@@ -31,7 +32,7 @@ export default function Feed() {
 
   const fetchFeed = async () => {
     try {
-      const response = await fetch('http://localhost:3001/feed', {
+      const response = await fetch(`${DB_URL}/feed`, {
         headers: {
           'Authorization': `Bearer ${localStorage.getItem('token')}`,
         }
@@ -49,8 +50,6 @@ export default function Feed() {
   useEffect(() => {
     fetchFeed()
   }, [])
-
-  // Hardcoding data is becoming messy, will start working on the backend
 
   return (
     <>
