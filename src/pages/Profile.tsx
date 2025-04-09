@@ -170,6 +170,16 @@ export default function Profile() {
             </li>
           ))}
         </ul>
+        <h2 className='text-accent'>following</h2>
+        <ul>
+          {following.map(f => (
+            <li key={f.id} className='flex items-center'>
+              <Link to={`/profile/${f.username}`} className='ml-2 text-accent'>
+                {f.username}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
       <div>
         <h2 className='text-accent'>last reviews from this user</h2>
@@ -178,7 +188,6 @@ export default function Profile() {
             user.posts.map((post: Post) => (
               <Link to={`/post/${post.id}`} key={post.id}>
                 <PostCard
-                  id={post.id}
                   rating={post.rating}
                   albumImage={post.albumImage}
                   albumName={post.albumName}
