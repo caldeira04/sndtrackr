@@ -9,7 +9,7 @@ interface ProfileProps {
   averageGrade: number;
 }
 
-export default function ProfileCard({ id, username, actualName, profileImage, following, followers, totalReviews, averageGrade }: ProfileProps) {
+export default function ProfileCard({ username, actualName, profileImage, following, followers, totalReviews, averageGrade }: ProfileProps) {
   return (
     <>
       <div className='flex flex-col py-8 space-y-4'>

@@ -1,4 +1,4 @@
-import { StrictMode } from 'react'
+import { JSX, StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import Feed from './pages/Feed'
 import Explore from './pages/Explore'
