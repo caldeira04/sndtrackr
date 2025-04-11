@@ -43,6 +43,9 @@ export default function Profile() {
   const [following, setFollowing] = useState<FollowUser[]>([])
   const getLoggedInUserId = () => JSON.parse(localStorage.getItem('user') || '{}')?.id
   const [loggedInUserId, setLoggedInUserId] = useState(getLoggedInUserId())
+  const getLoggedInUser = () => JSON.parse(localStorage.getItem('user') || '{}')?.username
+  const [loggedInUser, setLoggedInUser] = useState(getLoggedInUser())
+
 
   const navigate = useNavigate()
 
@@ -89,6 +92,7 @@ export default function Profile() {
   }
 
   const handleFollow = async () => {
+    const loggedInUser = getLoggedInUser()
     try {
       const method = isFollowing ? 'DELETE' : 'POST'
       const response = await fetch(`http://localhost:3001/follow/${user?.id}`, {
@@ -100,7 +104,7 @@ export default function Profile() {
       setFollowers(prev =>
         isFollowing
           ? prev.filter(f => f.id !== loggedInUserId)
-          : [...prev, { id: loggedInUserId, username: 'Eu', profileImage: '' }]
+          : [...prev, { id: loggedInUserId, username: loggedInUser, profileImage: '' }]
       )
       setUser(prev => prev ? { ...prev, followers: isFollowing ? prev.followers - 1 : prev.followers + 1 } : prev)
     } catch (error) {
