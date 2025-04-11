@@ -1,22 +1,60 @@
 import Header from '../components/Header'
 import Footer from '../components/Footer'
-import Card from '../components/explore/Card'
+import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
 
 export default function Explore() {
+  const [users, setUsers] = useState([])
+  const [query, setQuery] = useState('')
+
+  const fetchUsers = async (searchQuery: string) => {
+    if (!searchQuery) {
+      setUsers([])
+      return
+    }
+    try {
+      const response = await fetch(`http://localhost:3001/users/${encodeURIComponent(searchQuery)}`)
+      if (!response.ok) {
+        throw new Error('Network response was not ok')
+      }
+      const data = await response.json()
+      setUsers(data)
+    } catch (error) {
+      console.error('Error fetching users:', error)
+      setUsers([])
+    }
+  }
+
+  useEffect(() => {
+    const delayDebounceFn = setTimeout(() => {
+      fetchUsers(query)
+    }, 250)
+    return () => clearTimeout(delayDebounceFn)
+  }, [query])
+
   return (
     <>
       <Header />
-      <main className='p-4 pb-16'>
-        <h2 className='text-accent'>explore</h2>
-        {/* for now, hardcoded, futurely, will work by tracking user's preferences */}
-        <p className='opacity-50 text-sm pt-4'>because you listened to "MUSIC"</p>
-        <Card
-          artist='Travis Scott'
-          album='ASTROWORLD'
-          year={2018}
-          albumCover='https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/30/66/90/306690d4-2a29-402e-e406-6b319ce7731a/886447227169.jpg/600x600bb.jpg'
+      <div>
+        <h1 className="text-3xl font-bold mb-4">Explore</h1>
+        <input
+          type="text"
+          placeholder="Search for users..."
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          className="border p-2 mb-4 w-full"
         />
-      </main>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {users.map((user: any) => (
+            <div key={user.id} className="border p-4 rounded shadow flex justify-around items-center gap-4">
+              <Link to={`/profile/${user.username}`} className="flex items-center gap-4">
+                <img src={`http://localhost:3001${user.profileImage}`} alt={user.username} className="h-8 w-8 object-cover rounded" />
+                <h2 className="text-xl font-semibold">{user.username}</h2>
+              </Link>
+            </div>
+          ))}
+        </div>
+      </div>
       <Footer />
     </>
   )
