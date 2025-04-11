@@ -44,8 +44,6 @@ export default function Profile() {
   const getLoggedInUserId = () => JSON.parse(localStorage.getItem('user') || '{}')?.id
   const [loggedInUserId, setLoggedInUserId] = useState(getLoggedInUserId())
   const getLoggedInUser = () => JSON.parse(localStorage.getItem('user') || '{}')?.username
-  const [loggedInUser, setLoggedInUser] = useState(getLoggedInUser())
-
 
   const navigate = useNavigate()
 
@@ -134,7 +132,7 @@ export default function Profile() {
     return () => window.removeEventListener('storage', handleStorageChange)
   }, [loggedInUserId])
 
-  if (!user) return <p className='text-center'>Loading...</p>
+  if (!user) return <p className='text-center'>Profile not found.</p>
 
   return (
     <>
@@ -146,7 +144,6 @@ export default function Profile() {
         Logout
       </button>
       <ProfileCard
-        id={user?.id}
         username={user?.username}
         actualName={user?.actualName}
         profileImage={`http://localhost:3001${user?.profileImage}`}
@@ -154,6 +151,8 @@ export default function Profile() {
         followers={user?.followers}
         totalReviews={user?.totalReviews}
         averageGrade={user?.averageGrade}
+        followersList={followers}
+        followingList={following}
       />
       {loggedInUserId !== user?.id && (
         <button
@@ -163,18 +162,6 @@ export default function Profile() {
           {isFollowing ? 'Unfollow' : 'Follow'}
         </button>
       )}
-      <div>
-        <h2 className='text-accent'>followers</h2>
-        <ul>
-          {followers.map(f => (
-            <li key={f.id} className='flex items-center'>
-              <Link to={`/profile/${f.username}`} className='ml-2 text-accent'>
-                {f.username}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
       <div>
         <h2 className='text-accent'>last reviews from this user</h2>
         <div className='p-4 pb-16'>
