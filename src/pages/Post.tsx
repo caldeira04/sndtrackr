@@ -13,17 +13,25 @@ interface Post {
   artistName: string;
   year: number;
   reviewText: string;
-  createdAt: string;
-  user: {
-    id: number;
-    username: string;
-    profileImage: string;
-  }
+  createdAt: Date;
+  user: User
+}
+
+interface User {
+  id: number;
+  username: string;
+  profileImage: string;
 }
 
 export default function Post() {
   const { id } = useParams();
-  const [post, setPost] = useState<Post | null>();
+  const [post, setPost] = useState<Post>();
+  const [user, setUser] = useState<any>({});
+  const timeAgo = new Date(post?.createdAt).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
 
   const fetchPost = async () => {
     try {
@@ -32,10 +40,12 @@ export default function Post() {
         throw new Error("Network response was not ok");
       }
       const data = await response.json();
+      const userResponse = await fetch(`http://localhost:3001/users/${data.userId}`);
+      const userData = await userResponse.json();
       setPost(data);
+      setUser(userData);
     } catch (error) {
       console.error("Error fetching post:", error);
-      setPost(null)
     }
   };
 
@@ -43,14 +53,7 @@ export default function Post() {
     fetchPost();
   }, [id]);
 
-  if (!post) return <p className="text-center">Loading...</p>;
-
-  const timeAgo = new Date(post?.createdAt).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
-
+  // jesus
   return (
     <>
       <Header />
@@ -58,9 +61,9 @@ export default function Post() {
         <div>
           {/* profile card */}
           <div className='flex items-center space-x-4'>
-            <img src={`http://localhost:3001${post.user.profileImage}`} alt={post.user.username} className='w-12 rounded-full' />
+            <img src={`http://localhost:3001${user?.profileImage}`} alt={user?.username} className='w-12 rounded-full' />
             <div className='flex items-center justify-between w-full'>
-              <h2>{post.user.username}</h2>
+              <h2>{user?.username}</h2>
               <p className="opacity-50 text-sm">{timeAgo}</p>
             </div>
           </div>

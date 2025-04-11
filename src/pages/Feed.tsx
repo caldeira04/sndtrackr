@@ -22,7 +22,7 @@ interface Post {
 }
 
 export default function Feed() {
-  const DB_URL = 'https://532d-189-112-9-69.ngrok-free.app'
+  const DB_URL = 'http://localhost:3001'
   const [posts, setPosts] = useState<Post[]>([])
   const timeAgo = new Date().toLocaleDateString('en-US', {
     year: 'numeric',
@@ -40,7 +40,7 @@ export default function Feed() {
       if (!response.ok) {
         throw new Error('Network response was not ok')
       }
-      const data = await response.json()
+      const data: Post[] = await response.json()
       setPosts(data)
     } catch (error) {
       console.error('Error fetching feed:', error)
