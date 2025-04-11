@@ -6,7 +6,7 @@ interface CardProps {
   albumCover: string;
 }
 
-export default function Card({ artist, album, year, albumCover }: CardProps) {
+export default function Card({ artist, album, year, genre, albumCover }: CardProps) {
   return (
     <div className='mt-4 bg-background-secondary rounded-lg shadow-md space-y-4'>
       <div className='flex items-center h-[7.5rem] rounded-r-lg'>

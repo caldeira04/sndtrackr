@@ -65,8 +65,8 @@ export default function Feed() {
                 profileImage={post.user.profileImage}
                 rating={post.rating}
                 albumImage={post.albumImage}
-                albumName={post.albumTitle}
-                artistName={post.artist}
+                albumName={post.albumName}
+                artistName={post.artistName}
                 year={post.year}
                 reviewText={post.reviewText}
                 createdAt={timeAgo}
