@@ -36,20 +36,25 @@ export default function Explore() {
     <>
       <Header />
       <div>
-        <h1 className="text-3xl font-bold mb-4">Explore</h1>
+        <h1 className="text-accent">search for other users</h1>
         <input
           type="text"
-          placeholder="Search for users..."
+          placeholder="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="border p-2 mb-4 w-full"
+          className="my-4 py-1 px-4 rounded-lg bg-gray-800 text-white w-full"
         />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {users.map((user: any) => (
-            <div key={user.id} className="border p-4 rounded shadow flex justify-around items-center gap-4">
-              <Link to={`/profile/${user.username}`} className="flex items-center gap-4">
-                <img src={`http://localhost:3001${user.profileImage}`} alt={user.username} className="h-8 w-8 object-cover rounded" />
-                <h2 className="text-xl font-semibold">{user.username}</h2>
+            <div key={user.id} className="border border-accent p-4 rounded shadow">
+              <Link to={`/profile/${user.username}`}>
+                <div className='flex w-full justify-between items-center gap-4'>
+                  <div className='flex items-center gap-4'>
+                    <img src={`http://localhost:3001${user.profileImage}`} alt={user.username} className="h-10 w-10 object-cover rounded" />
+                    <h2 className="text-xl font-semibold">{user.username}</h2>
+                  </div>
+                  <p className="text-gray-500">{user.posts.length} reviews</p>
+                </div>
               </Link>
             </div>
           ))}

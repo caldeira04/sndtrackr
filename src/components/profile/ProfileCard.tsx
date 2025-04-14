@@ -18,9 +18,10 @@ interface ProfileProps {
   averageGrade: number;
   followersList?: FollowUser[];
   followingList?: FollowUser[];
+  children: React.ReactNode;
 }
 
-export default function ProfileCard({ username, actualName, profileImage, following, followers, totalReviews, averageGrade, followersList, followingList }: ProfileProps) {
+export default function ProfileCard({ username, actualName, profileImage, following, followers, totalReviews, averageGrade, followersList, followingList, children }: ProfileProps) {
 
   const [modalType, setModalType] = useState<"followers" | "following" | null>(null);
   const openModal = (type: "followers" | "following") => { setModalType(type); };
@@ -28,20 +29,23 @@ export default function ProfileCard({ username, actualName, profileImage, follow
 
   return (
     <>
-      <div className='flex flex-col py-8 space-y-4'>
-        <h1 className='text-accent'>your profile</h1>
+      <h1 className='text-accent'>your profile</h1>
+      <div className='flex flex-col py-4 space-y-4'>
         <div className='flex flex-row items-center justify-center p-4 space-y-4'>
           <img src={profileImage} alt={username} className='w-24 rounded-full' />
           <div className="px-8">
             <h2 className='text-2xl'>{username}</h2>
             <h3 className='opacity-50'>(a.k.a. {actualName})</h3>
-            <p className="cursor-pointer" onClick={() => openModal('following')}>following: {following}</p>
-            <p className="cursor-pointer" onClick={() => openModal('followers')}>followers: {followers}</p>
+            <p>total reviews: {totalReviews}</p>
+            <p>average grading: {averageGrade}</p>
           </div>
         </div>
-        <div className="p-4 space-y-2 text-center">
-          <p>total reviews: {totalReviews}</p>
-          <p>average grading: {averageGrade}</p>
+        <div className="p-4 space-y-2 flex items-center justify-between">
+          <div>
+            <p className="cursor-pointer" onClick={() => openModal('followers')}>followers: {followers}</p>
+            <p className="cursor-pointer" onClick={() => openModal('following')}>following: {following}</p>
+          </div>
+          {children}
         </div>
       </div>
 
@@ -49,14 +53,14 @@ export default function ProfileCard({ username, actualName, profileImage, follow
       <Modal
         isOpen={modalType === 'followers'}
         onClose={closeModal}
-        title="Followers"
+        title="followers"
       >
         <ul>
           {followersList?.map(f => (
             <Link onClick={closeModal} to={`/profile/${f.username}`} className='ml-2 text-accent'>
-              <li key={f.id} className='flex items-center'>
+              <li key={f.id} className='flex items-center gap-4 border border-accent p-2 rounded-lg'>
                 <img src={`http://localhost:3001${f.profileImage}`} alt={f.username} className='w-8 h-8 rounded-full' />
-                {f.username}
+                <p>{f.username}</p>
               </li>
             </Link>
           ))}
@@ -68,16 +72,16 @@ export default function ProfileCard({ username, actualName, profileImage, follow
       <Modal
         isOpen={modalType === 'following'}
         onClose={closeModal}
-        title="Following"
+        title="following"
       >
         <ul>
           {followingList?.map(f => (
-            <li key={f.id} className='flex items-center'>
-              <img src={`http://localhost:3001${f.profileImage}`} alt={f.username} className='w-8 h-8 rounded-full' />
-              <Link onClick={closeModal} to={`/profile/${f.username}`} className='ml-2 text-accent'>
+            <Link onClick={closeModal} to={`/profile/${f.username}`} className='ml-2 text-accent'>
+              <li key={f.id} className='flex items-center gap-4 border border-accent p-2 rounded-lg'>
+                <img src={`http://localhost:3001${f.profileImage}`} alt={f.username} className='w-8 h-8 rounded-full' />
                 {f.username}
-              </Link>
-            </li>
+              </li>
+            </Link>
           ))}
         </ul>
       </Modal>

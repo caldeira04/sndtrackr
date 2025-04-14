@@ -9,8 +9,8 @@ interface Post {
   id: number
   rating: number
   albumImage: string
-  albumTitle: string
-  artist: string
+  albumName: string
+  artistName: string
   year: number
   reviewText: string
   createdAt: string
@@ -54,13 +54,13 @@ export default function Feed() {
   return (
     <>
       <Header />
-      <div className='p-4 pb-16'>
+      <div className='pb-16'>
         <h2 className='text-accent'>friend's activity</h2>
         <div>
           {posts.map((post) => (
             <Link to={`/post/${post.id}`} key={post.id}>
               <Card
-                key={post.id}
+                id={post.id}
                 username={post.user.username}
                 profileImage={post.user.profileImage}
                 rating={post.rating}

@@ -96,7 +96,7 @@ export default function Log() {
         <input
           type='text'
           className='mt-4 py-1 px-4 rounded-lg bg-gray-800 text-white w-full'
-          placeholder='Search...'
+          placeholder='search'
           value={query}
           onChange={(e) => setQuery(e.target.value)} />
       </main>
@@ -112,9 +112,15 @@ export default function Log() {
             />
           </div>
         ))
-      ) : (
-        <p className='mt-4'>No albums found</p>
-      )}
+      ) : query.length === 0 ?
+        (
+          <p className='mt-4'>search for an album</p>
+        )
+
+        :
+        (
+          <p className='mt-4'>no albums found</p>
+        )}
 
       {isModalOpen && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">

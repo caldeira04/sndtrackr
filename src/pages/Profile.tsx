@@ -65,7 +65,6 @@ export default function Profile() {
         throw new Error('User data invalid or missing id');
       }
 
-      console.log('Fetching posts for userId:', userData.id);
       const postsResponse = await fetch(`http://localhost:3001/posts?userId=${userData.id}`);
       if (!postsResponse.ok) {
         throw new Error('Failed to fetch posts');
@@ -150,12 +149,6 @@ export default function Profile() {
   return (
     <>
       <Header />
-      <button
-        className='cursor-pointer bg-black text-white border border-accent py-2 px-4 rounded'
-        onClick={handleLogout}
-      >
-        Logout
-      </button>
       <ProfileCard
         username={user?.username}
         actualName={user?.actualName}
@@ -166,15 +159,17 @@ export default function Profile() {
         averageGrade={user?.averageGrade}
         followersList={followers}
         followingList={following}
-      />
-      {loggedInUserId !== user?.id && (
-        <button
-          onClick={handleFollow}
-          className={`cursor-pointer bg-black text-white border border-accent py-2 px-4 rounded ${isFollowing ? 'bg-red-500' : 'bg-green-500'}`}
-        >
-          {isFollowing ? 'Unfollow' : 'Follow'}
-        </button>
-      )}
+      >
+        {loggedInUserId !== user?.id && (
+          <button
+            onClick={handleFollow}
+            className={`mb-4 cursor-pointer bg-black text-white border py-2 px-4 rounded ${isFollowing ? 'bg-red-500' : 'bg-green-500'}`}
+          >
+            {isFollowing ? 'Unfollow' : 'Follow'}
+          </button>
+        )}
+
+      </ProfileCard>
       <div>
         <h2 className='text-accent'>last reviews from this user</h2>
         <div className='p-4 pb-16'>
@@ -198,6 +193,12 @@ export default function Profile() {
           )}
         </div>
       </div>
+      <button
+        className='cursor-pointer bg-black text-white border border-accent py-2 px-4 rounded'
+        onClick={handleLogout}
+      >
+        Logout
+      </button>
       <Footer />
     </>
   )
