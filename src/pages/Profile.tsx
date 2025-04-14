@@ -49,45 +49,57 @@ export default function Profile() {
 
   const fetchUser = async () => {
     try {
-      const response = await fetch(`http://localhost:3001/users/${username}`)
-      if (!response.ok) {
-        throw new Error('Network response was not ok')
+      if (!username) {
+        console.error('No username provided');
+        setUser(null);
+        return;
       }
-      const userData = await response.json()
-      if (!userData) throw new Error('User not found')
 
-      const postsResponse = await fetch(`http://localhost:3001/posts?userId=${userData.id}`)
-      const postsData = await postsResponse.json()
-      userData.posts = postsData.sort((a: Post, b: Post) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-      const averageGrade = postsData.reduce((acc: number, post: Post) => acc + post.rating, 0) / postsData.length || 0
-      userData.totalReviews = postsData.length
-      userData.averageGrade = averageGrade.toFixed(1)
+      const response = await fetch(`http://localhost:3001/users/${username}`, { cache: 'no-store' });
+      if (!response.ok) {
+        throw new Error(`Network response was not ok: ${response.status}`);
+      }
+      const userData = await response.json();
 
-      const followersResponse = await fetch(`http://localhost:3001/followers/${userData.id}`)
-      const followingResponse = await fetch(`http://localhost:3001/following/${userData.id}`)
-      const followersList = await followersResponse.json()
-      const followingList = await followingResponse.json()
-      userData.followers = followersList.length
-      userData.following = followingList.length
-      setUser(userData)
-      setFollowers(followersList)
-      setFollowing(followingList)
+      if (!userData || !userData.id) {
+        throw new Error('User data invalid or missing id');
+      }
 
-      const token = localStorage.getItem('token')
+      const postsResponse = await fetch(`http://localhost:3001/posts?userId=${userData.id}`);
+      if (!postsResponse.ok) {
+        throw new Error('Failed to fetch posts');
+      }
+      const postsData = await postsResponse.json();
+      userData.posts = postsData.sort((a: Post, b: Post) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+      const averageGrade = postsData.reduce((acc: number, post: Post) => acc + post.rating, 0) / postsData.length || 0;
+      userData.totalReviews = postsData.length;
+      userData.averageGrade = averageGrade.toFixed(1);
+
+      const followersResponse = await fetch(`http://localhost:3001/followers/${userData.id}`);
+      const followingResponse = await fetch(`http://localhost:3001/following/${userData.id}`);
+      const followersList = await followersResponse.json();
+      const followingList = await followingResponse.json();
+      userData.followers = followersList.length;
+      userData.following = followingList.length;
+      setUser(userData);
+      setFollowers(followersList);
+      setFollowing(followingList);
+
+      const token = localStorage.getItem('token');
       if (token && loggedInUserId) {
         const followCheck = await fetch(`http://localhost:3001/followers/${userData.id}`, {
           headers: { 'Authorization': `Bearer ${token}` },
-        })
-        const followersData = await followCheck.json()
-        setIsFollowing(followersData.some((f: FollowUser) => f.id === loggedInUserId))
+        });
+        const followersData = await followCheck.json();
+        setIsFollowing(followersData.some((f: FollowUser) => f.id === loggedInUserId));
       } else {
-        setIsFollowing(false)
+        setIsFollowing(false);
       }
     } catch (error) {
-      console.error('Error fetching user:', error)
-      setUser(null)
+      console.error('Error fetching user:', error);
+      setUser(null);
     }
-  }
+  };
 
   const handleFollow = async () => {
     const loggedInUser = getLoggedInUser()
@@ -137,12 +149,6 @@ export default function Profile() {
   return (
     <>
       <Header />
-      <button
-        className='cursor-pointer bg-black text-white border border-accent py-2 px-4 rounded'
-        onClick={handleLogout}
-      >
-        Logout
-      </button>
       <ProfileCard
         username={user?.username}
         actualName={user?.actualName}
@@ -153,15 +159,25 @@ export default function Profile() {
         averageGrade={user?.averageGrade}
         followersList={followers}
         followingList={following}
-      />
-      {loggedInUserId !== user?.id && (
-        <button
-          onClick={handleFollow}
-          className={`cursor-pointer bg-black text-white border border-accent py-2 px-4 rounded ${isFollowing ? 'bg-red-500' : 'bg-green-500'}`}
-        >
-          {isFollowing ? 'Unfollow' : 'Follow'}
-        </button>
-      )}
+      >
+        {loggedInUserId !== user?.id && (
+          <button
+            onClick={handleFollow}
+            className={`cursor-pointer bg-black  border py-2 px-4 rounded ${isFollowing ? 'border border-accent text-accent' : 'font-bold text-white'}`}
+          >
+            {isFollowing ? 'unfollow' : 'follow'}
+          </button>
+        )}
+
+        {loggedInUserId === user?.id && (
+          <button
+            className='cursor-pointer bg-black text-white border border-accent py-2 px-4 rounded'
+            onClick={handleLogout}
+          >
+            logout
+          </button>
+        )}
+      </ProfileCard>
       <div>
         <h2 className='text-accent'>last reviews from this user</h2>
         <div className='p-4 pb-16'>
