@@ -7,7 +7,7 @@ export default function Messages() {
       <Header />
       <main className='flex flex-col h-full text-white'>
         <h1 className='text-accent'>messages</h1>
-        <p className='mt-4'>This is the messages page</p>
+        <p className='mt-4'>WIP</p>
       </main>
       <Footer />
     </>

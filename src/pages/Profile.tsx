@@ -163,12 +163,20 @@ export default function Profile() {
         {loggedInUserId !== user?.id && (
           <button
             onClick={handleFollow}
-            className={`mb-4 cursor-pointer bg-black text-white border py-2 px-4 rounded ${isFollowing ? 'bg-red-500' : 'bg-green-500'}`}
+            className={`cursor-pointer bg-black  border py-2 px-4 rounded ${isFollowing ? 'border border-accent text-accent' : 'font-bold text-white'}`}
           >
-            {isFollowing ? 'Unfollow' : 'Follow'}
+            {isFollowing ? 'unfollow' : 'follow'}
           </button>
         )}
 
+        {loggedInUserId === user?.id && (
+          <button
+            className='cursor-pointer bg-black text-white border border-accent py-2 px-4 rounded'
+            onClick={handleLogout}
+          >
+            logout
+          </button>
+        )}
       </ProfileCard>
       <div>
         <h2 className='text-accent'>last reviews from this user</h2>
@@ -193,12 +201,6 @@ export default function Profile() {
           )}
         </div>
       </div>
-      <button
-        className='cursor-pointer bg-black text-white border border-accent py-2 px-4 rounded'
-        onClick={handleLogout}
-      >
-        Logout
-      </button>
       <Footer />
     </>
   )

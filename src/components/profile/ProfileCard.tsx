@@ -31,21 +31,21 @@ export default function ProfileCard({ username, actualName, profileImage, follow
     <>
       <h1 className='text-accent'>your profile</h1>
       <div className='flex flex-col py-4 space-y-4'>
-        <div className='flex flex-row items-center justify-center p-4 space-y-4'>
+        <div className='flex flex-row items-center justify-center space-y-4'>
           <img src={profileImage} alt={username} className='w-24 rounded-full' />
           <div className="px-8">
             <h2 className='text-2xl'>{username}</h2>
-            <h3 className='opacity-50'>(a.k.a. {actualName})</h3>
+            <h3 className='text-sm opacity-50'>(a.k.a. {actualName})</h3>
             <p>total reviews: {totalReviews}</p>
             <p>average grading: {averageGrade}</p>
           </div>
         </div>
-        <div className="p-4 space-y-2 flex items-center justify-between">
+        <div className="space-y-2 flex items-center justify-between">
           <div>
             <p className="cursor-pointer" onClick={() => openModal('followers')}>followers: {followers}</p>
             <p className="cursor-pointer" onClick={() => openModal('following')}>following: {following}</p>
           </div>
-          {children}
+          <p>{children}</p>
         </div>
       </div>
 
