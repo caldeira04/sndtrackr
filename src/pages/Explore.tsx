@@ -13,7 +13,7 @@ export default function Explore() {
       return
     }
     try {
-      const response = await fetch(`http://localhost:3001/users/${encodeURIComponent(searchQuery)}`)
+      const response = await fetch(`http://localhost:3001/users/search/${encodeURIComponent(searchQuery)}`)
       if (!response.ok) {
         throw new Error('Network response was not ok')
       }
