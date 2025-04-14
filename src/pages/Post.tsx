@@ -13,7 +13,7 @@ interface Post {
   artistName: string;
   year: number;
   reviewText: string;
-  createdAt: Date;
+  createdAt: string;
   user: {
     id: number;
     username: string;
@@ -23,12 +23,7 @@ interface Post {
 
 export default function Post() {
   const { id } = useParams();
-  const [post, setPost] = useState<Post>();
-  const timeAgo: string = new Date(post?.createdAt).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
+  const [post, setPost] = useState<Post | undefined>(undefined);
 
   const fetchPost = async () => {
     try {
@@ -46,6 +41,14 @@ export default function Post() {
   useEffect(() => {
     fetchPost();
   }, [id]);
+
+  const timeAgo = post?.createdAt
+    ? new Date(post.createdAt).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    })
+    : "";
 
   return (
     <>
