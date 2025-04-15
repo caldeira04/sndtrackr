@@ -144,7 +144,7 @@ export default function Profile() {
     return () => window.removeEventListener('storage', handleStorageChange)
   }, [loggedInUserId])
 
-  if (!user) return <p className='text-center'>Profile not found.</p>
+  if (!user) return <p className='text-center'>Loading...</p>
 
   return (
     <>
