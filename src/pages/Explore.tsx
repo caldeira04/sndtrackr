@@ -13,7 +13,7 @@ export default function Explore() {
       return
     }
     try {
-      const response = await fetch(`https://backend-sndtrackr.vercel.app/${encodeURIComponent(searchQuery)}`)
+      const response = await fetch(`https://backend-sndtrackr.vercel.app/users/search/${encodeURIComponent(searchQuery)}`)
       if (!response.ok) {
         throw new Error('Network response was not ok')
       }
