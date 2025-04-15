@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function Landing() {
+export default function Register() {
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
   const [isSignUpModalOpen, setIsSignUpModalOpen] = useState(false);
   const [signUpUsername, setSignUpUsername] = useState("");
