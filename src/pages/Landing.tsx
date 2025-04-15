@@ -126,18 +126,20 @@ export default function Landing() {
         <div className="fixed inset-0 flex flex-col items-center justify-center bg-black bg-opacity-50">
           <h2 className="text-xl text-accent">sign up</h2>
           <form onSubmit={handleSignUpSubmit} className="w-2/3 p-4 flex flex-col items-center justify-center">
-            <input required onChange={(e) => setSignUpUsername(e.target.value)} value={signUpUsername} type="text" placeholder="Username" className="mt-2 px-4 py-2 rounded-md" />
-            <input required onChange={(e) => setSignUpActualName(e.target.value)} value={signUpActualName} type="text" placeholder="Actual Name" className="mt-2 px-4 py-2 rounded-md" />
-            <input required onChange={(e) => setSignUpEmail(e.target.value)} value={signUpEmail} type="email" placeholder="Email" className="mt-2 px-4 py-2 rounded-md" />
-            Select a profile image
-            <input required onChange={(e) => setSignUpProfileImage(e.target.files?.[0] || null)} type="file" accept="image/*" placeholder="Upload profile image" className="mt-2 px-4 py-2 rounded-md" />
-            <input required onChange={(e) => setSignUpPassword(e.target.value)} value={signUpPassword} type="password" placeholder="Password" className="mt-2 px-4 py-2 rounded-md" />
+            <input required onChange={(e) => setSignUpUsername(e.target.value)} value={signUpUsername} type="text" placeholder="username" className="mt-2 px-4 py-2 rounded-md border-b border-b-accent w-full" />
+            <input required onChange={(e) => setSignUpActualName(e.target.value)} value={signUpActualName} type="text" placeholder="actual name" className="mt-2 px-4 py-2 rounded-md border-b border-accent w-full" />
+            <input required onChange={(e) => setSignUpEmail(e.target.value)} value={signUpEmail} type="email" placeholder="email" className="mt-2 px-4 py-2 rounded-md border-b border-accent w-full" />
+            <div className="relative w-full">
+              <label htmlFor="profileImage" className="mt-2 text-gray-500 cursor-pointer px-4 py-2 rounded-md border-b border-b-accent flex self-start">
+                {signUpProfileImage ? signUpProfileImage.name : "upload profile image"}
+                <input id="profileImage" onChange={(e) => setSignUpProfileImage(e.target.files?.[0] || null)} type="file" accept="image/*" className="hidden" />
+              </label>
+            </div>
+            <input required onChange={(e) => setSignUpPassword(e.target.value)} value={signUpPassword} type="password" placeholder="password" className="mt-2 px-4 py-2 rounded-md border-b border-accent w-full" />
             {error && <p className="text-red-500">{error}</p>}
             <div className="flex w-full justify-between mt-4">
-              <button type="submit" className="bg-accent px-4 py-2 text-black rounded-md">Sign Up</button>
-              <button type="button" onClick={handleSignUpModalClose}>
-                Cancel
-              </button>
+              <button type="submit" className="bg-accent px-4 py-2 text-black rounded-md">sign up</button>
+              <button type="button" className="border border-white px-4 py-2 rounded-md" onClick={handleSignUpModalClose}>cancel</button>
             </div>
           </form>
         </div>
@@ -148,14 +150,12 @@ export default function Landing() {
         <div className="fixed inset-0 flex flex-col items-center justify-center bg-black bg-opacity-50">
           <h2 className="text-xl text-accent">log in</h2>
           <form onSubmit={handleLoginSubmit} className="w-2/3 p-4 flex flex-col items-center justify-center">
-            <input onChange={(e) => setLoginUsername(e.target.value)} value={loginUsername} type="text" placeholder="Username" className="mt-2 px-4 py-2 rounded-md" />
-            <input onChange={(e) => setLoginPassword(e.target.value)} value={loginPassword} type="password" placeholder="Password" className="mt-2 px-4 py-2 rounded-md" />
+            <input onChange={(e) => setLoginUsername(e.target.value)} value={loginUsername} type="text" placeholder="username" className="mt-2 px-4 py-2 rounded-md border-b border-accent w-full" />
+            <input onChange={(e) => setLoginPassword(e.target.value)} value={loginPassword} type="password" placeholder="password" className="mt-2 px-4 py-2 rounded-md border-b border-accent w-full" />
             {error && <p className="text-red-500">{error}</p>}
             <div className="flex w-full justify-between mt-4">
-              <button type="submit" className="bg-accent px-4 py-2 text-black rounded-md">Log In</button>
-              <button type="button" onClick={handleLoginModalClose}>
-                Cancel
-              </button>
+              <button type="submit" className="bg-accent px-4 py-2 text-black rounded-md">log in</button>
+              <button type="button" onClick={handleLoginModalClose}>cancel</button>
             </div>
           </form>
         </div>
