@@ -57,7 +57,7 @@ export default function Post() {
         <div>
           {/* profile card */}
           <div className='flex items-center space-x-4'>
-            <img src={`http://localhost:3001${post?.user?.profileImage}`} alt={post?.user?.username} className='w-12 rounded-full' />
+            <img src={post?.user?.profileImage} alt={post?.user?.username} className='w-12 rounded-full' />
             <div className='flex items-center justify-between w-full'>
               <h2>{post?.user?.username}</h2>
               <p className="opacity-50 text-sm">{timeAgo}</p>

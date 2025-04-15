@@ -152,7 +152,7 @@ export default function Profile() {
       <ProfileCard
         username={user?.username}
         actualName={user?.actualName}
-        profileImage={`http://localhost:3001${user?.profileImage}`}
+        profileImage={user?.profileImage}
         following={user?.following}
         followers={user?.followers}
         totalReviews={user?.totalReviews}
