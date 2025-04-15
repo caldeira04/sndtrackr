@@ -60,7 +60,7 @@ export default function Register() {
         setError(data.message);
       }
 
-      if (!signUpUsername || !signUpActualName || !signUpEmail || !signUpProfileImage || !signUpPassword) {
+      if (!signUpUsername || !signUpActualName || !signUpEmail || !signUpPassword) {
         setError("Please fill in all fields.");
         return;
       }
