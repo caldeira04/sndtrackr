@@ -22,7 +22,6 @@ interface Post {
 }
 
 export default function Feed() {
-  const DB_URL = 'http://localhost:3001'
   const [posts, setPosts] = useState<Post[]>([])
   const timeAgo = new Date().toLocaleDateString('en-US', {
     year: 'numeric',
@@ -32,7 +31,7 @@ export default function Feed() {
 
   const fetchFeed = async () => {
     try {
-      const response = await fetch(`${DB_URL}/feed`, {
+      const response = await fetch('https://backend-sndtrackr.vercel.app/feed', {
         headers: {
           'Authorization': `Bearer ${localStorage.getItem('token')}`,
         }

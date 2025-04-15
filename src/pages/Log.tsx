@@ -23,7 +23,7 @@ export default function Log() {
       return
     }
     try {
-      const response = await fetch(`http://localhost:3001/spotify-search/${encodeURIComponent(searchQuery)}`)
+      const response = await fetch(`https://backend-sndtrackr.vercel.app/spotify-search/${encodeURIComponent(searchQuery)}`)
       if (!response.ok) {
         throw new Error('Network response was not ok')
       }
@@ -69,7 +69,7 @@ export default function Log() {
     console.log('Token:', token)
 
     try {
-      const response = await fetch('http://localhost:3001/posts', {
+      const response = await fetch('https://backend-sndtrackr.vercel.app/posts', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

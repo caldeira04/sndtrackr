@@ -27,7 +27,7 @@ export default function Post() {
 
   const fetchPost = async () => {
     try {
-      const response = await fetch(`http://localhost:3001/posts/${id}`);
+      const response = await fetch(`https://backend-sndtrackr.vercel.app/posts/${id}`);
       if (!response.ok) {
         throw new Error("Network response was not ok");
       }
