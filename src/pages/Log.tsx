@@ -60,7 +60,7 @@ export default function Log() {
     if (!selectedAlbum) return
 
     const reviewData = {
-      // album harddata should be replaced with albumId for client-side loading, relieving server work
+      albumId: selectedAlbum.id,
       albumImage: selectedAlbum.images[0]?.url || '',
       albumName: selectedAlbum.name,
       artistName: selectedAlbum.artist,
