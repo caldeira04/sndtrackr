@@ -1,165 +1,66 @@
-import { useState } from "react";
+import { Link } from "react-router-dom";
 
-export default function Landing() {
-  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
-  const [isSignUpModalOpen, setIsSignUpModalOpen] = useState(false);
-  const [signUpUsername, setSignUpUsername] = useState("");
-  const [signUpActualName, setSignUpActualName] = useState("");
-  const [signUpEmail, setSignUpEmail] = useState("");
-  const [signUpProfileImage, setSignUpProfileImage] = useState<File | null>(null);
-  const [signUpPassword, setSignUpPassword] = useState("");
-  const [loginUsername, setLoginUsername] = useState("");
-  const [loginPassword, setLoginPassword] = useState("");
-
-  const [error, setError] = useState("");
-
-
-  const handleLoginModalOpen = () => {
-    setIsLoginModalOpen(true);
-    setError("");
-  };
-  const handleLoginModalClose = () => {
-    setIsLoginModalOpen(false);
-    setLoginUsername("");
-    setLoginPassword("");
-    setError("");
-  };
-
-  const handleSignUpModalOpen = () => {
-    setIsSignUpModalOpen(true); setError("");
-  };
-  const handleSignUpModalClose = () => {
-    setIsSignUpModalOpen(false);
-    setSignUpUsername("");
-    setSignUpActualName("");
-    setSignUpEmail("");
-    setSignUpProfileImage(null);
-    setSignUpPassword("");
-    setError("");
-  };
-
-  const handleSignUpSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError("");
-
-    const formData = new FormData();
-    formData.append('username', signUpUsername.trimEnd());
-    formData.append('actualName', signUpActualName.trimEnd());
-    formData.append('email', signUpEmail.trimEnd());
-    formData.append('password', signUpPassword);
-    if (signUpProfileImage) formData.append('profileImage', signUpProfileImage)
-
-    try {
-      const response = await fetch('https://backend-sndtrackr.vercel.app/register', {
-        method: 'POST',
-        body: formData
-      })
-
-      if (!response.ok) {
-        const data = await response.json();
-        setError(data.message);
-      }
-
-      if (!signUpUsername || !signUpActualName || !signUpEmail || !signUpProfileImage || !signUpPassword) {
-        setError("Please fill in all fields.");
-        return;
-      }
-
-      const { token, user } = await response.json();
-      localStorage.setItem('token', token);
-      localStorage.setItem('user', JSON.stringify(user));
-      handleSignUpModalClose();
-      window.location.href = '/feed';
-    } catch (error) {
-      console.error('Error:', error);
-    }
-  }
-
-  const handleLoginSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError("");
-
-    const loginData = {
-      username: loginUsername,
-      password: loginPassword
-    };
-
-    try {
-      const response = await fetch('https://backend-sndtrackr.vercel.app/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(loginData)
-      });
-
-      if (!response.ok) {
-        const data = await response.json();
-        setError(data.message);
-      }
-
-      const { token, user } = await response.json();
-      localStorage.setItem('token', token);
-      localStorage.setItem('user', JSON.stringify(user));
-      handleLoginModalClose();
-      window.location.href = '/feed';
-    } catch (error) {
-      console.error('Error:', error);
-    }
-  }
-
+export default function LandingPage() {
   return (
-    <>
-      <div className="flex flex-col items-center w-full justify-center h-screen">
-        <h1 className="text-4xl font-bold">sndtrackr</h1>
-        <h2 className="mt-4 text-lg">prononuced "soundtracker"</h2>
-        <p className="mt-2 text-lg">a social media for music lovers</p>
-        <button className="mt-4 w-1/2 bg-accent text-black px-4 py-2 rounded cursor-pointer" onClick={handleSignUpModalOpen}>
-          get started
-        </button>
-        <p className="mt-4 text-white">already have an account?</p>
-        <button className="mt-2 w-1/2 text-accent cursor-pointer" onClick={handleLoginModalOpen}>
-          log in
-        </button>
+    <div className="bg-black text-white min-h-screen flex flex-col items-center justify-center px-6 py-10">
+      <div className="max-w-4xl w-full">
+        <div className="text-center mb-16">
+          <h1 className="text-4xl font-bold mb-4">sndtrackr</h1>
+          <p className="text-lg mt-4">
+            pronounced "soundtracker"
+            <br />
+            a social media for music lovers
+          </p>
+          <div className="flex gap-4 justify-center mt-4">
+            <Link
+              to="/register"
+              className="w-1/2 bg-accent text-black px-4 py-2 rounded cursor-pointer"
+            >
+              get started
+            </Link>
+          </div>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-12 mb-16">
+          <div className="text-center md:text-left">
+            <h2 className="text-xl font-semibold mb-4">what is sndtrackr?</h2>
+            <p className="text-lg">
+              sndtrackr connects music lovers through reviews. log the albums you
+              hear, rate them, write your thoughts, and share with friends. it's
+              like letterboxd — but for albums.
+            </p>
+          </div>
+          
+          <div className="border border-accent rounded-md p-6">
+            <h2 className="text-xl text-accent mb-4">features:</h2>
+            <ul className="space-y-3">
+              <li className="flex items-center">
+                <span className="mr-2">🎵</span>
+                friend activity feed with latest reviews
+              </li>
+              <li className="flex items-center">
+                <span className="mr-2">📊</span>
+                profile with listening stats and ratings
+              </li>
+              <li className="flex items-center">
+                <span className="mr-2">🔍</span>
+                search albums via spotify integration
+              </li>
+              <li className="flex items-center">
+                <span className="mr-2">⭐</span>
+                detailed rating system with reviews
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
 
-      {/* sign up modal */}
-      {isSignUpModalOpen && (
-        <div className="fixed inset-0 flex flex-col items-center justify-center bg-black bg-opacity-50">
-          <h2 className="text-xl text-accent">sign up</h2>
-          <form onSubmit={handleSignUpSubmit} className="w-2/3 p-4 flex flex-col items-center justify-center">
-            <input required onChange={(e) => setSignUpUsername(e.target.value)} value={signUpUsername} type="text" placeholder="username" className="mt-2 px-4 py-2 rounded-md border-b border-b-accent w-full" />
-            <input required onChange={(e) => setSignUpActualName(e.target.value)} value={signUpActualName} type="text" placeholder="actual name" className="mt-2 px-4 py-2 rounded-md border-b border-accent w-full" />
-            <input required onChange={(e) => setSignUpEmail(e.target.value)} value={signUpEmail} type="email" placeholder="email" className="mt-2 px-4 py-2 rounded-md border-b border-accent w-full" />
-            <div className="relative w-full">
-              <label htmlFor="profileImage" className="mt-2 text-gray-500 cursor-pointer px-4 py-2 rounded-md border-b border-b-accent flex self-start">
-                {signUpProfileImage ? signUpProfileImage.name : "upload profile image"}
-                <input id="profileImage" onChange={(e) => setSignUpProfileImage(e.target.files?.[0] || null)} type="file" accept="image/*" className="hidden" />
-              </label>
-            </div>
-            <input required onChange={(e) => setSignUpPassword(e.target.value)} value={signUpPassword} type="password" placeholder="password" className="mt-2 px-4 py-2 rounded-md border-b border-accent w-full" />
-            {error && <p className="text-red-500">{error}</p>}
-            <div className="flex w-full justify-between mt-4">
-              <button type="submit" className="bg-accent px-4 py-2 text-black rounded-md">sign up</button>
-              <button type="button" className="border border-white px-4 py-2 rounded-md" onClick={handleSignUpModalClose}>cancel</button>
-            </div>
-          </form>
-        </div>
-      )}
-
-      {/* login modal */}
-      {isLoginModalOpen && (
-        <div className="fixed inset-0 flex flex-col items-center justify-center bg-black bg-opacity-50">
-          <h2 className="text-xl text-accent">log in</h2>
-          <form onSubmit={handleLoginSubmit} className="w-2/3 p-4 flex flex-col items-center justify-center">
-            <input onChange={(e) => setLoginUsername(e.target.value)} value={loginUsername} type="text" placeholder="username" className="mt-2 px-4 py-2 rounded-md border-b border-accent w-full" />
-            <input onChange={(e) => setLoginPassword(e.target.value)} value={loginPassword} type="password" placeholder="password" className="mt-2 px-4 py-2 rounded-md border-b border-accent w-full" />
-            {error && <p className="text-red-500">{error}</p>}
-            <div className="flex w-full justify-between mt-4">
-              <button type="submit" className="bg-accent px-4 py-2 text-black rounded-md">log in</button>
-              <button type="button" className="border px-4 py-2 border-white rounded-md" onClick={handleLoginModalClose}>cancel</button>
-            </div>
-          </form>
-        </div>
-      )}
-    </>
+      <footer className="mt-auto pt-10 text-sm text-gray-600">
+        beta 0.0.1 —{" "}
+        <Link to="/" className="text-accent hover:underline">
+          sndtrackr.vercel.app
+        </Link>
+      </footer>
+    </div>
   );
 }
