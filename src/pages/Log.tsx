@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faStar } from '@fortawesome/free-solid-svg-icons'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import Modal from '../components/Modal'
 import SearchCard from '../components/log/SearchCard'
 
 interface Album {
@@ -16,6 +19,7 @@ export default function Log() {
   const [query, setQuery] = useState('')
   const [selectedAlbum, setSelectedAlbum] = useState<Album | null>(null)
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const [rating, setRating] = useState<number | null>(null)
 
   const fetchAlbums = async (searchQuery: string) => {
     if (!searchQuery) {
@@ -112,59 +116,63 @@ export default function Log() {
             />
           </div>
         ))
-      ) : query.length === 0 ?
-        (
-          <p className='mt-4'>search for an album</p>
-        )
-
-        :
-        (
-          <p className='mt-4'>no albums found</p>
-        )}
+      ) : query.length === 0 ? (
+        <p className='mt-4'>search for an album</p>
+      ) : (
+        <p className='mt-4'>no albums found</p>
+      )}
 
       {isModalOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
-          <div className="bg-gray-900 p-6 rounded-lg text-white w-full max-w-md">
-            <h3 className="text-xl mb-4">Write a Review for {selectedAlbum?.name}</h3>
-            <form onSubmit={handleSubmitReview}>
-              <div className="mb-4">
-                <label className="block mb-1">Rating (1-5):</label>
-                <input
-                  type="number"
-                  name="rating"
-                  min="1"
-                  max="5"
-                  required
-                  className="w-full py-1 px-2 rounded bg-gray-800 text-white"
-                />
+        <Modal
+          onClose={() => setIsModalOpen(false)}
+          title={`Log new album`}
+          isOpen={isModalOpen}
+        >
+          <form onSubmit={handleSubmitReview} className='flex flex-col py-4'>
+            <div className='flex items-center gap-4'>
+              <img src={selectedAlbum?.images[0]?.url} alt={selectedAlbum?.name} className='h-32 w-32 object-cover rounded-lg mb-4' />
+              <div className='flex flex-col'>
+                <h2 className='text-white'>{selectedAlbum?.name}</h2>
+                <p className='text-gray-400'>{selectedAlbum?.artist}</p>
               </div>
-              <div className="mb-4">
-                <label className="block mb-1">Review:</label>
-                <textarea
-                  name="reviewText"
-                  required
-                  className="w-full py-1 px-2 rounded bg-gray-800 text-white"
-                  rows={4}
-                />
+            </div>
+            <div className='flex flex-col gap-2'>
+              <label htmlFor="rating" className='text-accent'>Rating:</label>
+              <div>
+                {[...Array(5)].map((_, index) => {
+                  const starValue = index + 1
+                  return (
+                    <label key={starValue} className='cursor-pointer'>
+                      <input
+                        type="radio"
+                        name="rating"
+                        value={starValue}
+                        className='hidden'
+                        onChange={() => setRating(starValue)}
+                        required
+                      />
+                      <FontAwesomeIcon
+                        icon={faStar}
+                        className={
+                          rating && starValue <= rating
+                            ? 'text-accent text-2xl'
+                            : 'text-gray-400 text-2xl'
+                        }
+                      />
+                    </label>
+                  )
+                })}
               </div>
-              <div className="flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setIsModalOpen(false)}
-                  className="py-1 px-4 rounded bg-gray-700 hover:bg-gray-600"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="py-1 px-4 rounded bg-accent hover:bg-opacity-80"
-                >
-                  Submit
-                </button>
+
+              <div className='flex flex-col gap-2'>
+                <label htmlFor="reviewText" className='text-accent'>Review:</label>
+                <textarea name="reviewText" required className='mb-4 py-1 px-2 rounded-lg bg-gray-800 text-white h-24'></textarea>
               </div>
-            </form>
-          </div>
-        </div>
+            </div>
+            <button type="submit" className='bg-accent text-black py-2 px-4 rounded-lg'>Submit</button>
+          </form>
+
+        </Modal>
       )}
 
       <Footer />
