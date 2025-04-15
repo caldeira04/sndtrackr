@@ -7,6 +7,7 @@ import Messages from './pages/Messages'
 import Profile from './pages/Profile'
 import Post from './pages/Post'
 import Register from './pages/Register'
+import Landing from './pages/Landing'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
@@ -18,6 +19,7 @@ createRoot(document.getElementById('root')!).render(
   <BrowserRouter>
     <StrictMode>
       <Routes>
+        <Route path='/' element={<Landing />} />
         <Route path='/register' element={<Register />} />
         <Route path='/feed' element={<ProtectedRoute><Feed /></ProtectedRoute>} />
         <Route path='/post/:id' element={<ProtectedRoute><Post /></ProtectedRoute>} />
