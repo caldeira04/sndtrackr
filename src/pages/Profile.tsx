@@ -5,6 +5,7 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 import PostCard from '../components/feed/PostCard'
 import ProfileCard from '../components/profile/ProfileCard'
+import Modal from '../components/Modal'
 
 interface User {
   id: number
@@ -44,6 +45,12 @@ export default function Profile() {
   const getLoggedInUserId = () => JSON.parse(localStorage.getItem('user') || '{}')?.id
   const [loggedInUserId, setLoggedInUserId] = useState(getLoggedInUserId())
   const getLoggedInUser = () => JSON.parse(localStorage.getItem('user') || '{}')?.username
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false)
+  const [editForm, setEditForm] = useState({
+    username: '',
+    actualName: '',
+    fileName: 'No file selected',
+  })
 
   const navigate = useNavigate()
 
@@ -129,6 +136,32 @@ export default function Profile() {
     navigate('/')
   }
 
+  const handleEditSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    const formData = new FormData(e.currentTarget as HTMLFormElement)
+
+    try {
+      const response = await fetch(`https://backend-sndtrackr.vercel.app/users/me`, {
+        method: 'PUT',
+        headers: {
+          'Authorization': `Bearer ${localStorage.getItem('token')}`,
+        },
+        body: formData,
+      })
+
+      if (!response.ok) {
+        const errorData = await response.json()
+        throw new Error(errorData.message || 'Failed to update profile')
+      }
+
+      const updatedUser = await response.json()
+      setUser(updatedUser)
+      setIsEditModalOpen(false)
+    } catch (error) {
+      console.error('Error updating profile:', error)
+    }
+  }
+
   useEffect(() => {
     fetchUser()
   }, [username, loggedInUserId])
@@ -172,14 +205,64 @@ export default function Profile() {
             )}
 
             {loggedInUserId === user?.id && (
-              <button
-                className='cursor-pointer bg-black text-white border border-accent py-2 px-4 rounded'
-                onClick={handleLogout}
-              >
-                logout
-              </button>
+              <div className='flex gap-2'>
+                <button
+                  className='cursor-pointer bg-black text-white border border-accent py-2 px-4 rounded'
+                  onClick={() => setIsEditModalOpen(true)}>
+                  edit profile
+                </button>
+                <button
+                  className='cursor-pointer bg-black text-white border border-accent py-2 px-4 rounded'
+                  onClick={handleLogout}
+                >
+                  logout
+                </button>
+              </div>
             )}
           </ProfileCard>
+          {isEditModalOpen && (
+            <Modal
+              onClose={() => setIsEditModalOpen(false)}
+              title='edit profile'
+              isOpen={isEditModalOpen}
+            >
+              <form onSubmit={handleEditSubmit} className='flex flex-col gap-4'>
+                <div className='flex flex-col'>
+                  <input
+                    onChange={(e) => setEditForm({ ...editForm, username: e.target.value })}
+                    value={editForm.username}
+                    type="text" placeholder="username"
+                    className="mt-2 px-4 py-2 rounded-md border-b border-b-accent w-full" />
+                  <input
+                    onChange={(e) => setEditForm({ ...editForm, actualName: e.target.value })} value={editForm.actualName}
+                    type="text"
+                    placeholder="actual name"
+                    className="mt-2 px-4 py-2 rounded-md border-b border-accent w-full" />
+                  <div className="relative w-full">
+                    <label
+                      htmlFor="profileImage"
+                      className="mt-2 text-gray-500 cursor-pointer px-4 py-2 rounded-md border-b border-b-accent flex self-start"
+                    >
+                      upload new profile image
+                      <input
+                        id="profileImage"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0]
+                          setEditForm({ ...editForm, fileName: file ? file.name : 'No file selected.' })
+                        }}
+                        type="file" accept="image/*" className="hidden" />
+                    </label>
+                  </div>
+                </div>
+                <button
+                  type='submit'
+                  className='cursor-pointer bg-black text-white border border-accent py-2 px-4 rounded'
+                >
+                  save changes
+                </button>
+              </form>
+            </Modal>
+          )}
           <div>
             <h2 className='text-accent'>last reviews from this user</h2>
             <div className='pb-16'>
