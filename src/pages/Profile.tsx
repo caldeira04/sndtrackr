@@ -51,7 +51,6 @@ export default function Profile() {
     actualName: '',
     fileName: 'No file selected',
   })
-  const [error, setError] = useState<string | null>(null)
 
   const navigate = useNavigate()
 
@@ -163,11 +162,9 @@ export default function Profile() {
 
       const updatedUser = await response.json()
       setUser(updatedUser)
-      setError(null)
       setIsEditModalOpen(false)
     } catch (error) {
       console.error('Error updating profile:', error)
-      setError(error.message || 'Failed to update profile')
     }
   }
 
@@ -279,7 +276,6 @@ export default function Profile() {
                   save changes
                 </button>
               </form>
-              {error && <p className='text-red-500 text-center'>{error}</p>}
             </Modal>
           )}
           <div>
