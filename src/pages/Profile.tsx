@@ -199,7 +199,7 @@ export default function Profile() {
                   </Link>
                 ))
               ) : (
-                <p className='text-center'>this user has no reviews yet</p>
+                <p className='text-center mt-4'>this user has no reviews yet</p>
               )}
             </div>
           </div>
