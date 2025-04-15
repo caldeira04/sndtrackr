@@ -154,8 +154,8 @@ export default function Register() {
             <input onChange={(e) => setLoginPassword(e.target.value)} value={loginPassword} type="password" placeholder="password" className="mt-2 px-4 py-2 rounded-md border-b border-accent w-full" />
             {error && <p className="text-red-500">{error}</p>}
             <div className="flex w-full justify-between mt-4">
-              <button type="submit" className="bg-accent px-4 py-2 text-black rounded-md">log in</button>
               <button type="button" className="border px-4 py-2 border-white rounded-md" onClick={handleLoginModalClose}>cancel</button>
+              <button type="submit" className="bg-accent px-4 py-2 text-black rounded-md">log in</button>
             </div>
           </form>
         </div>
