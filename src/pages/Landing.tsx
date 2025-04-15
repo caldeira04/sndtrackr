@@ -60,6 +60,7 @@ export default function LandingPage() {
         <Link to="/" className="text-accent hover:underline">
           sndtrackr.vercel.app
         </Link>
+        <p className="text-accent">Made with ❤ by <a className="hover: underline" href="https://github.com/caldeira04">Caldeira</a></p>
       </footer>
     </div>
   );
