@@ -51,6 +51,7 @@ export default function Profile() {
     actualName: '',
     fileName: 'No file selected',
   })
+  const [error, setError] = useState<string | null>(null)
 
   const navigate = useNavigate()
 
@@ -91,6 +92,12 @@ export default function Profile() {
       setUser(userData);
       setFollowers(followersList);
       setFollowing(followingList);
+
+      setEditForm({
+        username: userData.username,
+        actualName: userData.actualName,
+        fileName: 'No file selected',
+      });
 
       const token = localStorage.getItem('token');
       if (token && loggedInUserId) {
@@ -139,7 +146,7 @@ export default function Profile() {
   const handleEditSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     const formData = new FormData(e.currentTarget as HTMLFormElement)
-
+    console.log('Form data:', Object.fromEntries(formData))
     try {
       const response = await fetch(`https://backend-sndtrackr.vercel.app/users/me`, {
         method: 'PUT',
@@ -156,9 +163,11 @@ export default function Profile() {
 
       const updatedUser = await response.json()
       setUser(updatedUser)
+      setError(null)
       setIsEditModalOpen(false)
     } catch (error) {
       console.error('Error updating profile:', error)
+      setError(error.message || 'Failed to update profile')
     }
   }
 
@@ -232,12 +241,16 @@ export default function Profile() {
                     onChange={(e) => setEditForm({ ...editForm, username: e.target.value })}
                     value={editForm.username}
                     type="text" placeholder="username"
-                    className="mt-2 px-4 py-2 rounded-md border-b border-b-accent w-full" />
+                    className="mt-2 px-4 py-2 rounded-md border-b border-b-accent w-full"
+                    name="username"
+                  />
                   <input
                     onChange={(e) => setEditForm({ ...editForm, actualName: e.target.value })} value={editForm.actualName}
                     type="text"
                     placeholder="actual name"
-                    className="mt-2 px-4 py-2 rounded-md border-b border-accent w-full" />
+                    className="mt-2 px-4 py-2 rounded-md border-b border-accent w-full"
+                    name="actualName"
+                  />
                   <div className="relative w-full">
                     <label
                       htmlFor="profileImage"
@@ -250,7 +263,12 @@ export default function Profile() {
                           const file = e.target.files?.[0]
                           setEditForm({ ...editForm, fileName: file ? file.name : 'No file selected.' })
                         }}
-                        type="file" accept="image/*" className="hidden" />
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        name="profileImage"
+                      />
+
                     </label>
                   </div>
                 </div>
@@ -261,6 +279,7 @@ export default function Profile() {
                   save changes
                 </button>
               </form>
+              {error && <p className='text-red-500 text-center'>{error}</p>}
             </Modal>
           )}
           <div>
