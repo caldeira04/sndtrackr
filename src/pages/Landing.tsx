@@ -113,11 +113,11 @@ export default function Landing() {
         <h2 className="mt-4 text-lg">prononuced "soundtracker"</h2>
         <p className="mt-2 text-lg">a social media for music lovers</p>
         <button className="mt-4 w-1/2 bg-accent text-black px-4 py-2 rounded cursor-pointer" onClick={handleSignUpModalOpen}>
-          Get Started
+          get started
         </button>
         <p className="mt-4 text-white">already have an account?</p>
         <button className="mt-2 w-1/2 text-accent cursor-pointer" onClick={handleLoginModalOpen}>
-          Log In
+          log in
         </button>
       </div>
 
@@ -155,7 +155,7 @@ export default function Landing() {
             {error && <p className="text-red-500">{error}</p>}
             <div className="flex w-full justify-between mt-4">
               <button type="submit" className="bg-accent px-4 py-2 text-black rounded-md">log in</button>
-              <button type="button" onClick={handleLoginModalClose}>cancel</button>
+              <button type="button" className="border px-4 py-2 border-white rounded-md" onClick={handleLoginModalClose}>cancel</button>
             </div>
           </form>
         </div>
