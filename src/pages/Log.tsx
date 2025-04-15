@@ -125,7 +125,7 @@ export default function Log() {
       {isModalOpen && (
         <Modal
           onClose={() => setIsModalOpen(false)}
-          title={`Log new album`}
+          title={`log new album`}
           isOpen={isModalOpen}
         >
           <form onSubmit={handleSubmitReview} className='flex flex-col py-4'>
@@ -137,7 +137,7 @@ export default function Log() {
               </div>
             </div>
             <div className='flex flex-col gap-2'>
-              <label htmlFor="rating" className='text-accent'>Rating:</label>
+              <label htmlFor="rating" className='text-accent'>rating:</label>
               <div>
                 {[...Array(5)].map((_, index) => {
                   const starValue = index + 1
@@ -165,11 +165,11 @@ export default function Log() {
               </div>
 
               <div className='flex flex-col gap-2'>
-                <label htmlFor="reviewText" className='text-accent'>Review:</label>
+                <label htmlFor="reviewText" className='text-accent'>review:</label>
                 <textarea name="reviewText" required className='mb-4 py-1 px-2 rounded-lg bg-gray-800 text-white h-24'></textarea>
               </div>
             </div>
-            <button type="submit" className='bg-accent text-black py-2 px-4 rounded-lg'>Submit</button>
+            <button type="submit" className='bg-accent text-black py-2 px-4 rounded-lg'>submit</button>
           </form>
 
         </Modal>
