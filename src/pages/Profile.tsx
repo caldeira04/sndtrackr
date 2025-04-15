@@ -180,7 +180,7 @@ export default function Profile() {
       </ProfileCard>
       <div>
         <h2 className='text-accent'>last reviews from this user</h2>
-        <div className='p-4 pb-16'>
+        <div className='pb-16'>
           {user?.posts?.length > 0 ? (
             user.posts.map((post: Post) => (
               <Link to={`/post/${post.id}`} key={post.id}>

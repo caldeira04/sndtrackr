@@ -30,7 +30,7 @@ export default function ProfileCard({ username, actualName, profileImage, follow
   return (
     <>
       <h1 className='text-accent'>your profile</h1>
-      <div className='flex flex-col py-4 space-y-4'>
+      <div className='flex flex-col py-8 space-y-4'>
         <div className='flex flex-row items-center justify-center space-y-4'>
           <img src={profileImage} alt={username} className='w-24 rounded-full' />
           <div className="px-8">
