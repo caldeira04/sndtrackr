@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { Navigator, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -24,6 +24,8 @@ interface Post {
 export default function Post() {
   const { id } = useParams();
   const [post, setPost] = useState<Post | undefined>(undefined);
+  const getLoggedInUserId = () => JSON.parse(localStorage.getItem('user') || '{}')?.id
+  const loggedInUserId = getLoggedInUserId();
 
   const fetchPost = async () => {
     try {
@@ -50,10 +52,31 @@ export default function Post() {
     })
     : "";
 
+  const handleDelete = async () => {
+    if (!window.confirm("Are you sure you want to delete this review?")) {
+      return;
+    }
+    try {
+      const response = await fetch(`https://backend-sndtrackr.vercel.app/posts/${post?.id}`, {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+      if (!response.ok) {
+        throw new Error("Network response was not ok");
+      }
+      console.log("Post deleted successfully");
+      window.location.href = "/feed";
+    } catch (error) {
+      console.error("Error deleting post:", error);
+    }
+  }
+
   return (
     <>
       <Header />
-      <div>
+      <div className="w-full px-4 flex flex-col justify-between">
         <div>
           {/* profile card */}
           <div className='flex items-center space-x-4'>
@@ -78,6 +101,11 @@ export default function Post() {
             <p>{post?.reviewText}</p>
           </div>
         </div>
+        {loggedInUserId === post?.user.id && (
+          <button onClick={handleDelete} className="self-end bg-red-500 text-white px-4 py-2 rounded-md mt-4 cursor-pointer">
+            delete review
+          </button >
+        )}
       </div>
       <Footer />
     </>
