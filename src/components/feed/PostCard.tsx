@@ -27,7 +27,7 @@ export default function Card({ username, profileImage, rating, albumImage, album
       {/* profile card */}
       {username && profileImage ? (
         <div className='flex items-center space-x-4'>
-          <img src={`http://localhost:3001${profileImage}`} alt={username} className='w-12 rounded-full' />
+          <img src={profileImage} alt={username} className='w-12 rounded-full' />
           <div className='flex items-center justify-between w-full'>
             <div>
               <h2>{username}</h2>

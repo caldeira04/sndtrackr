@@ -59,7 +59,7 @@ export default function ProfileCard({ username, actualName, profileImage, follow
           {followersList?.map(f => (
             <Link onClick={closeModal} to={`/profile/${f.username}`} className='ml-2 text-accent'>
               <li key={f.id} className='flex items-center gap-4 border border-accent p-2 rounded-lg'>
-                <img src={`http://localhost:3001${f.profileImage}`} alt={f.username} className='w-8 h-8 rounded-full' />
+                <img src={f.profileImage} alt={f.username} className='w-8 h-8 rounded-full' />
                 <p>{f.username}</p>
               </li>
             </Link>
@@ -78,7 +78,7 @@ export default function ProfileCard({ username, actualName, profileImage, follow
           {followingList?.map(f => (
             <Link onClick={closeModal} to={`/profile/${f.username}`} className='ml-2 text-accent'>
               <li key={f.id} className='flex items-center gap-4 border border-accent p-2 rounded-lg'>
-                <img src={`http://localhost:3001${f.profileImage}`} alt={f.username} className='w-8 h-8 rounded-full' />
+                <img src={f.profileImage} alt={f.username} className='w-8 h-8 rounded-full' />
                 {f.username}
               </li>
             </Link>

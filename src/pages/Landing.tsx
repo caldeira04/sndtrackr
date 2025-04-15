@@ -51,7 +51,7 @@ export default function Landing() {
     if (signUpProfileImage) formData.append('profileImage', signUpProfileImage)
 
     try {
-      const response = await fetch('http://localhost:3001/register', {
+      const response = await fetch('https://backend-sndtrackr.vercel.app/register', {
         method: 'POST',
         body: formData
       })
@@ -86,7 +86,7 @@ export default function Landing() {
     };
 
     try {
-      const response = await fetch('http://localhost:3001/login', {
+      const response = await fetch('https://backend-sndtrackr.vercel.app/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(loginData)

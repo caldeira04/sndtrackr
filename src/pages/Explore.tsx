@@ -13,7 +13,7 @@ export default function Explore() {
       return
     }
     try {
-      const response = await fetch(`http://localhost:3001/users/search/${encodeURIComponent(searchQuery)}`)
+      const response = await fetch(`https://backend-sndtrackr.vercel.app/${encodeURIComponent(searchQuery)}`)
       if (!response.ok) {
         throw new Error('Network response was not ok')
       }
@@ -50,7 +50,7 @@ export default function Explore() {
               <Link to={`/profile/${user.username}`}>
                 <div className='flex w-full justify-between items-center gap-4'>
                   <div className='flex items-center gap-4'>
-                    <img src={`http://localhost:3001${user.profileImage}`} alt={user.username} className="h-10 w-10 object-cover rounded" />
+                    <img src={user.profileImage} alt={user.username} className="h-10 w-10 object-cover rounded" />
                     <h2 className="text-xl font-semibold">{user.username}</h2>
                   </div>
                   <p className="text-gray-500">{user.posts.length} reviews</p>
