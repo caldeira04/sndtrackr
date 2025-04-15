@@ -144,63 +144,67 @@ export default function Profile() {
     return () => window.removeEventListener('storage', handleStorageChange)
   }, [loggedInUserId])
 
-  if (!user) return <p className='text-center'>Loading...</p>
-
   return (
     <>
       <Header />
-      <ProfileCard
-        username={user?.username}
-        actualName={user?.actualName}
-        profileImage={user?.profileImage}
-        following={user?.following}
-        followers={user?.followers}
-        totalReviews={user?.totalReviews}
-        averageGrade={user?.averageGrade}
-        followersList={followers}
-        followingList={following}
-      >
-        {loggedInUserId !== user?.id && (
-          <button
-            onClick={handleFollow}
-            className={`cursor-pointer bg-black  border py-2 px-4 rounded ${isFollowing ? 'border border-accent text-accent' : 'font-bold text-white'}`}
+      {!user ? (
+        <p className='text-xl flex justify-center items-center'>Loading...</p>
+      ) :
+        <>
+          <ProfileCard
+            username={user?.username}
+            actualName={user?.actualName}
+            profileImage={user?.profileImage}
+            following={user?.following}
+            followers={user?.followers}
+            totalReviews={user?.totalReviews}
+            averageGrade={user?.averageGrade}
+            followersList={followers}
+            followingList={following}
           >
-            {isFollowing ? 'unfollow' : 'follow'}
-          </button>
-        )}
+            {loggedInUserId !== user?.id && (
+              <button
+                onClick={handleFollow}
+                className={`cursor-pointer bg-black  border py-2 px-4 rounded ${isFollowing ? 'border border-accent text-accent' : 'font-bold text-white'}`}
+              >
+                {isFollowing ? 'unfollow' : 'follow'}
+              </button>
+            )}
 
-        {loggedInUserId === user?.id && (
-          <button
-            className='cursor-pointer bg-black text-white border border-accent py-2 px-4 rounded'
-            onClick={handleLogout}
-          >
-            logout
-          </button>
-        )}
-      </ProfileCard>
-      <div>
-        <h2 className='text-accent'>last reviews from this user</h2>
-        <div className='pb-16'>
-          {user?.posts?.length > 0 ? (
-            user.posts.map((post: Post) => (
-              <Link to={`/post/${post.id}`} key={post.id}>
-                <PostCard
-                  id={post.id}
-                  rating={post.rating}
-                  albumImage={post.albumImage}
-                  albumName={post.albumName}
-                  artistName={post.artistName}
-                  year={post.year}
-                  reviewText={post.reviewText}
-                  createdAt={post.createdAt}
-                />
-              </Link>
-            ))
-          ) : (
-            <p className='text-center'>this user has no reviews yet</p>
-          )}
-        </div>
-      </div>
+            {loggedInUserId === user?.id && (
+              <button
+                className='cursor-pointer bg-black text-white border border-accent py-2 px-4 rounded'
+                onClick={handleLogout}
+              >
+                logout
+              </button>
+            )}
+          </ProfileCard>
+          <div>
+            <h2 className='text-accent'>last reviews from this user</h2>
+            <div className='pb-16'>
+              {user?.posts?.length > 0 ? (
+                user.posts.map((post: Post) => (
+                  <Link to={`/post/${post.id}`} key={post.id}>
+                    <PostCard
+                      id={post.id}
+                      rating={post.rating}
+                      albumImage={post.albumImage}
+                      albumName={post.albumName}
+                      artistName={post.artistName}
+                      year={post.year}
+                      reviewText={post.reviewText}
+                      createdAt={post.createdAt}
+                    />
+                  </Link>
+                ))
+              ) : (
+                <p className='text-center'>this user has no reviews yet</p>
+              )}
+            </div>
+          </div>
+        </>
+      }
       <Footer />
     </>
   )
