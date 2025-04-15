@@ -43,9 +43,9 @@ export default function Landing() {
     setError("");
 
     const formData = new FormData();
-    formData.append('username', signUpUsername);
-    formData.append('actualName', signUpActualName);
-    formData.append('email', signUpEmail);
+    formData.append('username', signUpUsername.trimEnd());
+    formData.append('actualName', signUpActualName.trimEnd());
+    formData.append('email', signUpEmail.trimEnd());
     formData.append('password', signUpPassword);
     if (signUpProfileImage) formData.append('profileImage', signUpProfileImage)
 
