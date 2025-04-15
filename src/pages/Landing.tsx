@@ -55,12 +55,14 @@ export default function LandingPage() {
         </div>
       </div>
 
-      <footer className="mt-auto pt-10 text-sm text-gray-600">
-        beta 0.0.1 —{" "}
-        <Link to="/" className="text-accent hover:underline">
-          sndtrackr.vercel.app
-        </Link>
-        <p className="text-accent">Made with ❤ by <a className="hover: underline" href="https://github.com/caldeira04">Caldeira</a></p>
+      <footer className="mt-auto pt-10 text-sm text-gray-600 flex flex-col items-center justify-center">
+        <div>
+          beta 0.0.1 —{" "}
+          <Link to="/" className="text-accent hover:underline">
+            sndtrackr.vercel.app
+          </Link>
+        </div>
+        <p className="text-accent">made with ❤ by <a className="hover: underline" href="https://github.com/caldeira04">caldeira</a></p>
       </footer>
     </div>
   );
