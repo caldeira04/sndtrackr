@@ -11,6 +11,8 @@ export default function Register() {
   const [loginUsername, setLoginUsername] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
 
+  const [isLoading, setIsLoading] = useState(false);
+
   const [error, setError] = useState("");
 
 
@@ -41,6 +43,13 @@ export default function Register() {
   const handleSignUpSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    setIsLoading(true);
+
+    if (!signUpUsername || !signUpActualName || !signUpEmail || !signUpPassword) {
+      setError("Please fill in all fields.");
+      setIsLoading(false);
+      return;
+    }
 
     const formData = new FormData();
     formData.append('username', signUpUsername.trimEnd());
@@ -58,10 +67,13 @@ export default function Register() {
       if (!response.ok) {
         const data = await response.json();
         setError(data.message);
+        setIsLoading(false);
+        return;
       }
 
       if (!signUpUsername || !signUpActualName || !signUpEmail || !signUpPassword) {
         setError("Please fill in all fields.");
+        setIsLoading(false);
         return;
       }
 
@@ -72,17 +84,24 @@ export default function Register() {
       window.location.href = '/feed';
     } catch (error) {
       console.error('Error:', error);
+      setIsLoading(false);
     }
   }
 
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
-
+    setIsLoading(true);
     const loginData = {
       username: loginUsername,
       password: loginPassword
     };
+
+    if (!loginUsername || !loginPassword) {
+      setError("Please fill in all fields.");
+      setIsLoading(false);
+      return;
+    }
 
     try {
       const response = await fetch('https://backend-sndtrackr.vercel.app/login', {
@@ -94,6 +113,8 @@ export default function Register() {
       if (!response.ok) {
         const data = await response.json();
         setError(data.message);
+        setIsLoading(false);
+        return;
       }
 
       const { token, user } = await response.json();
@@ -103,6 +124,7 @@ export default function Register() {
       window.location.href = '/feed';
     } catch (error) {
       console.error('Error:', error);
+      setIsLoading(false);
     }
   }
 
@@ -138,8 +160,8 @@ export default function Register() {
             <input required onChange={(e) => setSignUpPassword(e.target.value)} value={signUpPassword} type="password" placeholder="password" className="mt-2 px-4 py-2 rounded-md border-b border-accent w-full" />
             {error && <p className="text-red-500">{error}</p>}
             <div className="flex w-full justify-between mt-4">
-              <button type="button" className="border border-white px-4 py-2 rounded-md" onClick={handleSignUpModalClose}>cancel</button>
-              <button type="submit" className="bg-accent px-4 py-2 text-black rounded-md">sign up</button>
+              <button type="button" disabled={isLoading} className="border border-white px-4 py-2 rounded-md cursor-pointer" onClick={handleSignUpModalClose}>cancel</button>
+              <button type="submit" disabled={isLoading} className="bg-accent px-4 py-2 text-black rounded-md cursor-pointer">{isLoading ? "signing up..." : "sign up"}</button>
             </div>
           </form>
         </div>
@@ -154,8 +176,8 @@ export default function Register() {
             <input onChange={(e) => setLoginPassword(e.target.value)} value={loginPassword} type="password" placeholder="password" className="mt-2 px-4 py-2 rounded-md border-b border-accent w-full" />
             {error && <p className="text-red-500">{error}</p>}
             <div className="flex w-full justify-between mt-4">
-              <button type="button" className="border px-4 py-2 border-white rounded-md" onClick={handleLoginModalClose}>cancel</button>
-              <button type="submit" className="bg-accent px-4 py-2 text-black rounded-md">log in</button>
+              <button type="button" disabled={isLoading} className="border px-4 py-2 border-white rounded-md cursor-pointer" onClick={handleLoginModalClose}>cancel</button>
+              <button type="submit" disabled={isLoading} className="bg-accent px-4 py-2 text-black rounded-md cursor-pointer">{isLoading ? "logging in..." : "log in"}</button>
             </div>
           </form>
         </div>
