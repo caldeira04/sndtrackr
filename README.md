@@ -73,8 +73,11 @@ Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para ma
 
 ## 👥 Autores
 
-- c4lde1ra - [@caldeira04](https://github.com/caldeira04)
+- João Pedro Caldeira - [@caldeira04](https://github.com/caldeira04)
 
+## 👥 Colaboradores
+
+- Guilherme Muller - [@coder-muller](https://github.com/coder-muller)
 ---
 
 ⌨️ com ❤️ por [caldeira](https://github.com/caldeira04)
