@@ -6,18 +6,7 @@ import Footer from '../components/Footer'
 import PostCard from '../components/feed/PostCard'
 import ProfileCard from '../components/profile/ProfileCard'
 import Modal from '../components/Modal'
-import { FollowUser, Post } from '../utils/types'
-interface User {
-  id: number
-  username: string
-  actualName: string
-  profileImage: string
-  following: number
-  followers: number
-  totalReviews: number
-  averageGrade: number
-  posts: Post[]
-}
+import { FollowUser, Post, User } from '../utils/types'
 
 export default function Profile() {
   const { username } = useParams()

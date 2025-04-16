@@ -2,10 +2,11 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
+import { User } from '../utils/types'
 
 export default function Explore() {
-  const [users, setUsers] = useState([])
-  const [query, setQuery] = useState('')
+  const [users, setUsers] = useState<User[]>([])
+  const [query, setQuery] = useState<string>('')
 
   const fetchUsers = async (searchQuery: string) => {
     if (!searchQuery) {
@@ -18,7 +19,10 @@ export default function Explore() {
         throw new Error('Network response was not ok')
       }
       const data = await response.json()
-      setUsers(data)
+
+      const dataFiltered = data.filter((user: User) => user.username !== JSON.parse(localStorage.getItem('user') || '{}')?.username)
+
+      setUsers(dataFiltered)
     } catch (error) {
       console.error('Error fetching users:', error)
       setUsers([])
@@ -45,7 +49,7 @@ export default function Explore() {
           className="my-4 py-1 px-4 rounded-lg bg-gray-800 text-white w-full"
         />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {users.map((user: any) => (
+          {users.map((user: User) => (
             <div key={user.id} className="border border-accent p-4 rounded shadow">
               <Link to={`/profile/${user.username}`}>
                 <div className='flex w-full justify-between items-center gap-4'>
