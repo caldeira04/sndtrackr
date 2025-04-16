@@ -22,7 +22,7 @@ export default function Footer() {
     { path: '/explore', icon: faCompass },
     { path: '/log', component: PlayBtn, isPlayButton: true },
     { path: '/messages', icon: faEnvelope },
-    { path: `/profile/${username}`, icon: faUser },
+    { path: username ? `/profile/${username}` : '/register', icon: faUser },
   ]
 
   return (
