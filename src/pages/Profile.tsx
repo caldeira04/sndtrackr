@@ -23,6 +23,8 @@ export default function Profile() {
     actualName: '',
     fileName: 'No file selected',
   })
+  const [isLoading, setIsLoading] = useState(false)
+  const [isChanging, setIsChanging] = useState(false)
 
   const navigate = useNavigate()
 
@@ -87,6 +89,7 @@ export default function Profile() {
   };
 
   const handleFollow = async () => {
+    setIsChanging(true)
     const loggedInUser = getLoggedInUser()
     try {
       const method = isFollowing ? 'DELETE' : 'POST'
@@ -94,7 +97,10 @@ export default function Profile() {
         method,
         headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` },
       })
-      if (!response.ok) throw new Error('Error when trying to follow/unfollow')
+      if (!response.ok) {
+        setIsChanging(false)
+        throw new Error('Error when trying to follow/unfollow')
+      }
       setIsFollowing(!isFollowing)
       setFollowers(prev =>
         isFollowing
@@ -104,6 +110,8 @@ export default function Profile() {
       setUser(prev => prev ? { ...prev, followers: isFollowing ? prev.followers - 1 : prev.followers + 1 } : prev)
     } catch (error) {
       console.error('Error following/unfollowing user:', error)
+    } finally {
+      setIsChanging(false)
     }
   }
 
@@ -116,6 +124,7 @@ export default function Profile() {
 
   const handleEditSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    setIsLoading(true)
     const formData = new FormData(e.currentTarget as HTMLFormElement)
     console.log('Form data:', Object.fromEntries(formData))
     try {
@@ -129,20 +138,23 @@ export default function Profile() {
 
       if (!response.ok) {
         const errorData = await response.json()
+        setIsLoading(false)
         throw new Error(errorData.message || 'Failed to update profile')
       }
 
       const updatedUser = await response.json()
       setUser(updatedUser)
       setIsEditModalOpen(false)
+      setIsLoading(false)
     } catch (error) {
       console.error('Error updating profile:', error)
+      setIsLoading(false)
     }
   }
 
   useEffect(() => {
     fetchUser()
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [username, loggedInUserId])
 
   useEffect(() => {
@@ -177,9 +189,10 @@ export default function Profile() {
             {loggedInUserId !== user?.id && (
               <button
                 onClick={handleFollow}
-                className={`cursor-pointer bg-black  border py-2 px-4 rounded ${isFollowing ? 'border border-accent text-accent' : 'font-bold text-white'}`}
+                className={`cursor-pointer bg-black  border py-2 px-4 rounded ${isFollowing ? 'border border-accent text-accent' : 'font-bold text-white'} ${isChanging ? 'cursor-not-allowed text-gray-500 border-gray-500 font-normal' : ''}`}
+                disabled={isChanging}
               >
-                {isFollowing ? 'unfollow' : 'follow'}
+                {isChanging ? isFollowing ? 'unfollowing...' : 'following...' : isFollowing ? 'unfollow' : 'follow'}
               </button>
             )}
 
@@ -245,8 +258,9 @@ export default function Profile() {
                 <button
                   type='submit'
                   className='cursor-pointer bg-black text-white border border-accent py-2 px-4 rounded'
+                  disabled={isLoading}
                 >
-                  save changes
+                  {isLoading ? 'saving...' : 'save changes'}
                 </button>
               </form>
             </Modal>
