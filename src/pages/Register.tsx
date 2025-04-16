@@ -156,11 +156,11 @@ export default function Register() {
                 {signUpProfileImage ? signUpProfileImage.name : "upload profile image"}
                 <input id="profileImage" onChange={(e) => setSignUpProfileImage(e.target.files?.[0] || null)} type="file" accept="image/*" className="hidden" />
               </label>
-            </div>
+            </div>``
             <input required onChange={(e) => setSignUpPassword(e.target.value)} value={signUpPassword} type="password" placeholder="password" className="mt-2 px-4 py-2 rounded-md border-b border-accent w-full" />
             {error && <p className="text-red-500">{error}</p>}
             <div className="flex w-full justify-between mt-4">
-              <button type="button" disabled={isLoading} className="border border-white px-4 py-2 rounded-md cursor-pointer" onClick={handleSignUpModalClose}>cancel</button>
+              <button type="button" disabled={isLoading} tabIndex={-1} className="border border-white px-4 py-2 rounded-md cursor-pointer" onClick={handleSignUpModalClose}>cancel</button>
               <button type="submit" disabled={isLoading} className="bg-accent px-4 py-2 text-black rounded-md cursor-pointer">{isLoading ? "signing up..." : "sign up"}</button>
             </div>
           </form>
@@ -176,7 +176,7 @@ export default function Register() {
             <input onChange={(e) => setLoginPassword(e.target.value)} value={loginPassword} type="password" placeholder="password" className="mt-2 px-4 py-2 rounded-md border-b border-accent w-full" />
             {error && <p className="text-red-500">{error}</p>}
             <div className="flex w-full justify-between mt-4">
-              <button type="button" disabled={isLoading} className="border px-4 py-2 border-white rounded-md cursor-pointer" onClick={handleLoginModalClose}>cancel</button>
+              <button type="button" disabled={isLoading} tabIndex={-1} className="border px-4 py-2 border-white rounded-md cursor-pointer" onClick={handleLoginModalClose}>cancel</button>
               <button type="submit" disabled={isLoading} className="bg-accent px-4 py-2 text-black rounded-md cursor-pointer">{isLoading ? "logging in..." : "log in"}</button>
             </div>
           </form>
