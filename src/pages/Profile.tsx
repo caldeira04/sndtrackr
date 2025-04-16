@@ -36,7 +36,7 @@ export default function Profile() {
         return;
       }
 
-      const response = await fetch(`https://backend-sndtrackr.vercel.app/users/${username}`, { cache: 'no-store' });
+      const response = await fetch(`https://backend-sndtrackr.vercel.app/users/${username}`, { cache: 'no-store', credentials: 'include' });
       if (!response.ok) {
         throw new Error(`Network response was not ok: ${response.status}`);
       }
@@ -72,10 +72,9 @@ export default function Profile() {
         fileName: 'No file selected',
       });
 
-      const token = localStorage.getItem('token');
-      if (token && loggedInUserId) {
+      if (loggedInUserId) {
         const followCheck = await fetch(`https://backend-sndtrackr.vercel.app/followers/${userData.id}`, {
-          headers: { 'Authorization': `Bearer ${token}` },
+          credentials: 'include',
         });
         const followersData = await followCheck.json();
         setIsFollowing(followersData.some((f: FollowUser) => f.id === loggedInUserId));
@@ -95,9 +94,13 @@ export default function Profile() {
       const method = isFollowing ? 'DELETE' : 'POST'
       const response = await fetch(`https://backend-sndtrackr.vercel.app/follow/${user?.id}`, {
         method,
-        headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` },
+        credentials: 'include',
       })
       if (!response.ok) {
+        if (response.status === 401 || response.status === 403) {
+          navigate('/register')
+          return
+        }
         setIsChanging(false)
         throw new Error('Error when trying to follow/unfollow')
       }
@@ -115,11 +118,19 @@ export default function Profile() {
     }
   }
 
-  const handleLogout = () => {
-    localStorage.removeItem('user')
-    localStorage.removeItem('token')
-    setLoggedInUserId(null)
-    navigate('/')
+  const handleLogout = async () => {
+    setIsLoading(true)
+    try {
+      await fetch('https://backend-sndtrackr.vercel.app/logout', {
+        method: 'POST',
+        credentials: 'include',
+      })
+      localStorage.removeItem('user')
+      setLoggedInUserId(null)
+      navigate('/')
+    } catch (error) {
+      console.error('Error logging out:', error)
+    }
   }
 
   const handleEditSubmit = async (e: React.FormEvent) => {
@@ -130,13 +141,15 @@ export default function Profile() {
     try {
       const response = await fetch(`https://backend-sndtrackr.vercel.app/users/me`, {
         method: 'PUT',
-        headers: {
-          'Authorization': `Bearer ${localStorage.getItem('token')}`,
-        },
+        credentials: 'include',
         body: formData,
       })
 
       if (!response.ok) {
+        if (response.status === 401 || response.status === 403) {
+          navigate('/register')
+          return
+        }
         const errorData = await response.json()
         setIsLoading(false)
         throw new Error(errorData.message || 'Failed to update profile')
@@ -144,6 +157,7 @@ export default function Profile() {
 
       const updatedUser = await response.json()
       setUser(updatedUser)
+      localStorage.setItem('user', JSON.stringify(updatedUser))
       setIsEditModalOpen(false)
       setIsLoading(false)
     } catch (error) {
@@ -154,7 +168,6 @@ export default function Profile() {
 
   useEffect(() => {
     fetchUser()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [username, loggedInUserId])
 
   useEffect(() => {

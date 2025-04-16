@@ -77,8 +77,7 @@ export default function Register() {
         return;
       }
 
-      const { token, user } = await response.json();
-      localStorage.setItem('token', token);
+      const { user } = await response.json();
       localStorage.setItem('user', JSON.stringify(user));
       handleSignUpModalClose();
       window.location.href = '/feed';
@@ -107,7 +106,8 @@ export default function Register() {
       const response = await fetch('https://backend-sndtrackr.vercel.app/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(loginData)
+        body: JSON.stringify(loginData),
+        credentials: 'include'
       });
 
       if (!response.ok) {
