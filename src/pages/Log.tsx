@@ -5,14 +5,7 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 import Modal from '../components/Modal'
 import SearchCard from '../components/log/SearchCard'
-
-interface Album {
-  id: number
-  name: string
-  artist: string
-  year: number
-  images: { height: number, url: string, width: number }[]
-}
+import { Album } from '../utils/types'
 
 export default function Log() {
   const [albums, setAlbums] = useState<Album[]>([])

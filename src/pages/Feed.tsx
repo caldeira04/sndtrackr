@@ -4,22 +4,7 @@ import Card from '../components/feed/PostCard'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Footer from '../components/Footer'
-
-interface Post {
-  id: number
-  rating: number
-  albumImage: string
-  albumName: string
-  artistName: string
-  year: number
-  reviewText: string
-  createdAt: string
-  user: {
-    id: number
-    username: string
-    profileImage: string
-  }
-}
+import { Post } from '../utils/types'
 
 export default function Feed() {
   const [posts, setPosts] = useState<Post[]>([])
@@ -60,8 +45,8 @@ export default function Feed() {
             <Link to={`/post/${post.id}`} key={post.id}>
               <Card
                 id={post.id}
-                username={post.user.username}
-                profileImage={post.user.profileImage}
+                username={post.user?.username}
+                profileImage={post.user?.profileImage}
                 rating={post.rating}
                 albumImage={post.albumImage}
                 albumName={post.albumName}

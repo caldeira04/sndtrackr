@@ -4,26 +4,11 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faStar } from "@fortawesome/free-solid-svg-icons";
-
-interface Post {
-  id: number;
-  rating: number;
-  albumImage: string;
-  albumName: string;
-  artistName: string;
-  year: number;
-  reviewText: string;
-  createdAt: string;
-  user: {
-    id: number;
-    username: string;
-    profileImage: string;
-  }
-}
+import { Post as PostType } from "../utils/types";
 
 export default function Post() {
   const { id } = useParams();
-  const [post, setPost] = useState<Post | undefined>(undefined);
+  const [post, setPost] = useState<PostType | undefined>(undefined);
   const getLoggedInUserId = () => JSON.parse(localStorage.getItem('user') || '{}')?.id
   const loggedInUserId = getLoggedInUserId();
 
@@ -42,6 +27,7 @@ export default function Post() {
 
   useEffect(() => {
     fetchPost();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   const timeAgo = post?.createdAt
@@ -101,7 +87,7 @@ export default function Post() {
             <p>{post?.reviewText}</p>
           </div>
         </div>
-        {loggedInUserId === post?.user.id && (
+        {loggedInUserId === post?.user?.id && (
           <button onClick={handleDelete} className="self-end bg-red-500 text-white px-4 py-2 rounded-md mt-4 cursor-pointer">
             delete review
           </button >

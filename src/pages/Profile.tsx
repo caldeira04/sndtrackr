@@ -6,7 +6,7 @@ import Footer from '../components/Footer'
 import PostCard from '../components/feed/PostCard'
 import ProfileCard from '../components/profile/ProfileCard'
 import Modal from '../components/Modal'
-
+import { FollowUser, Post } from '../utils/types'
 interface User {
   id: number
   username: string
@@ -17,23 +17,6 @@ interface User {
   totalReviews: number
   averageGrade: number
   posts: Post[]
-}
-
-interface Post {
-  id: number
-  rating: number
-  albumImage: string
-  albumName: string
-  artistName: string
-  year: number
-  reviewText: string
-  createdAt: string
-}
-
-interface FollowUser {
-  id: number
-  username: string
-  profileImage: string
 }
 
 export default function Profile() {
@@ -170,6 +153,7 @@ export default function Profile() {
 
   useEffect(() => {
     fetchUser()
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [username, loggedInUserId])
 
   useEffect(() => {
