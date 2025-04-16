@@ -1,54 +1,80 @@
-# React + TypeScript + Vite
+# sndtrackr (Soundtracker)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+sndtrack é uma aplicação web moderna desenvolvida com React e TypeScript para rastrear e gerenciar suas músicas favoritas.
 
-Currently, two official plugins are available:
+## 🚀 Tecnologias
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- [React](https://reactjs.org/) - Biblioteca JavaScript para construção de interfaces
+- [TypeScript](https://www.typescriptlang.org/) - Superset JavaScript com tipagem estática
+- [Vite](https://vitejs.dev/) - Build tool e servidor de desenvolvimento
+- [TailwindCSS](https://tailwindcss.com/) - Framework CSS utilitário
+- [React Router](https://reactrouter.com/) - Roteamento para aplicações React
+- [Font Awesome](https://fontawesome.com/) - Biblioteca de ícones
 
-## Expanding the ESLint configuration
+## 🛠️ Pré-requisitos
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Node.js (versão LTS recomendada)
+- npm ou yarn
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+## 🔧 Instalação
+
+1. Clone o repositório:
+```bash
+git clone https://github.com/seu-usuario/sndtrackr.git
+cd sndtrackr
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
+2. Instale as dependências:
+```bash
+npm install
+# ou
+yarn install
 ```
+
+3. Inicie o servidor de desenvolvimento:
+```bash
+npm run dev
+# ou
+yarn dev
+```
+
+## 📦 Scripts Disponíveis
+
+- `npm run dev` - Inicia o servidor de desenvolvimento
+- `npm run build` - Cria a versão de produção
+- `npm run lint` - Executa o linter
+- `npm run preview` - Visualiza a versão de produção localmente
+
+## 🌟 Funcionalidades
+
+- Interface moderna e responsiva
+- Navegação intuitiva entre páginas
+- Gerenciamento de músicas
+- Design limpo e minimalista
+
+## 📁 Estrutura do Projeto
+
+```
+src/
+├── assets/      # Recursos estáticos
+├── components/  # Componentes React reutilizáveis
+├── pages/       # Páginas da aplicação
+├── utils/       # Funções utilitárias
+└── main.tsx     # Ponto de entrada da aplicação
+```
+
+## 🤝 Contribuindo
+
+Contribuições são sempre bem-vindas! Por favor, leia o guia de contribuição antes de enviar um pull request.
+
+## 📝 Licença
+
+Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+
+## 👥 Autores
+
+- c4lde1ra - [@caldeira04](https://github.com/caldeira04)
+
+---
+
+⌨️ com ❤️ por [caldeira](https://github.com/caldeira04)
