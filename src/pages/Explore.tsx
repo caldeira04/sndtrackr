@@ -39,7 +39,7 @@ export default function Explore() {
   return (
     <>
       <Header />
-      <div>
+      <div className='pb-20'>
         <h1 className="text-accent">search for other users</h1>
         <input
           type="text"

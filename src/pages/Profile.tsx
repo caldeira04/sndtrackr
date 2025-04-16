@@ -191,7 +191,7 @@ export default function Profile() {
       {!user ? (
         <p className='text-xl flex justify-center items-center'>Loading...</p>
       ) :
-        <>
+        <div className='pb-20'>
           <ProfileCard
             username={user?.username}
             actualName={user?.actualName}
@@ -305,7 +305,7 @@ export default function Profile() {
               )}
             </div>
           </div>
-        </>
+        </div>
       }
       <Footer />
     </>

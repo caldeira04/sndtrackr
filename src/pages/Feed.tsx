@@ -38,7 +38,7 @@ export default function Feed() {
   return (
     <>
       <Header />
-      <div className='pb-16'>
+      <div className='pb-20'>
         <h2 className='text-accent'>friend's activity</h2>
         <div>
           {posts.map((post) => (

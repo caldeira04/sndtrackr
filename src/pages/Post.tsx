@@ -11,6 +11,7 @@ export default function Post() {
   const [post, setPost] = useState<PostType | undefined>(undefined);
   const getLoggedInUserId = () => JSON.parse(localStorage.getItem('user') || '{}')?.id
   const loggedInUserId = getLoggedInUserId();
+  const [isLoading, setIsLoading] = useState(false);
 
   const fetchPost = async () => {
     try {
@@ -27,7 +28,7 @@ export default function Post() {
 
   useEffect(() => {
     fetchPost();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   const timeAgo = post?.createdAt
@@ -39,6 +40,7 @@ export default function Post() {
     : "";
 
   const handleDelete = async () => {
+    setIsLoading(true);
     if (!window.confirm("Are you sure you want to delete this review?")) {
       return;
     }
@@ -50,8 +52,10 @@ export default function Post() {
         },
       });
       if (!response.ok) {
+        setIsLoading(false);
         throw new Error("Network response was not ok");
       }
+      setIsLoading(false);
       console.log("Post deleted successfully");
       window.location.href = "/feed";
     } catch (error) {
@@ -88,8 +92,8 @@ export default function Post() {
           </div>
         </div>
         {loggedInUserId === post?.user?.id && (
-          <button onClick={handleDelete} className="self-end bg-red-500 text-white px-4 py-2 rounded-md mt-4 cursor-pointer">
-            delete review
+          <button onClick={handleDelete} disabled={isLoading} className={`self-end bg-red-500 text-white px-4 py-2 rounded-md mt-4 cursor-pointer ${isLoading ? 'cursor-not-allowed bg-gray-600' : ''}`}>
+            {isLoading ? 'deleting review...' : 'delete review'}
           </button >
         )}
       </div>

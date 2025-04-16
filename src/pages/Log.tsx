@@ -6,6 +6,7 @@ import Footer from '../components/Footer'
 import Modal from '../components/Modal'
 import SearchCard from '../components/log/SearchCard'
 import { Album } from '../utils/types'
+import { useNavigate } from 'react-router-dom'
 
 export default function Log() {
   const [albums, setAlbums] = useState<Album[]>([])
@@ -13,6 +14,8 @@ export default function Log() {
   const [selectedAlbum, setSelectedAlbum] = useState<Album | null>(null)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [rating, setRating] = useState<number | null>(null)
+  const [isLoading, setIsLoading] = useState(false)
+  const navigate = useNavigate()
 
   const fetchAlbums = async (searchQuery: string) => {
     if (!searchQuery) {
@@ -46,6 +49,7 @@ export default function Log() {
 
   const handleSubmitReview = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    setIsLoading(true)
     const formData = new FormData(e.currentTarget)
     const rating = Number(formData.get('rating'))
     const reviewText = formData.get('reviewText') as string
@@ -75,20 +79,26 @@ export default function Log() {
         body: JSON.stringify(reviewData)
       })
 
-      if (!response.ok) throw new Error('Network response was not ok')
+      if (!response.ok) {
+        setIsLoading(false)
+        throw new Error('Network response was not ok')
+      }
       const newPost = await response.json()
       console.log('New post created:', newPost)
       setIsModalOpen(false)
+      setIsLoading(false)
       setSelectedAlbum(null)
+      navigate('/feed')
     } catch (error) {
       console.error('Error creating post:', error)
+      setIsLoading(false)
     }
   }
 
   return (
-    <>
+    <div className='pb-20'>
       <Header />
-      <main className='flex flex-col h-full text-white'>
+      <div className='flex flex-col h-full text-white'>
         <h1 className='text-accent'>log a new album</h1>
         <input
           type='text'
@@ -96,7 +106,7 @@ export default function Log() {
           placeholder='search'
           value={query}
           onChange={(e) => setQuery(e.target.value)} />
-      </main>
+      </div>
       {albums.length > 0 ? (
         albums.map((album) => (
           <div onClick={() => handleAlbumClick(album)} className='cursor-pointer'>
@@ -162,13 +172,12 @@ export default function Log() {
                 <textarea name="reviewText" required className='mb-4 py-1 px-2 rounded-lg bg-gray-800 text-white h-24'></textarea>
               </div>
             </div>
-            <button type="submit" className='bg-accent text-black py-2 px-4 rounded-lg'>submit</button>
+            <button type="submit" className={`bg-accent text-black py-2 px-4 rounded-lg cursor-pointer ${isLoading ? 'bg-gray-600 cursor-not-allowed' : ''}`} disabled={isLoading} >{isLoading ? 'submitting...' : 'submit'}</button>
           </form>
 
         </Modal>
       )}
-
       <Footer />
-    </>
+    </div>
   )
 }
