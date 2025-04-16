@@ -27,3 +27,15 @@ export interface Post {
     username: string
     profileImage: string
   }
+
+  interface User {
+    id: number
+    username: string
+    actualName: string
+    profileImage: string
+    following: number
+    followers: number
+    totalReviews: number
+    averageGrade: number
+    posts: Post[]
+  }
