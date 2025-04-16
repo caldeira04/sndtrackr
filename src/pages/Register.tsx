@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function Register() {
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
@@ -10,6 +11,7 @@ export default function Register() {
   const [signUpPassword, setSignUpPassword] = useState("");
   const [loginUsername, setLoginUsername] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
+  const navigate = useNavigate();
 
   const [isLoading, setIsLoading] = useState(false);
 
@@ -81,7 +83,7 @@ export default function Register() {
       localStorage.setItem('token', token);
       localStorage.setItem('user', JSON.stringify(user));
       handleSignUpModalClose();
-      window.location.href = '/feed';
+      navigate('/feed');
     } catch (error) {
       console.error('Error:', error);
       setIsLoading(false);
@@ -121,7 +123,7 @@ export default function Register() {
       localStorage.setItem('token', token);
       localStorage.setItem('user', JSON.stringify(user));
       handleLoginModalClose();
-      window.location.href = '/feed';
+      navigate('/feed');
     } catch (error) {
       console.error('Error:', error);
       setIsLoading(false);

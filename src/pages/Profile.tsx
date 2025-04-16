@@ -14,9 +14,25 @@ export default function Profile() {
   const [isFollowing, setIsFollowing] = useState(false)
   const [followers, setFollowers] = useState<FollowUser[]>([])
   const [following, setFollowing] = useState<FollowUser[]>([])
-  const getLoggedInUserId = () => JSON.parse(localStorage.getItem('user') || '{}')?.id
+  const getLoggedInUserId = () => {
+    try {
+      const userData = localStorage.getItem('user')
+      return userData ? JSON.parse(userData).id || null : null
+    } catch (error) {
+      console.error('Error parsing user data from localStorage:', error)
+      return null
+    }
+  }
   const [loggedInUserId, setLoggedInUserId] = useState(getLoggedInUserId())
-  const getLoggedInUser = () => JSON.parse(localStorage.getItem('user') || '{}')?.username
+  const getLoggedInUser = () => {
+    try {
+      const userData = localStorage.getItem('user')
+      return userData ? JSON.parse(userData).username || null : null
+    } catch (error) {
+      console.error('Error parsing user data from localStorage:', error)
+      return null
+    }
+  }
   const [isEditModalOpen, setIsEditModalOpen] = useState(false)
   const [editForm, setEditForm] = useState({
     username: '',
@@ -144,6 +160,7 @@ export default function Profile() {
 
       const updatedUser = await response.json()
       setUser(updatedUser)
+      localStorage.setItem('user', JSON.stringify(updatedUser))
       setIsEditModalOpen(false)
       setIsLoading(false)
     } catch (error) {

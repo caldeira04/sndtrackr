@@ -4,8 +4,18 @@ import { NavLink } from 'react-router-dom'
 import PlayBtn from './playBtn'
 
 export default function Footer() {
-  const user = JSON.parse(localStorage.getItem('user') || '{}')
-  const username = user.username || ''
+  let user = null
+  let username = ''
+
+  try {
+    const userData = localStorage.getItem('user')
+    if (userData) {
+      user = JSON.parse(userData)
+      username = user?.username || ''
+    }
+  } catch (error) {
+    console.error('Error parsing user data from localStorage:', error)
+  }
 
   const navItems = [
     { path: '/feed', icon: faNewspaper },
@@ -14,10 +24,6 @@ export default function Footer() {
     { path: '/messages', icon: faEnvelope },
     { path: `/profile/${username}`, icon: faUser },
   ]
-
-  if (!user.username) {
-    navItems[4].path = '/'
-  }
 
   return (
     <footer className='text-main text-xs fixed bottom-0 left-0 w-full h-20 justify-center items-center '>
