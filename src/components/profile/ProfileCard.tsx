@@ -18,10 +18,11 @@ interface ProfileProps {
   averageGrade: number;
   followersList?: FollowUser[];
   followingList?: FollowUser[];
+  bio?: string;
   children: React.ReactNode;
 }
 
-export default function ProfileCard({ username, actualName, profileImage, following, followers, totalReviews, averageGrade, followersList, followingList, children }: ProfileProps) {
+export default function ProfileCard({ username, actualName, profileImage, following, followers, totalReviews, averageGrade, followersList, followingList, bio, children }: ProfileProps) {
 
   const [modalType, setModalType] = useState<"followers" | "following" | null>(null);
   const openModal = (type: "followers" | "following") => { setModalType(type); };
@@ -39,6 +40,9 @@ export default function ProfileCard({ username, actualName, profileImage, follow
             <p>total reviews: {totalReviews}</p>
             <p>average grading: {averageGrade}</p>
           </div>
+        </div>
+        <div className="pb-4">
+          <p className='text-white whitespace-pre-wrap'>{bio}</p>
         </div>
         <div className="space-y-2 flex items-center justify-between">
           <div>

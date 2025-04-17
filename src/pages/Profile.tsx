@@ -39,6 +39,7 @@ export default function Profile() {
     username: '',
     actualName: '',
     fileName: 'No file selected',
+    bio: ''
   })
   const [isLoading, setIsLoading] = useState(false)
   const [isChanging, setIsChanging] = useState(false)
@@ -87,6 +88,7 @@ export default function Profile() {
         username: userData.username,
         actualName: userData.actualName,
         fileName: 'No file selected',
+        bio: userData.bio
       });
 
       const token = localStorage.getItem('token');
@@ -203,6 +205,7 @@ export default function Profile() {
             averageGrade={user?.averageGrade}
             followersList={followers}
             followingList={following}
+            bio={user?.bio}
           >
             {loggedInUserId !== user?.id && (
               <button
@@ -272,6 +275,13 @@ export default function Profile() {
 
                     </label>
                   </div>
+                  <span className="text-gray-500">{editForm.fileName}</span>
+                  <textarea
+                    onChange={(e) => setEditForm({ ...editForm, bio: e.target.value })} value={editForm.bio}
+                    placeholder="bio"
+                    className="mt-2 px-4 py-2 rounded-md border-b border-b-accent w-full"
+                    name="bio"
+                  />
                 </div>
                 <button
                   type='submit'
