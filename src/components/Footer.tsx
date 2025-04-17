@@ -34,7 +34,7 @@ export default function Footer() {
             to={item.path}
           >
             {item.isPlayButton && item.component ? (
-              <div className='flex flex-col justify-start drop-shadow-lg'>
+              <div className='flex flex-col justify-start'>
                 <item.component />
               </div>
             ) : (
