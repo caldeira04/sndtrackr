@@ -1,6 +1,6 @@
 export default function PlayBtn() {
   return (
-    <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="-translate-y-4 shadow-xl">
+    <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="-translate-y-4">
       <g filter="url(#filter0_d_20_331)">
         <circle cx="49.8087" cy="50.0585" r="34.5" fill="#00FFFF" />
       </g>

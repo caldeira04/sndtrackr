@@ -40,9 +40,8 @@ export default function Footer() {
             )
             }
             {/* Barrinha azul para a rota ativa */}
-            {window.location.pathname === item.path && (
-              <span className="absolute -top-1 left-1/2 transform -translate-x-1/2 w-6 h-1 bg-teal-400 rounded-b-md" />
-            )}
+            <div className={`h-1 mt-2 rounded-lg w-full bg-accent ${item.path === window.location.pathname ? 'block' : 'hidden'}`} />
+            {/* shadow para o botão de log */}
           </NavLink>
         ))}
       </div>
