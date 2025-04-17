@@ -7,6 +7,7 @@ import Modal from '../components/Modal'
 import SearchCard from '../components/log/SearchCard'
 import { Album } from '../utils/types'
 import { useNavigate } from 'react-router-dom'
+import { API_BASE_URL } from '../config'
 
 export default function Log() {
   const [albums, setAlbums] = useState<Album[]>([])
@@ -23,7 +24,7 @@ export default function Log() {
       return
     }
     try {
-      const response = await fetch(`https://backend-sndtrackr.vercel.app/spotify-search/${encodeURIComponent(searchQuery)}`)
+      const response = await fetch(`${API_BASE_URL}/spotify-search/${encodeURIComponent(searchQuery)}`)
       if (!response.ok) {
         throw new Error('Network response was not ok')
       }
@@ -70,7 +71,7 @@ export default function Log() {
     console.log('Token:', token)
 
     try {
-      const response = await fetch('https://backend-sndtrackr.vercel.app/posts', {
+      const response = await fetch(`${API_BASE_URL}/posts`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

@@ -3,6 +3,7 @@ import Footer from '../components/Footer'
 import { Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { User } from '../utils/types'
+import { API_BASE_URL } from '../config'
 
 export default function Explore() {
   const [users, setUsers] = useState<User[]>([])
@@ -14,7 +15,7 @@ export default function Explore() {
       return
     }
     try {
-      const response = await fetch(`https://backend-sndtrackr.vercel.app/users/search/${encodeURIComponent(searchQuery)}`)
+      const response = await fetch(`${API_BASE_URL}/users/search/${encodeURIComponent(searchQuery)}`)
       if (!response.ok) {
         throw new Error('Network response was not ok')
       }

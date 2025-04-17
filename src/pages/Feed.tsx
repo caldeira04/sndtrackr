@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Footer from '../components/Footer'
 import { Post } from '../utils/types'
+import { API_BASE_URL } from '../config'
 
 export default function Feed() {
   const [posts, setPosts] = useState<Post[]>([])
@@ -16,7 +17,7 @@ export default function Feed() {
 
   const fetchFeed = async () => {
     try {
-      const response = await fetch('https://backend-sndtrackr.vercel.app/feed', {
+      const response = await fetch(`${API_BASE_URL}/feed`, {
         headers: {
           'Authorization': `Bearer ${localStorage.getItem('token')}`,
         }

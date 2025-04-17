@@ -5,6 +5,7 @@ import Footer from "../components/Footer";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faStar } from "@fortawesome/free-solid-svg-icons";
 import { Post as PostType } from "../utils/types";
+import { API_BASE_URL } from "../config";
 
 export default function Post() {
   const { id } = useParams();
@@ -15,7 +16,7 @@ export default function Post() {
 
   const fetchPost = async () => {
     try {
-      const response = await fetch(`https://backend-sndtrackr.vercel.app/posts/${id}`);
+      const response = await fetch(`${API_BASE_URL}/posts/${id}`);
       if (!response.ok) {
         throw new Error("Network response was not ok");
       }
@@ -45,7 +46,7 @@ export default function Post() {
       return;
     }
     try {
-      const response = await fetch(`https://backend-sndtrackr.vercel.app/posts/${post?.id}`, {
+      const response = await fetch(`${API_BASE_URL}/posts/${post?.id}`, {
         method: "DELETE",
         headers: {
           "Content-Type": "application/json",

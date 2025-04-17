@@ -7,6 +7,7 @@ import PostCard from '../components/feed/PostCard'
 import ProfileCard from '../components/profile/ProfileCard'
 import Modal from '../components/Modal'
 import { FollowUser, Post, User } from '../utils/types'
+import { API_BASE_URL } from '../config'
 
 export default function Profile() {
   const { username } = useParams()
@@ -52,7 +53,7 @@ export default function Profile() {
         return;
       }
 
-      const response = await fetch(`https://backend-sndtrackr.vercel.app/users/${username}`, { cache: 'no-store' });
+      const response = await fetch(`${API_BASE_URL}/users/${username}`, { cache: 'no-store' });
       if (!response.ok) {
         throw new Error(`Network response was not ok: ${response.status}`);
       }
@@ -62,7 +63,7 @@ export default function Profile() {
         throw new Error('User data invalid or missing id');
       }
 
-      const postsResponse = await fetch(`https://backend-sndtrackr.vercel.app/posts?userId=${userData.id}`);
+      const postsResponse = await fetch(`${API_BASE_URL}/posts?userId=${userData.id}`);
       if (!postsResponse.ok) {
         throw new Error('Failed to fetch posts');
       }
@@ -72,8 +73,8 @@ export default function Profile() {
       userData.totalReviews = postsData.length;
       userData.averageGrade = averageGrade.toFixed(1);
 
-      const followersResponse = await fetch(`https://backend-sndtrackr.vercel.app/followers/${userData.id}`);
-      const followingResponse = await fetch(`https://backend-sndtrackr.vercel.app/following/${userData.id}`);
+      const followersResponse = await fetch(`${API_BASE_URL}/followers/${userData.id}`);
+      const followingResponse = await fetch(`${API_BASE_URL}/following/${userData.id}`);
       const followersList = await followersResponse.json();
       const followingList = await followingResponse.json();
       userData.followers = followersList.length;
@@ -90,7 +91,7 @@ export default function Profile() {
 
       const token = localStorage.getItem('token');
       if (token && loggedInUserId) {
-        const followCheck = await fetch(`https://backend-sndtrackr.vercel.app/followers/${userData.id}`, {
+        const followCheck = await fetch(`${API_BASE_URL}/followers/${userData.id}`, {
           headers: { 'Authorization': `Bearer ${token}` },
         });
         const followersData = await followCheck.json();
@@ -109,7 +110,7 @@ export default function Profile() {
     const loggedInUser = getLoggedInUser()
     try {
       const method = isFollowing ? 'DELETE' : 'POST'
-      const response = await fetch(`https://backend-sndtrackr.vercel.app/follow/${user?.id}`, {
+      const response = await fetch(`${API_BASE_URL}/follow/${user?.id}`, {
         method,
         headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` },
       })
@@ -144,7 +145,7 @@ export default function Profile() {
     const formData = new FormData(e.currentTarget as HTMLFormElement)
     console.log('Form data:', Object.fromEntries(formData))
     try {
-      const response = await fetch(`https://backend-sndtrackr.vercel.app/users/me`, {
+      const response = await fetch(`${API_BASE_URL}/users/me`, {
         method: 'PUT',
         headers: {
           'Authorization': `Bearer ${localStorage.getItem('token')}`,
