@@ -12,3 +12,7 @@
 #### Reviews
 - Added edit review function
 - Now colors stars on hover
+
+### Fixes
+#### Feed
+- Fixed an issue where feed date was always set to today
