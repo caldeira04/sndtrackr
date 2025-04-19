@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { User } from '../utils/types'
 import { API_BASE_URL } from '../config'
+import Loading from '../components/Loading'
 
 export default function Explore() {
   const [users, setUsers] = useState<User[]>([])
@@ -50,10 +51,7 @@ export default function Explore() {
           className="my-4 py-1 px-4 rounded-lg bg-gray-800 text-white w-full"
         />
         {query.length > 0 && users.length === 0 && (
-
-          <div className="flex items-center justify-center h-screen">
-            <div className="w-10 h-10 border-4 border-t-transparent border-accent rounded-full animate-spin"></div>
-          </div>
+          <Loading />
         )}
         <div className="flex flex-col gap-4 w-full">
           {users.map((user: User) => (

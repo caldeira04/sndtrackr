@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom'
 import Footer from '../components/Footer'
 import { Post } from '../utils/types'
 import { API_BASE_URL } from '../config'
+import Loading from '../components/Loading'
 
 export default function Feed() {
   const [posts, setPosts] = useState<Post[]>([])
@@ -36,9 +37,7 @@ export default function Feed() {
   return (
     <>
       {isLoading && (
-        <div className="flex items-center justify-center h-screen">
-          <div className="w-10 h-10 border-4 border-t-transparent border-accent rounded-full animate-spin"></div>
-        </div>
+        <Loading />
       )}
       <Header />
       <div className='pb-20 px-4 flex flex-col mx-auto md:w-1/2 lg:px-0 lg:w-1/2 lg:mx-auto xl:w-1/3'>

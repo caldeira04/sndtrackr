@@ -8,6 +8,9 @@ import ProfileCard from '../components/profile/ProfileCard'
 import Modal from '../components/Modal'
 import { FollowUser, Post, User } from '../utils/types'
 import { API_BASE_URL } from '../config'
+import Loading from '../components/Loading'
+import FollowButtons from '../components/profile/FollowButtons'
+import ProfileButtons from '../components/profile/ProfileButtons'
 
 export default function Profile() {
   const { username } = useParams()
@@ -200,9 +203,7 @@ export default function Profile() {
     <>
       <Header />
       {!user ? (
-        <div className="flex items-center justify-center h-screen">
-          <div className="w-10 h-10 border-4 border-t-transparent border-accent rounded-full animate-spin"></div>
-        </div>
+        <Loading />
       ) :
         <div className='pb-20 px-4 flex flex-col lg:px-0 lg:w-1/2 lg:mx-auto xl:w-1/3'>
           <ProfileCard
@@ -219,29 +220,19 @@ export default function Profile() {
             bio={user?.bio}
           >
             {loggedInUserId !== user?.id && (
-              <button
-                onClick={handleFollow}
-                className={`cursor-pointer bg-black  border py-2 px-4 rounded ${isFollowing ? 'border border-accent text-accent' : 'font-bold text-white'} ${isChanging ? 'cursor-not-allowed text-gray-500 border-gray-500 font-normal' : ''}`}
-                disabled={isChanging}
-              >
-                {isChanging ? isFollowing ? 'unfollowing...' : 'following...' : isFollowing ? 'unfollow' : 'follow'}
-              </button>
+              <FollowButtons
+                isFollowing={isFollowing}
+                isChanging={isChanging}
+                handleFollow={handleFollow}
+              />
             )}
 
             {loggedInUserId === user?.id && (
-              <div className='flex gap-2'>
-                <button
-                  className='cursor-pointer bg-black text-white border border-accent py-2 px-4 rounded'
-                  onClick={() => setIsEditModalOpen(true)}>
-                  edit profile
-                </button>
-                <button
-                  className='cursor-pointer bg-black text-white border border-accent py-2 px-4 rounded'
-                  onClick={handleLogout}
-                >
-                  logout
-                </button>
-              </div>
+              <ProfileButtons
+                handleEdit={() => setIsEditModalOpen(true)}
+                handleLogout={handleLogout}
+              />
+
             )}
           </ProfileCard>
           {isEditModalOpen && (

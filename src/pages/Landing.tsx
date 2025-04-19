@@ -30,7 +30,7 @@ export default function LandingPage() {
               like letterboxd — but for albums.
             </p>
           </div>
-          
+
           <div className="border border-accent rounded-md p-6">
             <h2 className="text-xl text-accent mb-4">features:</h2>
             <ul className="space-y-3">
@@ -57,7 +57,7 @@ export default function LandingPage() {
 
       <footer className="mt-auto pt-10 text-sm text-gray-600 flex flex-col items-center justify-center">
         <div>
-          beta 0.0.1 —{" "}
+          beta 0.1.0 —{" "}
           <Link to="/" className="text-accent hover:underline">
             sndtrackr.vercel.app
           </Link>
