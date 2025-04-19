@@ -9,6 +9,7 @@
 
 #### Profile
 - Added bio item to profile
+- Now displays the correct username on the profile page
 
 #### Reviews
 - Added edit review function

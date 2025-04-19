@@ -34,6 +34,7 @@ export default function Profile() {
       return null
     }
   }
+  const [loggedInUser, setLoggedInUser] = useState(getLoggedInUser())
   const [isEditModalOpen, setIsEditModalOpen] = useState(false)
   const [editForm, setEditForm] = useState({
     username: '',
@@ -43,6 +44,7 @@ export default function Profile() {
   })
   const [isLoading, setIsLoading] = useState(false)
   const [isChanging, setIsChanging] = useState(false)
+  const [ownerName, setOwnerName] = useState('')
 
   const navigate = useNavigate()
 
@@ -173,6 +175,14 @@ export default function Profile() {
 
   useEffect(() => {
     fetchUser()
+    const loggedInUser = getLoggedInUser()
+    setLoggedInUser(loggedInUser)
+    if (loggedInUser === username) {
+      setOwnerName('your')
+    } else {
+      setOwnerName(`${username}'s`)
+    }
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [username, loggedInUserId])
 
@@ -187,6 +197,7 @@ export default function Profile() {
     return () => window.removeEventListener('storage', handleStorageChange)
   }, [loggedInUserId])
 
+
   return (
     <>
       <Header />
@@ -196,6 +207,7 @@ export default function Profile() {
         <div className='pb-20 px-4 flex flex-col lg:px-0 lg:w-1/2 lg:mx-auto xl:w-1/3'>
           <ProfileCard
             username={user?.username}
+            ownerName={ownerName}
             actualName={user?.actualName}
             profileImage={user?.profileImage}
             following={user?.following}

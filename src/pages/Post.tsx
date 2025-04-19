@@ -116,12 +116,14 @@ export default function Post() {
         </div>
         <div>
           {/* profile card */}
-          <div className='flex items-center space-x-4'>
-            <img src={post?.user?.profileImage} alt={post?.user?.username} className='w-12 rounded-full' />
-            <div className='flex items-center justify-between w-full'>
-              <h2>{post?.user?.username}</h2>
-              <p className="opacity-50 text-sm">{timeAgo}</p>
-            </div>
+          <div className='flex items-center justify-between space-x-4'>
+            <Link to={`/profile/${post?.user?.username}`}>
+              <div className='flex items-center gap-4 w-full'>
+                <img src={post?.user?.profileImage} alt='no-pic' className='w-12 rounded-full' />
+                <h2>{post?.user?.username}</h2>
+              </div>
+            </Link>
+            <p className="opacity-50 text-sm">{timeAgo}</p>
           </div>
           <div className='flex flex-col items-center gap-4'>
             <p className="opacity-50 text-sm">{post?.artistName} ({post?.year})</p>
