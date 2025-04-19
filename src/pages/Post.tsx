@@ -4,12 +4,12 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faStar } from "@fortawesome/free-solid-svg-icons";
-import { Post as PostType } from "../utils/types";
+import { PostDraft } from "../utils/types";
 import { API_BASE_URL } from "../config";
 
 export default function Post() {
   const { id } = useParams();
-  const [post, setPost] = useState<PostType | undefined>(undefined);
+  const [post, setPost] = useState<PostDraft>();
   const getLoggedInUserId = () => JSON.parse(localStorage.getItem('user') || '{}')?.id
   const loggedInUserId = getLoggedInUserId();
   const [isLoading, setIsLoading] = useState(false);

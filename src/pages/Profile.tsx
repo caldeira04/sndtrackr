@@ -280,6 +280,7 @@ export default function Profile() {
                     placeholder="bio"
                     className="mt-2 px-4 py-2 rounded-md border-b border-b-accent w-full"
                     name="bio"
+                    rows={4}
                   />
                 </div>
                 <button

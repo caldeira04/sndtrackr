@@ -1,3 +1,4 @@
+
 export interface Post {
   id: number
   rating: number
@@ -13,6 +14,22 @@ export interface Post {
     profileImage: string
   }
 }
+export interface PostDraft {
+  id?: number
+  rating?: number
+  albumImage?: string
+  albumName?: string
+  artistName?: string
+  year?: number
+  reviewText?: string
+  createdAt?: string
+  user?: {
+    id: number
+    username: string
+    profileImage: string
+  }
+}
+
 
 export interface Album {
   id: number
