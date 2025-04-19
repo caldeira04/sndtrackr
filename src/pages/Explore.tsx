@@ -40,7 +40,7 @@ export default function Explore() {
   return (
     <>
       <Header />
-      <div className='pb-20'>
+      <div className='pb-20 px-4 flex flex-col mx-auto md:w-1/2 lg:px-0 lg:w-1/2 xl:w-1/3'>
         <h1 className="text-accent">search for other users</h1>
         <input
           type="text"
@@ -49,7 +49,7 @@ export default function Explore() {
           onChange={(e) => setQuery(e.target.value)}
           className="my-4 py-1 px-4 rounded-lg bg-gray-800 text-white w-full"
         />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="flex flex-col gap-4 w-full">
           {users.map((user: User) => (
             <div key={user.id} className="border border-accent p-4 rounded shadow">
               <Link to={`/profile/${user.username}`}>
@@ -58,7 +58,6 @@ export default function Explore() {
                     <img src={user.profileImage} alt={user.username} className="h-10 w-10 object-cover rounded" />
                     <h2 className="text-xl font-semibold">{user.username}</h2>
                   </div>
-                  <p className="text-gray-500">{user.posts.length} reviews</p>
                 </div>
               </Link>
             </div>

@@ -136,7 +136,7 @@ export default function Register() {
         <h1 className="text-4xl font-bold">sndtrackr</h1>
         <h2 className="mt-4 text-lg">prononuced "soundtracker"</h2>
         <p className="mt-2 text-lg">a social media for music lovers</p>
-        <button className="mt-4 w-1/2 bg-accent text-black px-4 py-2 rounded cursor-pointer" onClick={handleSignUpModalOpen}>
+        <button className="mt-4 w-1/2 bg-accent text-black px-4 py-2 rounded cursor-pointer lg:w-1/5 lg:hover:bg-accent-hover" onClick={handleSignUpModalOpen}>
           get started
         </button>
         <p className="mt-4 text-white">already have an account?</p>
@@ -149,7 +149,7 @@ export default function Register() {
       {isSignUpModalOpen && (
         <div className="fixed inset-0 flex flex-col items-center justify-center bg-black bg-opacity-50">
           <h2 className="text-xl text-accent">sign up</h2>
-          <form onSubmit={handleSignUpSubmit} className="w-2/3 p-4 flex flex-col items-center justify-center">
+          <form onSubmit={handleSignUpSubmit} className="w-2/3 p-4 flex flex-col items-center justify-center lg:w-1/3">
             <input required onChange={(e) => setSignUpUsername(e.target.value)} value={signUpUsername} type="text" placeholder="username" className="mt-2 px-4 py-2 rounded-md border-b border-b-accent w-full" />
             <input required onChange={(e) => setSignUpActualName(e.target.value)} value={signUpActualName} type="text" placeholder="actual name" className="mt-2 px-4 py-2 rounded-md border-b border-accent w-full" />
             <input required onChange={(e) => setSignUpEmail(e.target.value)} value={signUpEmail} type="email" placeholder="email" className="mt-2 px-4 py-2 rounded-md border-b border-accent w-full" />
@@ -158,12 +158,12 @@ export default function Register() {
                 {signUpProfileImage ? signUpProfileImage.name : "upload profile image"}
                 <input id="profileImage" onChange={(e) => setSignUpProfileImage(e.target.files?.[0] || null)} type="file" accept="image/*" className="hidden" />
               </label>
-            </div>``
+            </div>
             <input required onChange={(e) => setSignUpPassword(e.target.value)} value={signUpPassword} type="password" placeholder="password" className="mt-2 px-4 py-2 rounded-md border-b border-accent w-full" />
             {error && <p className="text-red-500">{error}</p>}
             <div className="flex w-full justify-between mt-4">
               <button type="button" disabled={isLoading} tabIndex={-1} className="border border-white px-4 py-2 rounded-md cursor-pointer" onClick={handleSignUpModalClose}>cancel</button>
-              <button type="submit" disabled={isLoading} className="bg-accent px-4 py-2 text-black rounded-md cursor-pointer">{isLoading ? "signing up..." : "sign up"}</button>
+              <button type="submit" disabled={isLoading} className={`bg-accent px-4 py-2 text-black rounded-md cursor-pointer hover:bg-accent-hover ${isLoading ? 'bg-accent-hover' : ''} `}>{isLoading ? "signing up..." : "sign up"}</button>
             </div>
           </form>
         </div>
@@ -173,13 +173,13 @@ export default function Register() {
       {isLoginModalOpen && (
         <div className="fixed inset-0 flex flex-col items-center justify-center bg-black bg-opacity-50">
           <h2 className="text-xl text-accent">log in</h2>
-          <form onSubmit={handleLoginSubmit} className="w-2/3 p-4 flex flex-col items-center justify-center">
+          <form onSubmit={handleLoginSubmit} className="w-2/3 p-4 flex flex-col items-center justify-center lg:w-1/3">
             <input onChange={(e) => setLoginUsername(e.target.value)} value={loginUsername} type="text" placeholder="username" className="mt-2 px-4 py-2 rounded-md border-b border-accent w-full" />
             <input onChange={(e) => setLoginPassword(e.target.value)} value={loginPassword} type="password" placeholder="password" className="mt-2 px-4 py-2 rounded-md border-b border-accent w-full" />
             {error && <p className="text-red-500">{error}</p>}
             <div className="flex w-full justify-between mt-4">
               <button type="button" disabled={isLoading} tabIndex={-1} className="border px-4 py-2 border-white rounded-md cursor-pointer" onClick={handleLoginModalClose}>cancel</button>
-              <button type="submit" disabled={isLoading} className="bg-accent px-4 py-2 text-black rounded-md cursor-pointer">{isLoading ? "logging in..." : "log in"}</button>
+              <button type="submit" disabled={isLoading} className={`bg-accent px-4 py-2 text-black rounded-md cursor-pointer hover:bg-accent-hover ${isLoading ? 'bg-accent-hover' : ''} `}>{isLoading ? "logging in..." : "log in"}</button>
             </div>
           </form>
         </div>

@@ -39,9 +39,11 @@ export default function Profile() {
     username: '',
     actualName: '',
     fileName: 'No file selected',
+    bio: ''
   })
   const [isLoading, setIsLoading] = useState(false)
   const [isChanging, setIsChanging] = useState(false)
+  const [ownerName, setOwnerName] = useState('')
 
   const navigate = useNavigate()
 
@@ -87,6 +89,7 @@ export default function Profile() {
         username: userData.username,
         actualName: userData.actualName,
         fileName: 'No file selected',
+        bio: userData.bio
       });
 
       const token = localStorage.getItem('token');
@@ -140,7 +143,6 @@ export default function Profile() {
   }
 
   const handleEditSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
     setIsLoading(true)
     const formData = new FormData(e.currentTarget as HTMLFormElement)
     console.log('Form data:', Object.fromEntries(formData))
@@ -172,6 +174,13 @@ export default function Profile() {
 
   useEffect(() => {
     fetchUser()
+    const loggedInUser = getLoggedInUser()
+    if (loggedInUser === username) {
+      setOwnerName('your')
+    } else {
+      setOwnerName(`${username}'s`)
+    }
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [username, loggedInUserId])
 
@@ -186,15 +195,17 @@ export default function Profile() {
     return () => window.removeEventListener('storage', handleStorageChange)
   }, [loggedInUserId])
 
+
   return (
     <>
       <Header />
       {!user ? (
-        <p className='text-xl flex justify-center items-center'>Loading...</p>
+        <div className='text-4xl flex justify-center items-center h-screen'>loading...</div>
       ) :
-        <div className='pb-20'>
+        <div className='pb-20 px-4 flex flex-col lg:px-0 lg:w-1/2 lg:mx-auto xl:w-1/3'>
           <ProfileCard
             username={user?.username}
+            ownerName={ownerName}
             actualName={user?.actualName}
             profileImage={user?.profileImage}
             following={user?.following}
@@ -203,6 +214,7 @@ export default function Profile() {
             averageGrade={user?.averageGrade}
             followersList={followers}
             followingList={following}
+            bio={user?.bio}
           >
             {loggedInUserId !== user?.id && (
               <button
@@ -236,7 +248,7 @@ export default function Profile() {
               title='edit profile'
               isOpen={isEditModalOpen}
             >
-              <form onSubmit={handleEditSubmit} className='flex flex-col gap-4'>
+              <form onSubmit={handleEditSubmit} className='flex flex-col gap-4 py-4'>
                 <div className='flex flex-col'>
                   <input
                     onChange={(e) => setEditForm({ ...editForm, username: e.target.value })}
@@ -272,6 +284,14 @@ export default function Profile() {
 
                     </label>
                   </div>
+                  <span className="text-gray-500">{editForm.fileName}</span>
+                  <textarea
+                    onChange={(e) => setEditForm({ ...editForm, bio: e.target.value })} value={editForm.bio}
+                    placeholder="bio"
+                    className="mt-2 px-4 py-2 rounded-md border-b border-b-accent w-full"
+                    name="bio"
+                    rows={4}
+                  />
                 </div>
                 <button
                   type='submit'
@@ -288,7 +308,7 @@ export default function Profile() {
             <div className='pb-16'>
               {user?.posts?.length > 0 ? (
                 user.posts.map((post: Post) => (
-                  <Link to={`/post/${post.id}`} key={post.id}>
+                  <Link to={`/post/${post.id}`} key={post.id} state={{ from: 'profile' }}>
                     <PostCard
                       id={post.id}
                       rating={post.rating}

@@ -2,6 +2,8 @@
 
 sndtrack é uma aplicação web moderna desenvolvida com React e TypeScript para rastrear e gerenciar suas músicas favoritas.
 
+[📝 Changelog](./CHANGELOG.md)
+
 ## 🚀 Tecnologias
 
 - [React](https://reactjs.org/) - Biblioteca JavaScript para construção de interfaces

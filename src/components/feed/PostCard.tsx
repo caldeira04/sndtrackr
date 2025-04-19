@@ -27,7 +27,7 @@ export default function Card({ username, profileImage, rating, albumImage, album
       {/* profile card */}
       {username && profileImage ? (
         <div className='flex items-center space-x-4'>
-          <img src={profileImage} alt={username} className='w-12 rounded-full' />
+          <img src={profileImage} alt='no-pic' className='w-12 rounded-full' />
           <div className='flex items-center justify-between w-full'>
             <div>
               <h2>{username}</h2>
@@ -62,7 +62,7 @@ export default function Card({ username, profileImage, rating, albumImage, album
       </div>
       <div>
         <p className='text-accent text-4xl'>“</p>
-        <p>{reviewText}</p>
+        <p className='text-white whitespace-pre-wrap'>{reviewText}</p>
       </div>
     </div>
   )
