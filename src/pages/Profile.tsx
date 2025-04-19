@@ -34,7 +34,6 @@ export default function Profile() {
       return null
     }
   }
-  const [loggedInUser, setLoggedInUser] = useState(getLoggedInUser())
   const [isEditModalOpen, setIsEditModalOpen] = useState(false)
   const [editForm, setEditForm] = useState({
     username: '',
@@ -176,7 +175,6 @@ export default function Profile() {
   useEffect(() => {
     fetchUser()
     const loggedInUser = getLoggedInUser()
-    setLoggedInUser(loggedInUser)
     if (loggedInUser === username) {
       setOwnerName('your')
     } else {
