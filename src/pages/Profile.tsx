@@ -200,7 +200,7 @@ export default function Profile() {
     <>
       <Header />
       {!user ? (
-        <p className='text-4xl flex justify-center items-center h-screen'>loading...</p>
+        <div className='text-4xl flex justify-center items-center h-screen'>loading...</div>
       ) :
         <div className='pb-20 px-4 flex flex-col lg:px-0 lg:w-1/2 lg:mx-auto xl:w-1/3'>
           <ProfileCard

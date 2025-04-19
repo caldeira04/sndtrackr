@@ -45,7 +45,7 @@ export default function ProfileCard({ username, ownerName, actualName, profileIm
             <p className="cursor-pointer" onClick={() => openModal('followers')}>followers: {followers}</p>
             <p className="cursor-pointer" onClick={() => openModal('following')}>following: {following}</p>
           </div>
-          <p>{children}</p>
+          <div>{children}</div>
         </div>
       </div>
 
