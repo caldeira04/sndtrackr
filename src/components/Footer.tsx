@@ -26,23 +26,28 @@ export default function Footer() {
   ]
 
   return (
-    <footer className='text-main text-xs fixed bottom-0 left-0 w-full h-20 justify-center items-center '>
-      <div className='flex px-8 justify-between items-center h-full' style={{ background: 'linear-gradient(180deg, #000 0%, #002F2F 100%)' }}>
+    <footer className=' text-[8pt] fixed bottom-0 left-0 w-full h-20 justify-center items-center' style={{ background: 'linear-gradient(180deg, #000 0%, #002F2F 100%)' }}>
+      <div className='flex px-8 justify-between items-center h-full w-full mx-auto md:w-1/2 lg:w-1/2 xl:w-1/3'>
         {navItems.map((item) => (
           <NavLink
             key={item.path}
             to={item.path}
           >
             {item.isPlayButton && item.component ? (
-              <item.component />
+              <div className='flex flex-col justify-start'>
+                <item.component />
+              </div>
             ) : (
-              <FontAwesomeIcon icon={item.icon!} size='3x' />
+              <div className='flex flex-col justify-start items-center'>
+                <FontAwesomeIcon icon={item.icon!} size='3x' />
+                {item.path === window.location.pathname ? (
+                  <div className={`h-1 mt-2 block rounded-lg w-full bg-accent`} />
+                ) : (
+                  <div className={`h-1 mt-2 block rounded-lg w-full bg-transparent`} />
+                )}
+              </div>
             )
             }
-            {/* Barrinha azul para a rota ativa */}
-            {window.location.pathname === item.path && (
-              <span className="absolute -top-1 left-1/2 transform -translate-x-1/2 w-6 h-1 bg-teal-400 rounded-b-md" />
-            )}
           </NavLink>
         ))}
       </div>
