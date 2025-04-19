@@ -142,7 +142,6 @@ export default function Profile() {
   }
 
   const handleEditSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
     setIsLoading(true)
     const formData = new FormData(e.currentTarget as HTMLFormElement)
     console.log('Form data:', Object.fromEntries(formData))
@@ -192,9 +191,9 @@ export default function Profile() {
     <>
       <Header />
       {!user ? (
-        <p className='text-xl flex justify-center items-center'>Loading...</p>
+        <p className='text-4xl flex justify-center items-center h-screen'>loading...</p>
       ) :
-        <div className='pb-20'>
+        <div className='pb-20 px-4 flex flex-col lg:px-0 lg:w-1/2 lg:mx-auto xl:w-1/3'>
           <ProfileCard
             username={user?.username}
             actualName={user?.actualName}
@@ -239,7 +238,7 @@ export default function Profile() {
               title='edit profile'
               isOpen={isEditModalOpen}
             >
-              <form onSubmit={handleEditSubmit} className='flex flex-col gap-4'>
+              <form onSubmit={handleEditSubmit} className='flex flex-col gap-4 py-4'>
                 <div className='flex flex-col'>
                   <input
                     onChange={(e) => setEditForm({ ...editForm, username: e.target.value })}

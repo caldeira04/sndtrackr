@@ -67,7 +67,7 @@ export default function Post() {
   return (
     <>
       <Header />
-      <div className="w-full px-4 flex flex-col justify-between">
+      <div className="w-full px-4 flex flex-col justify-between mx-auto md:w-1/2 lg:px-0 lg:w-1/2 xl:w-1/3">
         <div>
           {/* profile card */}
           <div className='flex items-center space-x-4'>

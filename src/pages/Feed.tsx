@@ -39,7 +39,7 @@ export default function Feed() {
   return (
     <>
       <Header />
-      <div className='pb-20'>
+      <div className='pb-20 px-4 flex flex-col mx-auto md:w-1/2 lg:px-0 lg:w-1/2 lg:mx-auto xl:w-1/3'>
         <h2 className='text-accent'>friend's activity</h2>
         <div>
           {posts.map((post) => (

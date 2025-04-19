@@ -26,8 +26,8 @@ export default function Footer() {
   ]
 
   return (
-    <footer className=' text-[8pt] fixed bottom-0 left-0 w-full h-20 justify-center items-center '>
-      <div className='flex px-8 justify-between items-center h-full' style={{ background: 'linear-gradient(180deg, #000 0%, #002F2F 100%)' }}>
+    <footer className=' text-[8pt] fixed bottom-0 left-0 w-full h-20 justify-center items-center' style={{ background: 'linear-gradient(180deg, #000 0%, #002F2F 100%)' }}>
+      <div className='flex px-8 justify-between items-center h-full w-full mx-auto md:w-1/2 lg:w-1/2 xl:w-1/3'>
         {navItems.map((item) => (
           <NavLink
             key={item.path}
