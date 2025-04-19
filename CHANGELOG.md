@@ -2,6 +2,13 @@
 
 ## 0.0.2 (2025-22-04)
 ### Features
-- Added bio item to profile
-- Added working tab indicator
+#### General
+- Added current tab indicator
 - Added responsive design, now supporting bigger screens
+
+#### Profile
+- Added bio item to profile
+
+#### Reviews
+- Added edit review function
+- Now colors stars on hover

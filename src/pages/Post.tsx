@@ -13,6 +13,9 @@ export default function Post() {
   const getLoggedInUserId = () => JSON.parse(localStorage.getItem('user') || '{}')?.id
   const loggedInUserId = getLoggedInUserId();
   const [isLoading, setIsLoading] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
+  const [rating, setRating] = useState<number>(0);
+  const [hoveredStar, setHoveredStar] = useState<number>(rating);
 
   const fetchPost = async () => {
     try {
@@ -22,6 +25,7 @@ export default function Post() {
       }
       const data = await response.json();
       setPost(data);
+      setRating(data.rating);
     } catch (error) {
       console.error("Error fetching post:", error);
     }
@@ -39,6 +43,35 @@ export default function Post() {
       day: "numeric",
     })
     : "";
+
+  const submitEdit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsEditing(false);
+    try {
+      const response = await fetch(`${API_BASE_URL}/posts/${post?.id}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          reviewText: post?.reviewText,
+          rating: rating || post?.rating,
+        }),
+      });
+      if (!response.ok) {
+        setIsEditing(true);
+        throw new Error("Network response was not ok");
+      }
+      setIsEditing(false);
+    } catch (error) {
+      console.error("Error updating post:", error);
+    }
+  }
+
+  const handleEdit = async () => {
+    setIsEditing(true);
+    setHoveredStar(rating);
+  }
 
   const handleDelete = async () => {
     setIsLoading(true);
@@ -77,27 +110,78 @@ export default function Post() {
               <p className="opacity-50 text-sm">{timeAgo}</p>
             </div>
           </div>
-          <div className='flex items-center justify-center w-full p-4'>
-            {[...Array(5)].map((_, index) => (
-              <FontAwesomeIcon key={index} icon={faStar} className={index < Number(post?.rating) ? 'text-accent' : 'text-main'} />
-            ))}
-          </div>
           <div className='flex flex-col items-center gap-4'>
             <p className="opacity-50 text-sm">{post?.artistName} ({post?.year})</p>
             <img src={post?.albumImage} alt={post?.albumName} className='w-40' />
             <h3>{post?.albumName}</h3>
           </div>
           <div className='flex flex-col p-4 space-y-2'>
+
+            <div className='flex items-center justify-center w-full p-4'>
+              {isEditing ? (
+                [...Array(5)].map((_, index) => {
+                  const starValue = index + 1
+                  return (
+                    <label key={starValue} className='cursor-pointer'>
+                      <input
+                        type="radio"
+                        name="rating"
+                        value={starValue}
+                        className='hidden'
+                        onChange={() => setRating(starValue)}
+                        required
+                      />
+                      <FontAwesomeIcon
+                        onMouseEnter={() => setHoveredStar(starValue)}
+                        onMouseLeave={() => setHoveredStar(rating)}
+                        icon={faStar}
+                        className={`text-2xl transition-colors duration-200 ${hoveredStar || rating >= starValue ? 'text-accent' : 'text-main'}
+                            ${hoveredStar >= starValue ? 'text-accent' : 'text-white'} `}
+                      />
+                    </label>
+                  )
+                })
+              ) : (
+                [...Array(5)].map((_, index) => (
+                  <FontAwesomeIcon
+                    key={index}
+                    icon={faStar}
+                    className={`text-2xl ${index < Number(rating) ? 'text-accent' : 'text-main'}`} />
+                ))
+              )}
+            </div>
             <p className='text-accent text-4xl'>“</p>
-            <p>{post?.reviewText}</p>
+            {isEditing ? (
+              <textarea
+                value={post?.reviewText}
+                onChange={(e) => setPost({ ...post, reviewText: e.target.value })}
+                rows={4}
+                className="border border-gray-300 rounded-md p-2 w-full"
+              />
+            ) : (
+              <p>{post?.reviewText}</p>
+            )}
           </div>
         </div>
         {loggedInUserId === post?.user?.id && (
-          <button onClick={handleDelete} disabled={isLoading} className={`self-end bg-red-500 text-white px-4 py-2 rounded-md mt-4 cursor-pointer ${isLoading ? 'cursor-not-allowed bg-gray-600' : ''}`}>
-            {isLoading ? 'deleting review...' : 'delete review'}
-          </button >
+          <div className="self-end gap-2 flex flex-row">
+            {isEditing ? (
+              <button onClick={(e) => submitEdit(e)} disabled={isLoading} className={`border border-white text-white px-4 py-2 rounded-md mt-4 cursor-pointer`}>
+                submit review
+              </button >
+
+            ) : (
+              <button onClick={handleEdit} disabled={isLoading} className={`border border-white text-white px-4 py-2 rounded-md mt-4 cursor-pointer ${isLoading ? 'cursor-not-allowed bg-gray-600' : ''}`}>
+                edit review
+              </button >
+
+            )}
+            <button onClick={handleDelete} disabled={isLoading} className={`bg-red-500 text-white px-4 py-2 rounded-md mt-4 cursor-pointer ${isLoading ? 'cursor-not-allowed bg-gray-600' : ''}`}>
+              {isLoading ? 'deleting review...' : 'delete review'}
+            </button >
+          </div>
         )}
-      </div>
+      </div >
       <Footer />
     </>
   )

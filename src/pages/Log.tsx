@@ -14,8 +14,9 @@ export default function Log() {
   const [query, setQuery] = useState('')
   const [selectedAlbum, setSelectedAlbum] = useState<Album | null>(null)
   const [isModalOpen, setIsModalOpen] = useState(false)
-  const [rating, setRating] = useState<number | null>(null)
+  const [rating, setRating] = useState<number>(0)
   const [isLoading, setIsLoading] = useState(false)
+  const [hoveredStar, setHoveredStar] = useState<number>(rating)
   const navigate = useNavigate()
 
   const fetchAlbums = async (searchQuery: string) => {
@@ -156,11 +157,11 @@ export default function Log() {
                         />
                         <FontAwesomeIcon
                           icon={faStar}
-                          className={
-                            rating && starValue <= rating
-                              ? 'text-accent text-2xl'
-                              : 'text-gray-400 text-2xl'
-                          }
+                          onMouseEnter={() => setHoveredStar(starValue)}
+                          onMouseLeave={() => setHoveredStar(rating)}
+                          className={`text-2xl transition-colors duration-200
+                            ${hoveredStar >= starValue ? 'text-accent' : 'text-white'}
+                          `}
                         />
                       </label>
                     )
