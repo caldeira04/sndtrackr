@@ -9,11 +9,6 @@ import { API_BASE_URL } from '../config'
 
 export default function Feed() {
   const [posts, setPosts] = useState<Post[]>([])
-  const timeAgo = new Date().toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric'
-  })
 
   const fetchFeed = async () => {
     try {
@@ -54,7 +49,7 @@ export default function Feed() {
                 artistName={post.artistName}
                 year={post.year}
                 reviewText={post.reviewText}
-                createdAt={timeAgo}
+                createdAt={post.createdAt}
               />
             </Link>
           ))}
