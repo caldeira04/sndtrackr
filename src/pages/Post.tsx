@@ -12,6 +12,7 @@ export default function Post() {
   const [post, setPost] = useState<PostDraft>();
   const getLoggedInUserId = () => JSON.parse(localStorage.getItem('user') || '{}')?.id
   const loggedInUserId = getLoggedInUserId();
+  const [isPageLoading, setIsPageLoading] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [rating, setRating] = useState<number>(0);
@@ -28,6 +29,7 @@ export default function Post() {
       const data = await response.json();
       setPost(data);
       setRating(data.rating);
+      setIsPageLoading(false);
     } catch (error) {
       console.error("Error fetching post:", error);
     }
@@ -115,7 +117,13 @@ export default function Post() {
           )}
         </div>
         <div>
+          {isPageLoading && (
+            <div className="flex items-center justify-center h-screen">
+              <div className="w-10 h-10 border-4 border-t-transparent border-accent rounded-full animate-spin"></div>
+            </div>
+          )}
           {/* profile card */}
+
           <div className='flex items-center justify-between space-x-4'>
             <Link to={`/profile/${post?.user?.username}`}>
               <div className='flex items-center gap-4 w-full'>
