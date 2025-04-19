@@ -5,6 +5,7 @@
 #### General
 - Added current tab indicator
 - Added responsive design, now supporting bigger screens
+- Added return button to post page, redirecting to feed or profile
 
 #### Profile
 - Added bio item to profile

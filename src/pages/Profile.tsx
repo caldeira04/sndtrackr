@@ -298,7 +298,7 @@ export default function Profile() {
             <div className='pb-16'>
               {user?.posts?.length > 0 ? (
                 user.posts.map((post: Post) => (
-                  <Link to={`/post/${post.id}`} key={post.id}>
+                  <Link to={`/post/${post.id}`} key={post.id} state={{ from: 'profile' }}>
                     <PostCard
                       id={post.id}
                       rating={post.rating}

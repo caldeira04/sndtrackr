@@ -38,7 +38,7 @@ export default function Feed() {
         <h2 className='text-accent'>friend's activity</h2>
         <div>
           {posts.map((post) => (
-            <Link to={`/post/${post.id}`} key={post.id}>
+            <Link to={`/post/${post.id}`} key={post.id} state={{ from: 'feed' }}>
               <Card
                 id={post.id}
                 username={post.user?.username}

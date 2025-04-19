@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useParams, Link, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -16,6 +16,8 @@ export default function Post() {
   const [isEditing, setIsEditing] = useState(false);
   const [rating, setRating] = useState<number>(0);
   const [hoveredStar, setHoveredStar] = useState<number>(rating);
+  const location = useLocation();
+  const from = location.state?.from || 'direct'
 
   const fetchPost = async () => {
     try {
@@ -101,6 +103,17 @@ export default function Post() {
     <>
       <Header />
       <div className="w-full px-4 flex flex-col justify-between mx-auto md:w-1/2 lg:px-0 lg:w-1/2 xl:w-1/3">
+        <div className="pb-4">
+          {from === 'feed' ? (
+            <Link to="/feed" className="text-accent">
+              <span className="text-accent">←</span> return to feed
+            </Link>
+          ) : (
+            <Link to={`/profile/${post?.user?.username}`} className="text-accent">
+              <span className="text-accent">←</span> return to profile
+            </Link>
+          )}
+        </div>
         <div>
           {/* profile card */}
           <div className='flex items-center space-x-4'>
