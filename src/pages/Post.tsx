@@ -1,11 +1,15 @@
-import { useParams, Link, useLocation } from "react-router-dom";
+import { useParams, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faStar } from "@fortawesome/free-solid-svg-icons";
 import { PostDraft } from "../utils/types";
 import { API_BASE_URL } from "../config";
+import UserProfileCard from "../components/posts/UserProfileCard";
+import AlbumDisplay from "../components/posts/AlbumDisplay";
+import SelfButtons from "../components/posts/SelfButtons";
+import HeaderReturn from "../components/posts/HeaderReturn";
+import Loading from "../components/Loading";
+import StarRating from "../components/posts/Rating";
 
 export default function Post() {
   const { id } = useParams();
@@ -16,7 +20,7 @@ export default function Post() {
   const [isLoading, setIsLoading] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [rating, setRating] = useState<number>(0);
-  const [hoveredStar, setHoveredStar] = useState<number>(rating);
+  const [hoveredStar, setHoveredStar] = useState<number>(0);
   const location = useLocation();
   const from = location.state?.from || 'direct'
 
@@ -105,106 +109,58 @@ export default function Post() {
     <>
       <Header />
       <div className="w-full px-4 flex flex-col justify-between mx-auto md:w-1/2 lg:px-0 lg:w-1/2 xl:w-1/3">
-        <div className="pb-4">
-          {from === 'feed' ? (
-            <Link to="/feed" className="text-accent">
-              <span className="text-accent">←</span> return to feed
-            </Link>
-          ) : (
-            <Link to={`/profile/${post?.user?.username}`} className="text-accent">
-              <span className="text-accent">←</span> return to profile
-            </Link>
-          )}
-        </div>
+        <HeaderReturn
+          from={from}
+          username={post?.user?.username}
+        />
         <div>
           {isPageLoading && (
-            <div className="flex items-center justify-center h-screen">
-              <div className="w-10 h-10 border-4 border-t-transparent border-accent rounded-full animate-spin"></div>
-            </div>
+            <Loading />
           )}
           {/* profile card */}
 
-          <div className='flex items-center justify-between space-x-4'>
-            <Link to={`/profile/${post?.user?.username}`}>
-              <div className='flex items-center gap-4 w-full'>
-                <img src={post?.user?.profileImage} alt='no-pic' className='w-12 rounded-full' />
-                <h2>{post?.user?.username}</h2>
-              </div>
-            </Link>
-            <p className="opacity-50 text-sm">{timeAgo}</p>
-          </div>
-          <a href={post?.albumLink} target="_blank" className='flex flex-col items-center gap-4'>
-            <p className="opacity-50 text-sm">{post?.artistName} ({post?.year})</p>
-            <img src={post?.albumImage} alt={post?.albumName} className='w-40' />
-            <h3>{post?.albumName}</h3>
-            <p className="text-accent hover:underline">click to open on spotify</p>
-          </a>
-          <div className='flex flex-col p-4 space-y-2'>
-
-            <div className='flex items-center justify-center w-full p-4'>
-              {isEditing ? (
-                [...Array(5)].map((_, index) => {
-                  const starValue = index + 1
-                  return (
-                    <label key={starValue} className='cursor-pointer'>
-                      <input
-                        type="radio"
-                        name="rating"
-                        value={starValue}
-                        className='hidden'
-                        onChange={() => setRating(starValue)}
-                        required
-                      />
-                      <FontAwesomeIcon
-                        onMouseEnter={() => setHoveredStar(starValue)}
-                        onMouseLeave={() => setHoveredStar(rating)}
-                        icon={faStar}
-                        className={`text-2xl transition-colors duration-200 ${hoveredStar || rating >= starValue ? 'text-accent' : 'text-main'}
-                            ${hoveredStar >= starValue ? 'text-accent' : 'text-white'} `}
-                      />
-                    </label>
-                  )
-                })
-              ) : (
-                [...Array(5)].map((_, index) => (
-                  <FontAwesomeIcon
-                    key={index}
-                    icon={faStar}
-                    className={`text-2xl ${index < Number(rating) ? 'text-accent' : 'text-main'}`} />
-                ))
-              )}
-            </div>
-            <p className='text-accent text-4xl'>“</p>
-            {isEditing ? (
-              <textarea
-                value={post?.reviewText}
-                onChange={(e) => setPost({ ...post, reviewText: e.target.value })}
-                rows={4}
-                className="border border-gray-300 rounded-md p-2 w-full"
+          <UserProfileCard
+            username={post?.user?.username}
+            profileImage={post?.user?.profileImage}
+            createdAt={timeAgo}
+          />
+          <AlbumDisplay
+            albumLink={post?.albumLink}
+            artistName={post?.artistName}
+            year={post?.year}
+            albumImage={post?.albumImage}
+            albumName={post?.albumName}
+          />
+          <StarRating
+            rating={post?.rating || 0}
+            setRating={setRating}
+            isEditing={isEditing}
+            hoveredStar={hoveredStar}
+            setHoveredStar={setHoveredStar}
+          />
+          <p className="text-accent text-4xl">“</p>
+          {isEditing ? (
+            <textarea
+              value={post?.reviewText}
+              onChange={(e) => setPost({ ...post, reviewText: e.target.value })}
+              rows={4}
+              className="border border-gray-300 rounded-md p-2 w-full"
+            />
+          ) : (
+            <p className="whitespace-pre-wrap">{post?.reviewText}</p>
+          )}
+          {loggedInUserId === post?.user?.id && (
+            <div className="w-full flex justify-end">
+              <SelfButtons
+                handleEdit={handleEdit}
+                handleDelete={handleDelete}
+                isEditing={isEditing}
+                isLoading={isLoading}
+                submitEdit={submitEdit}
               />
-            ) : (
-              <p className="whitespace-pre-wrap">{post?.reviewText}</p>
-            )}
-          </div>
+            </div>
+          )}
         </div>
-        {loggedInUserId === post?.user?.id && (
-          <div className="self-end gap-2 flex flex-row">
-            {isEditing ? (
-              <button onClick={(e) => submitEdit(e)} disabled={isLoading} className={`border border-white text-white px-4 py-2 rounded-md mt-4 cursor-pointer`}>
-                submit review
-              </button >
-
-            ) : (
-              <button onClick={handleEdit} disabled={isLoading} className={`border border-white text-white px-4 py-2 rounded-md mt-4 cursor-pointer ${isLoading ? 'cursor-not-allowed bg-gray-600' : ''}`}>
-                edit review
-              </button >
-
-            )}
-            <button onClick={handleDelete} disabled={isLoading} className={`bg-red-500 text-white px-4 py-2 rounded-md mt-4 cursor-pointer ${isLoading ? 'cursor-not-allowed bg-gray-600' : ''}`}>
-              {isLoading ? 'deleting review...' : 'delete review'}
-            </button >
-          </div>
-        )}
       </div >
       <Footer />
     </>
