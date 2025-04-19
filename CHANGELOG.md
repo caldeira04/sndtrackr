@@ -4,3 +4,4 @@
 ### Features
 - Added bio item to profile
 - Added working tab indicator
+- Added responsive design, now supporting bigger screens
