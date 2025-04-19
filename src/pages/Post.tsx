@@ -125,11 +125,12 @@ export default function Post() {
             </Link>
             <p className="opacity-50 text-sm">{timeAgo}</p>
           </div>
-          <div className='flex flex-col items-center gap-4'>
+          <a href={post?.albumLink} target="_blank" className='flex flex-col items-center gap-4'>
             <p className="opacity-50 text-sm">{post?.artistName} ({post?.year})</p>
             <img src={post?.albumImage} alt={post?.albumName} className='w-40' />
             <h3>{post?.albumName}</h3>
-          </div>
+            <p className="text-accent hover:underline">click to open on spotify</p>
+          </a>
           <div className='flex flex-col p-4 space-y-2'>
 
             <div className='flex items-center justify-center w-full p-4'>

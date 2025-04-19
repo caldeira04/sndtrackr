@@ -62,6 +62,7 @@ export default function Log() {
       albumId: selectedAlbum.id,
       albumImage: selectedAlbum.images[0]?.url || '',
       albumName: selectedAlbum.name,
+      albumLink: selectedAlbum.url,
       artistName: selectedAlbum.artist,
       year: selectedAlbum.year,
       rating,

@@ -4,6 +4,7 @@ export interface Post {
   rating: number
   albumImage: string
   albumName: string
+  albumLink: string
   artistName: string
   year: number
   reviewText: string
@@ -19,6 +20,7 @@ export interface PostDraft {
   rating?: number
   albumImage?: string
   albumName?: string
+  albumLink?: string
   artistName?: string
   year?: number
   reviewText?: string
@@ -34,6 +36,7 @@ export interface PostDraft {
 export interface Album {
   id: number
   name: string
+  url: string
   artist: string
   year: number
   images: { height: number, url: string, width: number }[]
