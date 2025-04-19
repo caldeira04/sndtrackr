@@ -15,5 +15,8 @@
 - Now colors stars on hover
 
 ### Fixes
+#### General
+- Now post cards and individual posts support whitespace
+
 #### Feed
 - Fixed an issue where feed date was always set to today

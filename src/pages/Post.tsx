@@ -172,7 +172,7 @@ export default function Post() {
                 className="border border-gray-300 rounded-md p-2 w-full"
               />
             ) : (
-              <p>{post?.reviewText}</p>
+              <p className="whitespace-pre-wrap">{post?.reviewText}</p>
             )}
           </div>
         </div>

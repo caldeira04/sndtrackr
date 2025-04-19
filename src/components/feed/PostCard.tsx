@@ -62,7 +62,7 @@ export default function Card({ username, profileImage, rating, albumImage, album
       </div>
       <div>
         <p className='text-accent text-4xl'>“</p>
-        <p>{reviewText}</p>
+        <p className='text-white whitespace-pre-wrap'>{reviewText}</p>
       </div>
     </div>
   )
