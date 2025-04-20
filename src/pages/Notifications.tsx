@@ -60,7 +60,7 @@ export default function Notifications() {
   return (
     <>
       <Header />
-      <div className="flex flex-col items-center justify-center">
+      <div className="pb-20 flex flex-col items-center justify-center">
         <h1 className="text-2xl my-4">notifications</h1>
         {isLoading ? (
           <Loading />
