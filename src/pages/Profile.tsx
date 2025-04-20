@@ -78,8 +78,8 @@ export default function Profile() {
       userData.totalReviews = postsData.length;
       userData.averageGrade = averageGrade.toFixed(1);
 
-      const followersResponse = await fetch(`${API_BASE_URL}/followers/${userData.id}`);
-      const followingResponse = await fetch(`${API_BASE_URL}/following/${userData.id}`);
+      const followersResponse = await fetch(`${API_BASE_URL}/follow/followers/${userData.id}`);
+      const followingResponse = await fetch(`${API_BASE_URL}/follow/following/${userData.id}`);
       const followersList = await followersResponse.json();
       const followingList = await followingResponse.json();
       userData.followers = followersList.length;
@@ -97,7 +97,7 @@ export default function Profile() {
 
       const token = localStorage.getItem('token');
       if (token && loggedInUserId) {
-        const followCheck = await fetch(`${API_BASE_URL}/followers/${userData.id}`, {
+        const followCheck = await fetch(`${API_BASE_URL}/follow/followers/${userData.id}`, {
           headers: { 'Authorization': `Bearer ${token}` },
         });
         const followersData = await followCheck.json();
