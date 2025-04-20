@@ -17,6 +17,7 @@ export default function Log() {
   const [rating, setRating] = useState<number>(0)
   const [isLoading, setIsLoading] = useState(false)
   const [hoveredStar, setHoveredStar] = useState<number>(rating)
+  const [isSubmitting, setIsSubmitting] = useState(false)
   const navigate = useNavigate()
 
   const fetchAlbums = async (searchQuery: string) => {
@@ -51,7 +52,7 @@ export default function Log() {
 
   const handleSubmitReview = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    setIsLoading(true)
+    setIsSubmitting(true)
     const formData = new FormData(e.currentTarget)
     const rating = Number(formData.get('rating'))
     const reviewText = formData.get('reviewText') as string
@@ -89,12 +90,12 @@ export default function Log() {
       const newPost = await response.json()
       console.log('New post created:', newPost)
       setIsModalOpen(false)
-      setIsLoading(false)
+      setIsSubmitting(false)
       setSelectedAlbum(null)
       navigate('/feed')
     } catch (error) {
       console.error('Error creating post:', error)
-      setIsLoading(false)
+      setIsSubmitting(false)
     }
   }
 
@@ -109,6 +110,12 @@ export default function Log() {
           placeholder='search'
           value={query}
           onChange={(e) => setQuery(e.target.value)} />
+        {query.length > 0 && albums.length === 0 && (
+
+          <div className="flex items-center justify-center h-screen">
+            <div className="w-10 h-10 border-4 border-t-transparent border-accent rounded-full animate-spin"></div>
+          </div>
+        )}
         {albums.length > 0 ? (
           albums.map((album) => (
             <div onClick={() => handleAlbumClick(album)} className='cursor-pointer'>
@@ -174,7 +181,7 @@ export default function Log() {
                   <textarea name="reviewText" required className='mb-4 py-1 px-2 rounded-lg bg-gray-800 text-white h-24'></textarea>
                 </div>
               </div>
-              <button type="submit" className={`bg-accent text-black py-2 px-4 rounded-lg cursor-pointer ${isLoading ? 'bg-gray-600 cursor-not-allowed' : ''}`} disabled={isLoading} >{isLoading ? 'submitting...' : 'submit'}</button>
+              <button type="submit" className={`bg-accent text-black py-2 px-4 rounded-lg cursor-pointer ${isLoading ? 'bg-gray-600 cursor-not-allowed' : ''}`} disabled={isLoading} >{isSubmitting ? 'submitting...' : 'submit'}</button>
             </form>
 
           </Modal>

@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { User } from '../utils/types'
 import { API_BASE_URL } from '../config'
+import Loading from '../components/Loading'
 
 export default function Explore() {
   const [users, setUsers] = useState<User[]>([])
@@ -49,6 +50,9 @@ export default function Explore() {
           onChange={(e) => setQuery(e.target.value)}
           className="my-4 py-1 px-4 rounded-lg bg-gray-800 text-white w-full"
         />
+        {query.length > 0 && users.length === 0 && (
+          <Loading />
+        )}
         <div className="flex flex-col gap-4 w-full">
           {users.map((user: User) => (
             <div key={user.id} className="border border-accent p-4 rounded shadow">

@@ -8,6 +8,7 @@ import Profile from './pages/Profile'
 import Post from './pages/Post'
 import Register from './pages/Register'
 import Landing from './pages/Landing'
+import Notifications from './pages/Notifications'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
@@ -27,6 +28,7 @@ createRoot(document.getElementById('root')!).render(
         <Route path='/log' element={<ProtectedRoute><Log /></ProtectedRoute>} />
         <Route path='/messages' element={<ProtectedRoute><Messages /></ProtectedRoute>} />
         <Route path='/profile/:username' element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+        <Route path='/notifications' element={<ProtectedRoute><Notifications /></ProtectedRoute>} />
       </Routes>
     </StrictMode>
   </BrowserRouter>

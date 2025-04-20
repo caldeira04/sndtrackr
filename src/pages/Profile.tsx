@@ -8,6 +8,9 @@ import ProfileCard from '../components/profile/ProfileCard'
 import Modal from '../components/Modal'
 import { FollowUser, Post, User } from '../utils/types'
 import { API_BASE_URL } from '../config'
+import Loading from '../components/Loading'
+import FollowButtons from '../components/profile/FollowButtons'
+import ProfileButtons from '../components/profile/ProfileButtons'
 
 export default function Profile() {
   const { username } = useParams()
@@ -75,8 +78,8 @@ export default function Profile() {
       userData.totalReviews = postsData.length;
       userData.averageGrade = averageGrade.toFixed(1);
 
-      const followersResponse = await fetch(`${API_BASE_URL}/followers/${userData.id}`);
-      const followingResponse = await fetch(`${API_BASE_URL}/following/${userData.id}`);
+      const followersResponse = await fetch(`${API_BASE_URL}/follow/followers/${userData.id}`);
+      const followingResponse = await fetch(`${API_BASE_URL}/follow/following/${userData.id}`);
       const followersList = await followersResponse.json();
       const followingList = await followingResponse.json();
       userData.followers = followersList.length;
@@ -94,7 +97,7 @@ export default function Profile() {
 
       const token = localStorage.getItem('token');
       if (token && loggedInUserId) {
-        const followCheck = await fetch(`${API_BASE_URL}/followers/${userData.id}`, {
+        const followCheck = await fetch(`${API_BASE_URL}/follow/followers/${userData.id}`, {
           headers: { 'Authorization': `Bearer ${token}` },
         });
         const followersData = await followCheck.json();
@@ -200,7 +203,7 @@ export default function Profile() {
     <>
       <Header />
       {!user ? (
-        <div className='text-4xl flex justify-center items-center h-screen'>loading...</div>
+        <Loading />
       ) :
         <div className='pb-20 px-4 flex flex-col lg:px-0 lg:w-1/2 lg:mx-auto xl:w-1/3'>
           <ProfileCard
@@ -217,29 +220,19 @@ export default function Profile() {
             bio={user?.bio}
           >
             {loggedInUserId !== user?.id && (
-              <button
-                onClick={handleFollow}
-                className={`cursor-pointer bg-black  border py-2 px-4 rounded ${isFollowing ? 'border border-accent text-accent' : 'font-bold text-white'} ${isChanging ? 'cursor-not-allowed text-gray-500 border-gray-500 font-normal' : ''}`}
-                disabled={isChanging}
-              >
-                {isChanging ? isFollowing ? 'unfollowing...' : 'following...' : isFollowing ? 'unfollow' : 'follow'}
-              </button>
+              <FollowButtons
+                isFollowing={isFollowing}
+                isChanging={isChanging}
+                handleFollow={handleFollow}
+              />
             )}
 
             {loggedInUserId === user?.id && (
-              <div className='flex gap-2'>
-                <button
-                  className='cursor-pointer bg-black text-white border border-accent py-2 px-4 rounded'
-                  onClick={() => setIsEditModalOpen(true)}>
-                  edit profile
-                </button>
-                <button
-                  className='cursor-pointer bg-black text-white border border-accent py-2 px-4 rounded'
-                  onClick={handleLogout}
-                >
-                  logout
-                </button>
-              </div>
+              <ProfileButtons
+                handleEdit={() => setIsEditModalOpen(true)}
+                handleLogout={handleLogout}
+              />
+
             )}
           </ProfileCard>
           {isEditModalOpen && (

@@ -1,7 +1,7 @@
 import { faUser, faCompass, faNewspaper, faEnvelope } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { NavLink } from 'react-router-dom'
-import PlayBtn from './playBtn'
+import PlayButton from './footer/PlayButton'
 
 export default function Footer() {
   let user = null
@@ -20,7 +20,7 @@ export default function Footer() {
   const navItems = [
     { path: '/feed', icon: faNewspaper },
     { path: '/explore', icon: faCompass },
-    { path: '/log', component: PlayBtn, isPlayButton: true },
+    { path: '/log', component: PlayButton, isPlayButton: true },
     { path: '/messages', icon: faEnvelope },
     { path: username ? `/profile/${username}` : '/register', icon: faUser },
   ]

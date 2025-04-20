@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.1.0 (2025-22-04)
+## 0.2.0 (2025-21-04)
+### Features
+#### General
+- Added notifications
+
+## 0.1.0 (2025-19-04)
 ### Features
 #### General
 - Added current tab indicator

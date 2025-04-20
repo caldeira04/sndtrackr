@@ -6,9 +6,11 @@ import { Link } from 'react-router-dom'
 import Footer from '../components/Footer'
 import { Post } from '../utils/types'
 import { API_BASE_URL } from '../config'
+import Loading from '../components/Loading'
 
 export default function Feed() {
   const [posts, setPosts] = useState<Post[]>([])
+  const [isLoading, setIsLoading] = useState(true)
 
   const fetchFeed = async () => {
     try {
@@ -22,6 +24,7 @@ export default function Feed() {
       }
       const data: Post[] = await response.json()
       setPosts(data)
+      setIsLoading(false)
     } catch (error) {
       console.error('Error fetching feed:', error)
     }
@@ -33,6 +36,9 @@ export default function Feed() {
 
   return (
     <>
+      {isLoading && (
+        <Loading />
+      )}
       <Header />
       <div className='pb-20 px-4 flex flex-col mx-auto md:w-1/2 lg:px-0 lg:w-1/2 lg:mx-auto xl:w-1/3'>
         <h2 className='text-accent'>friend's activity</h2>

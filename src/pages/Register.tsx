@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { API_BASE_URL } from "../config";
 
 export default function Register() {
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
@@ -61,7 +62,7 @@ export default function Register() {
     if (signUpProfileImage) formData.append('profileImage', signUpProfileImage)
 
     try {
-      const response = await fetch('https://backend-sndtrackr.vercel.app/register', {
+      const response = await fetch(`${API_BASE_URL}/account/register`, {
         method: 'POST',
         body: formData
       })
@@ -106,7 +107,7 @@ export default function Register() {
     }
 
     try {
-      const response = await fetch('https://backend-sndtrackr.vercel.app/login', {
+      const response = await fetch(`${API_BASE_URL}/account/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(loginData)

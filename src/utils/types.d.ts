@@ -60,3 +60,15 @@ interface User {
   bio?: string
   posts: Post[]
 }
+
+interface Notification {
+  id: number
+  type: string
+  fromUser: {
+    id: number
+    username: string
+    profileImage: string
+  }
+  seen: boolean
+  createdAt: string
+}
