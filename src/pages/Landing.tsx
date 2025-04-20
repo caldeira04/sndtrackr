@@ -57,7 +57,7 @@ export default function LandingPage() {
 
       <footer className="mt-auto pt-10 text-sm text-gray-600 flex flex-col items-center justify-center">
         <div>
-          beta 0.1.0 —{" "}
+          beta 0.2.0 —{" "}
           <Link to="/" className="text-accent hover:underline">
             sndtrackr.vercel.app
           </Link>
