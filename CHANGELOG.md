@@ -1,4 +1,9 @@
 # Changelog
+## 0.4.0 (2025-22-04)
+### Features
+#### General
+- Added share post button
+- Share post downloads a review card to your device, making it easy to post anywhere
 
 ## 0.3.1 (2025-22-04)
 ### Fixes
