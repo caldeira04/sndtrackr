@@ -1,0 +1,104 @@
+{
+  "post": {
+    "clickToOpen": "abrir no spotify",
+    "buttons": {
+      "returnToFeed": "voltar ao feed",
+      "returnToProfile": "voltar ao perfil",
+      "self": {
+        "submit": "enviar avaliação",
+        "edit": "editar avaliação",
+        "deleting": "excluindo avaliação",
+        "delete": "excluir avaliação"
+      }
+    }
+  },
+  "feed": {
+    "title": "atividade de amigos"
+  },
+  "explore": {
+    "title": "buscar por outros usuários",
+    "searchPlaceholder": "buscar"
+  },
+  "log": {
+    "title": "registrar novo álbum",
+    "searchPlaceholder": "buscar",
+    "empty": {
+      "list": "pesquise por um álbum",
+      "notFound": "não foram encontrados álbuns"
+    },
+    "modal": {
+      "title": "registrar novo álbum",
+      "rating": "avaliação",
+      "review": "escreva sua avaliação"
+    }
+  },
+  "messages": {
+    "title": "mensagens",
+    "placeholderText": "oops, esta página ainda está em desenvolvimento!"
+  },
+  "profile": {
+    "title": "perfil de {{username}}",
+    "yourTitle": "seu perfil",
+    "aka": "vulgo",
+    "totalReviews": "total de avaliações",
+    "averageGrade": "média de avaliações",
+    "followers": "seguidores",
+    "following": "seguindo",
+    "buttons": {
+      "follow": "seguir",
+      "unfollow": "deixar de seguir",
+      "following": "seguindo",
+      "unfollowing": "deixando de seguir",
+      "editProfile": "editar perfil",
+      "logout": "sair"
+    },
+    "editModal": {
+      "title": "editar perfil",
+      "username": "nome de usuário",
+      "actualName": "nome real",
+      "profileImage": "enviar nova foto de perfil",
+      "bio": "escreva uma breve descrição sobre você",
+      "save": "salvar alterações",
+      "saving": "salvando..."
+    },
+    "lastReviews": "últimas avaliações deste usuário",
+    "noReviews": "este usuário ainda não tem avaliações"
+  },
+  "notifications": {
+    "title": "notificações",
+    "empty": "sem notificações",
+    "startFollowing": "<bold>{{followerName}}</bold> começou a seguir você"
+  },
+  "landing": {
+    "pronunciation": "pronunciado 'soundtracker'",
+    "description": "a rede social para amantes de música",
+    "getStarted": "começar",
+    "whatIs": "o que é o sndtrackr?",
+    "subdescription": "sndtrackr conecta amantes de música através de reviews. registre os álbuns que você ouvir, avalie, escreva seus pensamentos e compartilhe com seus amigos. é como se fosse o letterboxd —  mas para álbuns.",
+    "features": {
+      "title": "funcionalidades",
+      "f1": "feed de atividade de amigos com as últimas avaliações",
+      "f2": "perfil com estatísticas do usuário e avaliações",
+      "f3": "buscar álbuns diretamente do spotify",
+      "f4": "sistema de avaliação detalhado com reviews"
+    }
+  },
+  "register": {
+    "title": "registrar-se",
+    "form": {
+      "username": "nome de usuário",
+      "actualName": "nome real",
+      "email": "email",
+      "profileImage": "enviar foto de perfil",
+      "password": "senha",
+      "cancel": "cancelar",
+      "register": "registrar",
+      "registering": "registrando..."
+    }
+  },
+  "login": {
+    "prompt": "já tem conta?",
+    "title": "entrar",
+    "logging": "entrando..."
+  }
+}

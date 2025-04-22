@@ -1,4 +1,13 @@
 # Changelog
+## 0.3.0 (2025-22-04)
+### Features
+#### General
+- All site is now properly translated in both english or portuguese
+
+## 0.2.1 (2025-22-04)
+### Features
+#### General
+- Now displays the username on the post url
 
 ## 0.2.0 (2025-21-04)
 ### Features

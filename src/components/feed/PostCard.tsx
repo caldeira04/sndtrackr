@@ -2,7 +2,6 @@ import '../../assets/index.css'
 import { faStar } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
-// Definindo a interface para os props
 interface CardProps {
   id: number
   username?: string;

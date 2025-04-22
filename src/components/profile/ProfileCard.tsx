@@ -2,8 +2,10 @@ import { useState } from "react";
 import Modal from "../Modal";
 import { Link } from "react-router-dom";
 import { FollowUser } from "../../utils/types";
+import { useTranslation } from "react-i18next";
 
 interface ProfileProps {
+  isOwnProfile: boolean;
   username: string;
   ownerName: React.ReactNode;
   actualName: string;
@@ -18,23 +20,28 @@ interface ProfileProps {
   children: React.ReactNode;
 }
 
-export default function ProfileCard({ username, ownerName, actualName, profileImage, following, followers, totalReviews, averageGrade, followersList, followingList, bio, children }: ProfileProps) {
-
+export default function ProfileCard({ isOwnProfile, username, ownerName, actualName, profileImage, following, followers, totalReviews, averageGrade, followersList, followingList, bio, children }: ProfileProps) {
+  const { t } = useTranslation();
   const [modalType, setModalType] = useState<"followers" | "following" | null>(null);
   const openModal = (type: "followers" | "following") => { setModalType(type); };
   const closeModal = () => { setModalType(null); };
+  const profileTitle = isOwnProfile
+    ? t('profile.yourTitle')
+    : t('profile.title', { username: ownerName });
 
   return (
     <>
-      <h1 className='text-accent'>{ownerName} profile</h1>
+      <h1 className='text-accent'>
+        {profileTitle}
+      </h1>
       <div className='flex flex-col py-8 space-y-4'>
         <div className='flex flex-row items-center justify-center pb-4'>
           <img src={profileImage} alt='no-pic' className='w-24 rounded-full' />
           <div className="px-8">
             <h2 className='text-2xl'>{username}</h2>
-            <h3 className='text-sm opacity-50'>(a.k.a. {actualName})</h3>
-            <p>total reviews: {totalReviews}</p>
-            <p>average grading: {averageGrade}</p>
+            <h3 className='text-sm opacity-50'>({t('profile.aka')} {actualName})</h3>
+            <p>{t('profile.totalReviews')}: {totalReviews}</p>
+            <p>{t('profile.averageGrade')}: {averageGrade}</p>
           </div>
         </div>
         <div className="pb-4">
@@ -42,8 +49,8 @@ export default function ProfileCard({ username, ownerName, actualName, profileIm
         </div>
         <div className="space-y-2 flex items-center justify-between">
           <div>
-            <p className="cursor-pointer" onClick={() => openModal('followers')}>followers: {followers}</p>
-            <p className="cursor-pointer" onClick={() => openModal('following')}>following: {following}</p>
+            <p className="cursor-pointer" onClick={() => openModal('followers')}>{t('profile.followers')}: {followers}</p>
+            <p className="cursor-pointer" onClick={() => openModal('following')}>{t('profile.following')}: {following}</p>
           </div>
           <div>{children}</div>
         </div>
@@ -53,7 +60,7 @@ export default function ProfileCard({ username, ownerName, actualName, profileIm
       <Modal
         isOpen={modalType === 'followers'}
         onClose={closeModal}
-        title="followers"
+        title={t('profile.followers')}
       >
         <ul>
           {followersList?.map(f => (
@@ -72,7 +79,7 @@ export default function ProfileCard({ username, ownerName, actualName, profileIm
       <Modal
         isOpen={modalType === 'following'}
         onClose={closeModal}
-        title="following"
+        title={t('profile.following')}
       >
         <ul>
           {followingList?.map(f => (

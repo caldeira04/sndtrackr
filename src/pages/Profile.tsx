@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
@@ -13,6 +14,7 @@ import FollowButtons from '../components/profile/FollowButtons'
 import ProfileButtons from '../components/profile/ProfileButtons'
 
 export default function Profile() {
+  const { t } = useTranslation()
   const { username } = useParams()
   const [user, setUser] = useState<User | null>(null)
   const [isFollowing, setIsFollowing] = useState(false)
@@ -179,9 +181,9 @@ export default function Profile() {
     fetchUser()
     const loggedInUser = getLoggedInUser()
     if (loggedInUser === username) {
-      setOwnerName('your')
+      setOwnerName(loggedInUser)
     } else {
-      setOwnerName(`${username}'s`)
+      setOwnerName(username || '')
     }
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -207,6 +209,7 @@ export default function Profile() {
       ) :
         <div className='pb-20 px-4 flex flex-col lg:px-0 lg:w-1/2 lg:mx-auto xl:w-1/3'>
           <ProfileCard
+            isOwnProfile={loggedInUserId === user?.id}
             username={user?.username}
             ownerName={ownerName}
             actualName={user?.actualName}
@@ -238,7 +241,7 @@ export default function Profile() {
           {isEditModalOpen && (
             <Modal
               onClose={() => setIsEditModalOpen(false)}
-              title='edit profile'
+              title={t('profile.editModal.title')}
               isOpen={isEditModalOpen}
             >
               <form onSubmit={handleEditSubmit} className='flex flex-col gap-4 py-4'>
@@ -246,14 +249,14 @@ export default function Profile() {
                   <input
                     onChange={(e) => setEditForm({ ...editForm, username: e.target.value })}
                     value={editForm.username}
-                    type="text" placeholder="username"
+                    type="text" placeholder={t('profile.editModal.username')}
                     className="mt-2 px-4 py-2 rounded-md border-b border-b-accent w-full"
                     name="username"
                   />
                   <input
                     onChange={(e) => setEditForm({ ...editForm, actualName: e.target.value })} value={editForm.actualName}
                     type="text"
-                    placeholder="actual name"
+                    placeholder={t('profile.editModal.actualName')}
                     className="mt-2 px-4 py-2 rounded-md border-b border-accent w-full"
                     name="actualName"
                   />
@@ -262,7 +265,7 @@ export default function Profile() {
                       htmlFor="profileImage"
                       className="mt-2 text-gray-500 cursor-pointer px-4 py-2 rounded-md border-b border-b-accent flex self-start"
                     >
-                      upload new profile image
+                      {t('profile.editModal.profileImage')}
                       <input
                         id="profileImage"
                         onChange={(e) => {
@@ -280,7 +283,7 @@ export default function Profile() {
                   <span className="text-gray-500">{editForm.fileName}</span>
                   <textarea
                     onChange={(e) => setEditForm({ ...editForm, bio: e.target.value })} value={editForm.bio}
-                    placeholder="bio"
+                    placeholder={t('profile.editModal.bio')}
                     className="mt-2 px-4 py-2 rounded-md border-b border-b-accent w-full"
                     name="bio"
                     rows={4}
@@ -291,17 +294,17 @@ export default function Profile() {
                   className='cursor-pointer bg-black text-white border border-accent py-2 px-4 rounded'
                   disabled={isLoading}
                 >
-                  {isLoading ? 'saving...' : 'save changes'}
+                  {isLoading ? t('profile.editModal.saving') : t('profile.editModal.save')}
                 </button>
               </form>
             </Modal>
           )}
           <div>
-            <h2 className='text-accent'>last reviews from this user</h2>
-            <div className='pb-16'>
+            <h2 className='text-accent'>{t('profile.lastReviews')}</h2>
+            <div>
               {user?.posts?.length > 0 ? (
                 user.posts.map((post: Post) => (
-                  <Link to={`/post/${post.id}`} key={post.id} state={{ from: 'profile' }}>
+                  <Link to={`/profile/${username}/post/${post.id}`} key={post.id} state={{ from: 'profile' }}>
                     <PostCard
                       id={post.id}
                       rating={post.rating}
@@ -315,7 +318,7 @@ export default function Profile() {
                   </Link>
                 ))
               ) : (
-                <p className='text-center mt-4'>this user has no reviews yet</p>
+                <p className='text-center mt-4'>{t('profile.noReviews')}</p>
               )}
             </div>
           </div>
