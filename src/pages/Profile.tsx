@@ -148,6 +148,7 @@ export default function Profile() {
   }
 
   const handleEditSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
     setIsLoading(true)
     const formData = new FormData(e.currentTarget as HTMLFormElement)
     console.log('Form data:', Object.fromEntries(formData))
@@ -244,7 +245,7 @@ export default function Profile() {
               title={t('profile.editModal.title')}
               isOpen={isEditModalOpen}
             >
-              <form onSubmit={handleEditSubmit} className='flex flex-col gap-4 py-4'>
+              <form method="POST" encType='multipart/form-data' onSubmit={handleEditSubmit} className='flex flex-col gap-4 py-4'>
                 <div className='flex flex-col'>
                   <input
                     onChange={(e) => setEditForm({ ...editForm, username: e.target.value })}
