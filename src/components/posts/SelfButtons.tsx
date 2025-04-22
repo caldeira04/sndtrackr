@@ -24,7 +24,7 @@ export default function SelfButtons({ handleEdit, handleDelete, isEditing, isLoa
 
       const link = document.createElement('a')
       link.href = image
-      link.download = `${post.albumName}.png`
+      link.download = `${post.albumName}-${post.user?.username}-review.png`
       link.click()
     }
 

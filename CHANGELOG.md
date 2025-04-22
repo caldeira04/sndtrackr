@@ -1,4 +1,9 @@
 # Changelog
+## 0.4.1 (2025-22-04)
+### Fixes
+#### Screenshots
+- Now also includes username and -review in screenshot file
+
 ## 0.4.0 (2025-22-04)
 ### Features
 #### General
