@@ -7,6 +7,7 @@ import { API_BASE_URL } from "../config";
 import UserProfileCard from "../components/posts/UserProfileCard";
 import AlbumDisplay from "../components/posts/AlbumDisplay";
 import SelfButtons from "../components/posts/SelfButtons";
+import ShareReviewCard from "../components/posts/ShareReviewCard";
 import HeaderReturn from "../components/posts/HeaderReturn";
 import Loading from "../components/Loading";
 import StarRating from "../components/posts/Rating";
@@ -153,15 +154,19 @@ export default function Post() {
             <p className="whitespace-pre-wrap">{post?.reviewText}</p>
           )}
           {loggedInUserId === post?.user?.id && (
-            <div className="w-full flex justify-end">
+            <>
+              <div className="absolute left-[-9999px] top-[-9999px]">
+                {post && <ShareReviewCard post={post} />}
+              </div>
               <SelfButtons
                 handleEdit={handleEdit}
                 handleDelete={handleDelete}
                 isEditing={isEditing}
                 isLoading={isLoading}
                 submitEdit={submitEdit}
+                post={post!}
               />
-            </div>
+            </>
           )}
         </div>
       </div >

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 interface UserProfileCardProps {
   username?: string;
   profileImage?: string;
-  createdAt: string;
+  createdAt?: string;
 }
 
 export default function UserProfileCard({ username, profileImage, createdAt }: UserProfileCardProps) {
