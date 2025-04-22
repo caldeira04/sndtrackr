@@ -5,6 +5,9 @@
 #### Internationalization
 - Now dates are correctly displayed on the right language.
 
+#### Profile
+- Fixed profile edition backend route
+
 ## 0.3.0 (2025-22-04)
 ### Features
 #### General

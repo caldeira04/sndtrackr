@@ -152,7 +152,7 @@ export default function Profile() {
     const formData = new FormData(e.currentTarget as HTMLFormElement)
     console.log('Form data:', Object.fromEntries(formData))
     try {
-      const response = await fetch(`${API_BASE_URL}/users/me`, {
+      const response = await fetch(`${API_BASE_URL}/account/users/me`, {
         method: 'PUT',
         headers: {
           'Authorization': `Bearer ${localStorage.getItem('token')}`,
