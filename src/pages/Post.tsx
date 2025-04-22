@@ -10,6 +10,7 @@ import SelfButtons from "../components/posts/SelfButtons";
 import HeaderReturn from "../components/posts/HeaderReturn";
 import Loading from "../components/Loading";
 import StarRating from "../components/posts/Rating";
+import i18n from "i18next";
 
 export default function Post() {
   const { id } = useParams();
@@ -44,8 +45,10 @@ export default function Post() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
+  const lang = i18n.language
+
   const timeAgo = post?.createdAt
-    ? new Date(post.createdAt).toLocaleDateString("en-US", {
+    ? new Date(post.createdAt).toLocaleDateString(lang, {
       year: "numeric",
       month: "long",
       day: "numeric",

@@ -1,4 +1,10 @@
 # Changelog
+
+## 0.3.1 (2025-22-04)
+### Fixes
+#### Internationalization
+- Now dates are correctly displayed on the right language.
+
 ## 0.3.0 (2025-22-04)
 ### Features
 #### General

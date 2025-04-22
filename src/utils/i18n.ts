@@ -9,12 +9,12 @@ i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
-    fallbackLng: "en_us",
+    fallbackLng: "en-US",
     resources: {
-      en_us: {
+      'en-US': {
         translation: en_us,
       },
-      pt_br: {
+      'pt-BR': {
         translation: pt_br,
       },
     },

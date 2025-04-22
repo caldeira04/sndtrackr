@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { version } from "../main";
 
 export default function LandingPage() {
   const { t } = useTranslation();
@@ -57,7 +58,7 @@ export default function LandingPage() {
 
       <footer className="mt-auto pt-10 text-sm text-gray-600 flex flex-col items-center justify-center">
         <div>
-          beta 0.3.0 —{" "}
+          beta {version} —{" "}
           <Link to="/" className="text-accent hover:underline">
             sndtrackr.vercel.app
           </Link>

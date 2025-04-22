@@ -5,10 +5,11 @@ import { useState, useEffect } from 'react'
 import '../assets/index.css'
 import i18n from 'i18next'
 import { API_BASE_URL } from '../config'
+import { version } from '../main'
 
 export default function Header() {
   const [notificationsAmount, setNotificationsAmount] = useState(0)
-  const langs = ['en_us', 'pt_br'] as const
+  const langs = ['en-US', 'pt-BR'] as const
 
   const toggleLang = () => {
     const current = i18n.language
@@ -50,7 +51,7 @@ export default function Header() {
 
         <div className='flex flex-col justify-center w-full items-center py-2 self-center'>
           <h1 className='text-main text-4xl'>sndtrackr</h1>
-          <p className='text-sm opacity-50'>beta 0.3.0</p>
+          <p className='text-sm opacity-50'>beta {version}</p>
         </div>
         <Link to='/notifications' className='text-2xl static'>
           {notificationsAmount > 0 && (

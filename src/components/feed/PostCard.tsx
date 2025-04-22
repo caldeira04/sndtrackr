@@ -1,6 +1,7 @@
 import '../../assets/index.css'
 import { faStar } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import i18n from 'i18next';
 
 interface CardProps {
   id: number
@@ -16,7 +17,8 @@ interface CardProps {
 }
 
 export default function Card({ username, profileImage, rating, albumImage, albumName, artistName, year, reviewText, createdAt }: CardProps) {
-  const timeAgo = new Date(createdAt).toLocaleDateString('en-US', {
+  const lang = i18n.language
+  const timeAgo = new Date(createdAt).toLocaleDateString(lang, {
     year: 'numeric',
     month: 'short',
     day: 'numeric'
