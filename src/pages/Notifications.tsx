@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { API_BASE_URL } from '../config';
 import { Notification } from '../utils/types';
+import { useTranslation } from 'react-i18next';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import Loading from '../components/Loading';
@@ -9,6 +10,7 @@ import NotificationCard from '../components/notifications/NotificationCard';
 export default function Notifications() {
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const { t } = useTranslation();
 
   const fetchNotifications = async () => {
     const token = localStorage.getItem('token');
@@ -60,19 +62,19 @@ export default function Notifications() {
   return (
     <>
       <Header />
-      <div className="pb-20 flex flex-col items-center justify-center">
-        <h1 className="text-2xl my-4">notifications</h1>
-        {isLoading ? (
-          <Loading />
-        ) : notifications.length === 0 ? (
-          <p>No notifications</p>
-        ) : (
-          <>
-            <div className="flex justify-end w-full max-w-md">
+      <div className="pb-20 px-4 flex flex-col mx-auto md:w-1/2 lg:px-0 lg:w-1/2 xl:w-1/3">
+        <>
+          <h1 className="text-accent">{t('notifications.title')}</h1>
+          {isLoading ? (
+            <Loading />
+          ) : notifications.length === 0 ? (
+            <p className='mt-4'>{t('notifications.empty')}</p>
+          ) : (
+            <div className="mt-4 flex mx-auto justify-center w-full">
+              <NotificationCard notifications={notifications} />
             </div>
-            <NotificationCard notifications={notifications} />
-          </>
-        )}
+          )}
+        </>
       </div>
       <Footer />
     </>

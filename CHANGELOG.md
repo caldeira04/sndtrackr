@@ -1,4 +1,9 @@
 # Changelog
+## 0.3.0 (2025-22-04)
+### Features
+#### General
+- All site is now properly translated in both english or portuguese
+
 ## 0.2.1 (2025-22-04)
 ### Features
 #### General

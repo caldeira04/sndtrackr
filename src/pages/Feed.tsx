@@ -7,8 +7,10 @@ import Footer from '../components/Footer'
 import { Post } from '../utils/types'
 import { API_BASE_URL } from '../config'
 import Loading from '../components/Loading'
+import { useTranslation } from 'react-i18next'
 
 export default function Feed() {
+  const { t } = useTranslation()
   const [posts, setPosts] = useState<Post[]>([])
   const [isLoading, setIsLoading] = useState(true)
 
@@ -41,7 +43,7 @@ export default function Feed() {
       )}
       <Header />
       <div className='pb-20 px-4 flex flex-col mx-auto md:w-1/2 lg:px-0 lg:w-1/2 lg:mx-auto xl:w-1/3'>
-        <h2 className='text-accent'>friend's activity</h2>
+        <h2 className='text-accent'>{t('feed.title')}</h2>
         <div>
           {posts.map((post) => (
             <Link to={`/profile/${post.user?.username}/post/${post.id}`} key={post.id} state={{ from: 'feed' }}>

@@ -5,8 +5,10 @@ import { useEffect, useState } from 'react'
 import { User } from '../utils/types'
 import { API_BASE_URL } from '../config'
 import Loading from '../components/Loading'
+import { useTranslation } from 'react-i18next'
 
 export default function Explore() {
+  const { t } = useTranslation()
   const [users, setUsers] = useState<User[]>([])
   const [query, setQuery] = useState<string>('')
 
@@ -42,10 +44,10 @@ export default function Explore() {
     <>
       <Header />
       <div className='pb-20 px-4 flex flex-col mx-auto md:w-1/2 lg:px-0 lg:w-1/2 xl:w-1/3'>
-        <h1 className="text-accent">search for other users</h1>
+        <h1 className="text-accent">{t('explore.title')}</h1>
         <input
           type="text"
-          placeholder="search"
+          placeholder={t('explore.searchPlaceholder')}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           className="my-4 py-1 px-4 rounded-lg bg-gray-800 text-white w-full"

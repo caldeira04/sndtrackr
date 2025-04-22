@@ -8,8 +8,10 @@ import SearchCard from '../components/log/SearchCard'
 import { Album } from '../utils/types'
 import { useNavigate } from 'react-router-dom'
 import { API_BASE_URL } from '../config'
+import { useTranslation } from 'react-i18next'
 
 export default function Log() {
+  const { t } = useTranslation()
   const [albums, setAlbums] = useState<Album[]>([])
   const [query, setQuery] = useState('')
   const [selectedAlbum, setSelectedAlbum] = useState<Album | null>(null)
@@ -103,15 +105,14 @@ export default function Log() {
     <>
       <Header />
       <div className='pb-20 px-4 flex flex-col mx-auto md:w-1/2 lg:px-0 lg:w-1/2 xl:w-1/3'>
-        <h1 className='text-accent'>log a new album</h1>
+        <h1 className='text-accent'>{t('log.title')}</h1>
         <input
           type='text'
           className='mt-4 py-1 px-4 rounded-lg bg-gray-800 text-white w-full'
-          placeholder='search'
+          placeholder={t('log.searchPlaceholder')}
           value={query}
           onChange={(e) => setQuery(e.target.value)} />
         {query.length > 0 && albums.length === 0 && (
-
           <div className="flex items-center justify-center h-screen">
             <div className="w-10 h-10 border-4 border-t-transparent border-accent rounded-full animate-spin"></div>
           </div>
@@ -129,27 +130,27 @@ export default function Log() {
             </div>
           ))
         ) : query.length === 0 ? (
-          <p className='mt-4'>search for an album</p>
+          <p className='mt-4'>{t('log.empty.list')}</p>
         ) : (
-          <p className='mt-4'>no albums found</p>
+          <p className='mt-4'>{t('log.empty.notfound')}</p>
         )}
 
         {isModalOpen && (
           <Modal
             onClose={() => setIsModalOpen(false)}
-            title={`log new album`}
+            title={t('log.modal.title')}
             isOpen={isModalOpen}
           >
             <form onSubmit={handleSubmitReview} className='flex flex-col py-4'>
               <div className='flex items-center gap-4'>
                 <img src={selectedAlbum?.images[0]?.url} alt={selectedAlbum?.name} className='h-32 w-32 object-cover rounded-lg mb-4' />
                 <div className='flex flex-col'>
+                  <p className='text-gray-400'>{selectedAlbum?.artist} ({selectedAlbum?.year})</p>
                   <h2 className='text-white'>{selectedAlbum?.name}</h2>
-                  <p className='text-gray-400'>{selectedAlbum?.artist}</p>
                 </div>
               </div>
               <div className='flex flex-col gap-2'>
-                <label htmlFor="rating" className='text-accent'>rating:</label>
+                <label htmlFor="rating" className='text-accent'>{t('log.modal.rating')}:</label>
                 <div>
                   {[...Array(5)].map((_, index) => {
                     const starValue = index + 1
@@ -177,7 +178,7 @@ export default function Log() {
                 </div>
 
                 <div className='flex flex-col gap-2'>
-                  <label htmlFor="reviewText" className='text-accent'>review:</label>
+                  <label htmlFor="reviewText" className='text-accent'>{t('log.modal.review')}:</label>
                   <textarea name="reviewText" required className='mb-4 py-1 px-2 rounded-lg bg-gray-800 text-white h-24'></textarea>
                 </div>
               </div>
