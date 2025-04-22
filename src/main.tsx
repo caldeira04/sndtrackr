@@ -23,7 +23,7 @@ createRoot(document.getElementById('root')!).render(
         <Route path='/' element={<Landing />} />
         <Route path='/register' element={<Register />} />
         <Route path='/feed' element={<ProtectedRoute><Feed /></ProtectedRoute>} />
-        <Route path='/post/:id' element={<ProtectedRoute><Post /></ProtectedRoute>} />
+        <Route path='/profile/:id/post/:id' element={<ProtectedRoute><Post /></ProtectedRoute>} />
         <Route path='/explore' element={<ProtectedRoute><Explore /></ProtectedRoute>} />
         <Route path='/log' element={<ProtectedRoute><Log /></ProtectedRoute>} />
         <Route path='/messages' element={<ProtectedRoute><Messages /></ProtectedRoute>} />

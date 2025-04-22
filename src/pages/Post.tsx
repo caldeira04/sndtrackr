@@ -108,7 +108,7 @@ export default function Post() {
   return (
     <>
       <Header />
-      <div className="w-full px-4 flex flex-col justify-between mx-auto md:w-1/2 lg:px-0 lg:w-1/2 xl:w-1/3">
+      <div className="pb-20 w-full px-4 flex flex-col justify-between mx-auto md:w-1/2 lg:px-0 lg:w-1/2 xl:w-1/3">
         <HeaderReturn
           from={from}
           username={post?.user?.username}
