@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { API_BASE_URL } from "../config";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 
 export default function Register() {
   const { t } = useTranslation();
@@ -17,14 +18,13 @@ export default function Register() {
   const navigate = useNavigate();
 
   const [isLoading, setIsLoading] = useState(false);
-
   const [error, setError] = useState("");
-
 
   const handleLoginModalOpen = () => {
     setIsLoginModalOpen(true);
     setError("");
   };
+  
   const handleLoginModalClose = () => {
     setIsLoginModalOpen(false);
     setLoginUsername("");
@@ -33,8 +33,10 @@ export default function Register() {
   };
 
   const handleSignUpModalOpen = () => {
-    setIsSignUpModalOpen(true); setError("");
+    setIsSignUpModalOpen(true); 
+    setError("");
   };
+  
   const handleSignUpModalClose = () => {
     setIsSignUpModalOpen(false);
     setSignUpUsername("");
@@ -134,59 +136,200 @@ export default function Register() {
   }
 
   return (
-    <>
-      <div className="flex flex-col items-center w-full justify-center h-screen">
-        <h1 className="text-4xl font-bold">sndtrackr</h1>
-        <h2 className="mt-4 text-lg">{t('landing.pronunciation')}</h2>
-        <p className="mt-2 text-lg">{t('landing.description')}</p>
-        <button className="mt-4 w-1/2 bg-accent text-black px-4 py-2 rounded cursor-pointer lg:w-1/5 lg:hover:bg-accent-hover" onClick={handleSignUpModalOpen}>
-          {t('landing.getStarted')}
-        </button>
-        <p className="mt-4 text-white">{t('login.prompt')}</p>
-        <button className="mt-2 w-1/2 text-accent cursor-pointer" onClick={handleLoginModalOpen}>
-          {t('login.title')}
-        </button>
-      </div>
+    <div className="bg-black text-main min-h-screen flex flex-col">
+      {/* Header */}
+      <header className="pt-8 pb-6 px-6 md:px-16">
+        <div className="container mx-auto flex justify-between items-center">
+          <Link to="/">
+            <h1 className="text-4xl font-bold text-accent">sndtrackr</h1>
+          </Link>
+        </div>
+      </header>
+      
+      {/* Main Content */}
+      <main className="flex-grow flex items-center justify-center px-6">
+        <div className="w-full max-w-lg mx-auto bg-black rounded-xl p-10 shadow-2xl border-2 border-accent">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl font-bold mb-4">{t('landing.pronunciation')}</h2>
+            <p className="text-lg text-gray-400">{t('landing.description')}</p>
+          </div>
+          
+          <div className="space-y-6">
+            <button 
+              className="w-full bg-accent hover:bg-accent-hover text-black font-medium py-3 rounded-md transition-colors duration-300"
+              onClick={handleSignUpModalOpen}
+            >
+              {t('landing.getStarted')}
+            </button>
+            
+            <div className="text-center">
+              <p className="text-gray-400 mb-2">{t('login.prompt')}</p>
+              <button 
+                className="text-accent hover:text-accent-hover transition-colors duration-300 font-medium"
+                onClick={handleLoginModalOpen}
+              >
+                {t('login.title')}
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
 
-      {/* sign up modal */}
+      {/* Sign up modal */}
       {isSignUpModalOpen && (
-        <div className="fixed inset-0 flex flex-col items-center justify-center bg-black bg-opacity-50">
-          <h2 className="text-xl text-accent">{t('register.title')}</h2>
-          <form onSubmit={handleSignUpSubmit} className="w-2/3 p-4 flex flex-col items-center justify-center lg:w-1/3">
-            <input required onChange={(e) => setSignUpUsername(e.target.value)} value={signUpUsername} type="text" placeholder={t('register.form.username')} className="mt-2 px-4 py-2 rounded-md border-b border-b-accent w-full" />
-            <input required onChange={(e) => setSignUpActualName(e.target.value)} value={signUpActualName} type="text" placeholder={t('register.form.actualName')} className="mt-2 px-4 py-2 rounded-md border-b border-accent w-full" />
-            <input required onChange={(e) => setSignUpEmail(e.target.value)} value={signUpEmail} type="email" placeholder={t('register.form.email')} className="mt-2 px-4 py-2 rounded-md border-b border-accent w-full" />
-            <div className="relative w-full">
-              <label htmlFor="profileImage" className="mt-2 text-gray-500 cursor-pointer px-4 py-2 rounded-md border-b border-b-accent flex self-start">
-                {signUpProfileImage ? signUpProfileImage.name : t('register.form.profileImage')}
-                <input id="profileImage" onChange={(e) => setSignUpProfileImage(e.target.files?.[0] || null)} type="file" accept="image/*" className="hidden" />
-              </label>
-            </div>
-            <input required onChange={(e) => setSignUpPassword(e.target.value)} value={signUpPassword} type="password" placeholder={t('register.form.password')} className="mt-2 px-4 py-2 rounded-md border-b border-accent w-full" />
-            {error && <p className="text-red-500">{error}</p>}
-            <div className="flex w-full justify-between mt-4">
-              <button type="button" disabled={isLoading} tabIndex={-1} className="border border-white px-4 py-2 rounded-md cursor-pointer" onClick={handleSignUpModalClose}>{t('register.form.cancel')}</button>
-              <button type="submit" disabled={isLoading} className={`bg-accent px-4 py-2 text-black rounded-md cursor-pointer hover:bg-accent-hover ${isLoading ? 'bg-accent-hover' : ''} `}>{isLoading ? t('register.form.registering') : t('register.form.registering')}</button>
-            </div>
-          </form>
+        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-80 z-50 px-4">
+          <div className="bg-black rounded-xl p-8 w-full max-w-md animate-fadeIn border-2 border-accent">
+            <h2 className="text-2xl font-bold text-accent mb-6 text-center">{t('register.title')}</h2>
+            
+            <form onSubmit={handleSignUpSubmit} className="space-y-4">
+              <div>
+                <input 
+                  required 
+                  onChange={(e) => setSignUpUsername(e.target.value)} 
+                  value={signUpUsername} 
+                  type="text" 
+                  placeholder={t('register.form.username')} 
+                  className="w-full px-4 py-3 rounded-md bg-black border-b-2 border-accent focus:outline-none focus:border-accent-hover transition-colors" 
+                />
+              </div>
+              
+              <div>
+                <input 
+                  required 
+                  onChange={(e) => setSignUpActualName(e.target.value)} 
+                  value={signUpActualName} 
+                  type="text" 
+                  placeholder={t('register.form.actualName')} 
+                  className="w-full px-4 py-3 rounded-md bg-black border-b-2 border-accent focus:outline-none focus:border-accent-hover transition-colors" 
+                />
+              </div>
+              
+              <div>
+                <input 
+                  required 
+                  onChange={(e) => setSignUpEmail(e.target.value)} 
+                  value={signUpEmail} 
+                  type="email" 
+                  placeholder={t('register.form.email')} 
+                  className="w-full px-4 py-3 rounded-md bg-black border-b-2 border-accent focus:outline-none focus:border-accent-hover transition-colors" 
+                />
+              </div>
+              
+              <div>
+                <label 
+                  htmlFor="profileImage" 
+                  className="w-full px-4 py-3 rounded-md bg-black border-b-2 border-accent flex items-center cursor-pointer text-gray-400"
+                >
+                  {signUpProfileImage ? signUpProfileImage.name : t('register.form.profileImage')}
+                  <input 
+                    id="profileImage" 
+                    onChange={(e) => setSignUpProfileImage(e.target.files?.[0] || null)} 
+                    type="file" 
+                    accept="image/*" 
+                    className="hidden" 
+                  />
+                </label>
+              </div>
+              
+              <div>
+                <input 
+                  required 
+                  onChange={(e) => setSignUpPassword(e.target.value)} 
+                  value={signUpPassword} 
+                  type="password" 
+                  placeholder={t('register.form.password')} 
+                  className="w-full px-4 py-3 rounded-md bg-black border-b-2 border-accent focus:outline-none focus:border-accent-hover transition-colors" 
+                />
+              </div>
+              
+              {error && (
+                <div className="p-3 bg-red-900 bg-opacity-30 rounded-md">
+                  <p className="text-red-400 text-sm">{error}</p>
+                </div>
+              )}
+              
+              <div className="flex justify-between pt-4">
+                <button 
+                  type="button" 
+                  disabled={isLoading} 
+                  tabIndex={-1} 
+                  className="px-6 py-3 border border-accent text-accent rounded-md hover:bg-teal-dark hover:bg-opacity-30 transition-colors" 
+                  onClick={handleSignUpModalClose}
+                >
+                  {t('register.form.cancel')}
+                </button>
+                
+                <button 
+                  type="submit" 
+                  disabled={isLoading} 
+                  className={`bg-accent hover:bg-accent-hover text-black px-6 py-3 rounded-md transition-colors ${isLoading ? 'opacity-70' : ''}`}
+                >
+                  {isLoading ? t('register.form.registering') : t('register.form.registering')}
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
       )}
 
-      {/* login modal */}
+      {/* Login modal */}
       {isLoginModalOpen && (
-        <div className="fixed inset-0 flex flex-col items-center justify-center bg-black bg-opacity-50">
-          <h2 className="text-xl text-accent">log in</h2>
-          <form onSubmit={handleLoginSubmit} className="w-2/3 p-4 flex flex-col items-center justify-center lg:w-1/3">
-            <input onChange={(e) => setLoginUsername(e.target.value)} value={loginUsername} type="text" placeholder={t('register.form.username')} className="mt-2 px-4 py-2 rounded-md border-b border-accent w-full" />
-            <input onChange={(e) => setLoginPassword(e.target.value)} value={loginPassword} type="password" placeholder={t('register.form.password')} className="mt-2 px-4 py-2 rounded-md border-b border-accent w-full" />
-            {error && <p className="text-red-500">{error}</p>}
-            <div className="flex w-full justify-between mt-4">
-              <button type="button" disabled={isLoading} tabIndex={-1} className="border px-4 py-2 border-white rounded-md cursor-pointer" onClick={handleLoginModalClose}>{t('register.form.cancel')}</button>
-              <button type="submit" disabled={isLoading} className={`bg-accent px-4 py-2 text-black rounded-md cursor-pointer hover:bg-accent-hover ${isLoading ? 'bg-accent-hover' : ''} `}>{isLoading ? t('login.logging') : t('login.title')}</button>
-            </div>
-          </form>
+        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-80 z-50 px-4">
+          <div className="bg-black rounded-xl p-8 w-full max-w-md animate-fadeIn border-2 border-accent">
+            <h2 className="text-2xl font-bold text-accent mb-6 text-center">{t('login.title')}</h2>
+            
+            <form onSubmit={handleLoginSubmit} className="space-y-4">
+              <div>
+                <input 
+                  required
+                  onChange={(e) => setLoginUsername(e.target.value)} 
+                  value={loginUsername} 
+                  type="text" 
+                  placeholder={t('register.form.username')} 
+                  className="w-full px-4 py-3 rounded-md bg-black border-b-2 border-accent focus:outline-none focus:border-accent-hover transition-colors" 
+                />
+              </div>
+              
+              <div>
+                <input 
+                  required
+                  onChange={(e) => setLoginPassword(e.target.value)} 
+                  value={loginPassword} 
+                  type="password" 
+                  placeholder={t('register.form.password')} 
+                  className="w-full px-4 py-3 rounded-md bg-black border-b-2 border-accent focus:outline-none focus:border-accent-hover transition-colors" 
+                />
+              </div>
+              
+              {error && (
+                <div className="p-3 bg-red-900 bg-opacity-30 rounded-md">
+                  <p className="text-red-400 text-sm">{error}</p>
+                </div>
+              )}
+              
+              <div className="flex justify-between pt-4">
+                <button 
+                  type="button" 
+                  disabled={isLoading} 
+                  tabIndex={-1} 
+                  className="px-6 py-3 border border-accent text-accent rounded-md hover:bg-teal-dark hover:bg-opacity-30 transition-colors" 
+                  onClick={handleLoginModalClose}
+                >
+                  {t('register.form.cancel')}
+                </button>
+                
+                <button 
+                  type="submit" 
+                  disabled={isLoading} 
+                  className={`bg-accent hover:bg-accent-hover text-black px-6 py-3 rounded-md transition-colors ${isLoading ? 'opacity-70' : ''}`}
+                >
+                  {isLoading ? t('login.logging') : t('login.title')}
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
       )}
-    </>
+    </div>
   );
 }
