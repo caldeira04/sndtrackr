@@ -10,11 +10,11 @@ export default function ShareReviewCard({ post }: ShareReviewCardProps) {
     <>
       <div id="share-review-card" className="w-[300px] h-[550px] flex flex-col mx-auto bg-background-secondary items-center justify-center">
         <img src={post?.albumImage} alt={post?.albumName} className="w-[250px] h-[250px] drop-shadow-xl rounded-md" />
-        <div className="font-bold text-2xl mt-4">
+        <div className="font-bold text-center w-[250px] text-2xl mt-4">
           {post?.albumName}
         </div>
 
-        <div className="text-lg mt-2">
+        <div className="text-lg mt-2 w-[250px] text-center">
           {post?.artistName} ({post?.year})
         </div>
 
