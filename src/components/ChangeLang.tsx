@@ -33,6 +33,15 @@ export default function ChangeLang() {
                             >
                                 Português
                             </button>
+                            <button
+                                onClick={() => {
+                                    i18n.changeLanguage('de-DE');
+                                    setIsOpen(false);
+                                }}
+                                className="text-main hover:text-accent px-4 py-2 rounded transition-colors"
+                            >
+                                Deutsch
+                            </button>
                         </div>
                     </div>
                 )}

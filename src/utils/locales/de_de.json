@@ -1,0 +1,104 @@
+{
+  "post": {
+    "clickToOpen": "auf spotify öffnen",
+    "buttons": {
+      "returnToFeed": "zurück zum feed",
+      "returnToProfile": "zurück zum profil",
+      "self": {
+        "submit": "bewertung absenden",
+        "edit": "bewertung bearbeiten",
+        "deleting": "bewertung löschen",
+        "delete": "bewertung löschen"
+      }
+    }
+  },
+  "feed": {
+    "title": "freunde's aktivität"
+  },
+  "explore": {
+    "title": "suche nach anderen benutzern",
+    "searchPlaceholder": "suchen"
+  },
+  "log": {
+    "title": "neues album loggen",
+    "searchPlaceholder": "suchen",
+    "empty": {
+      "list": "suche nach einem album",
+      "notFound": "kein album gefunden"
+    },
+    "modal": {
+      "title": "neues album loggen",
+      "rating": "bewertung",
+      "review": "schreiben sie ihre bewertung"
+    }
+  },
+  "messages": {
+    "title": "nachrichten",
+    "placeholderText": "oops, diese seite ist noch in entwicklung!"
+  },
+  "profile": {
+    "title": "{{username}}'s profil",
+    "yourTitle": "dein profil",
+    "aka": "a.k.a.",
+    "totalReviews": "insgesamt bewertungen",
+    "averageGrade": "durchschnittliche bewertung",
+    "followers": "follower",
+    "following": "folgend",
+    "buttons": {
+      "follow": "folgen",
+      "unfollow": "folgen",
+      "following": "folgend",
+      "unfollowing": "unfollowing",
+      "editProfile": "profil bearbeiten",
+      "logout": "ausloggen"
+    },
+    "editModal": {
+      "title": "profil bearbeiten",
+      "username": "benutzername",
+      "actualName": "eigentlicher name",
+      "profileImage": "neues profilbild hochladen",
+      "bio": "schreiben sie eine kurze biografie über sich selbst",
+      "save": "änderungen speichern",
+      "saving": "speichern..."
+    },
+    "lastReviews": "letzte bewertungen von diesem benutzer",
+    "noReviews": "dieser benutzer hat noch keine bewertungen abgegeben"
+  },
+  "notifications": {
+    "title": "benachrichtigungen",
+    "empty": "keine benachrichtigungen",
+    "startFollowing": "<bold>{{followerName}}</bold> folgt dir"
+  },
+  "landing": {
+    "pronunciation": "ausgesprochen 'soundtracker'",
+    "description": "ein soziales netzwerk für musikliebhaber",
+    "getStarted": "los geht's",
+    "whatIs": "was ist sndtrackr?",
+    "subdescription": "sndtrackr verbindet musikliebhaber durch bewertungen. logge die alben, die du hörst, bewerte sie, schreibe deine gedanken und teile sie mit freunden. es ist wie letterboxd — aber für alben.",
+    "features": {
+      "title": "funktionen",
+      "f1": "aktivitätsfeed mit neuesten bewertungen",
+      "f2": "profil mit hörstatistiken und bewertungen",
+      "f3": "suche alben über spotify integration",
+      "f4": "ausführliche bewertungssystem mit bewertungen"
+    }
+  },
+  "register": {
+    "title": "registrieren",
+    "form": {
+      "username": "benutzername",
+      "actualName": "eigentlicher name",
+      "email": "email",
+      "profileImage": "profilbild hochladen",
+      "password": "passwort",
+      "cancel": "abbrechen",
+      "register": "registrieren",
+      "registering": "registrieren..."
+    }
+  },
+  "login": {
+    "prompt": "hast du bereits einen account?",
+    "title": "einloggen",
+    "logging": "einloggen..."
+  }
+}

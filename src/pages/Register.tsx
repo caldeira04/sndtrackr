@@ -264,7 +264,7 @@ export default function Register() {
                   disabled={isLoading} 
                   className={`bg-accent hover:bg-accent-hover text-black px-6 py-3 rounded-md transition-colors ${isLoading ? 'opacity-70' : ''}`}
                 >
-                  {isLoading ? t('register.form.registering') : t('register.form.registering')}
+                  {isLoading ? t('register.form.registering') : t('register.form.register')}
                 </button>
               </div>
             </form>

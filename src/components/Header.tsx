@@ -9,7 +9,7 @@ import { version } from '../main'
 
 export default function Header() {
   const [notificationsAmount, setNotificationsAmount] = useState(0)
-  const langs = ['en-US', 'pt-BR'] as const
+  const langs = ['en-US', 'pt-BR', 'de-DE'] as const
 
   const toggleLang = () => {
     const current = i18n.language
