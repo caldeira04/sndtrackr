@@ -1,69 +1,81 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { version } from "../main";
-
+import ChangeLang from "../components/ChangeLang";
 export default function LandingPage() {
   const { t } = useTranslation();
   return (
-    <div className="bg-black text-white min-h-screen flex flex-col items-center justify-center px-6 py-10">
-      <div className="max-w-4xl w-full">
-        <div className="text-center mb-16">
-          <h1 className="text-4xl font-bold mb-4">sndtrackr</h1>
-          <p className="text-lg mt-4">
-            {t("landing.pronunciation")}
-            <br />
-            {t("landing.description")}
-          </p>
-          <div className="flex gap-4 justify-center mt-4">
+    <div className="bg-black text-main min-h-screen flex flex-col">
+      {/* Header */}
+      <header className="pt-8 pb-6 px-6 md:px-16">
+        <div className="container mx-auto flex justify-between items-center">
+          <h1 className="text-4xl font-bold text-accent">sndtrackr</h1>
+          <ChangeLang />
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="flex-grow flex flex-col items-center justify-center px-6 py-16 md:py-24">
+        <div className="container mx-auto max-w-4xl">
+          <div className="flex flex-col items-center text-center mb-16">
+            <h2 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+              {t("landing.description")}
+            </h2>
+            <p className="text-xl mb-10 text-gray-400">
+              {t("landing.pronunciation")}
+            </p>
             <Link
               to="/register"
-              className="w-1/2 bg-accent text-black px-4 py-2 rounded cursor-pointer"
+              className="bg-accent hover:bg-accent-hover text-black font-medium px-8 py-3 rounded-md transition-colors duration-300 text-lg"
             >
               {t("landing.getStarted")}
             </Link>
           </div>
-        </div>
 
-        <div className="grid md:grid-cols-2 gap-12 mb-16">
-          <div className="text-center md:text-left">
-            <h2 className="text-xl font-semibold mb-4">{t('landing.whatIs')}</h2>
+          {/* What is section */}
+          <div className="bg-background-secondary rounded-xl p-8 mb-16">
+            <h3 className="text-2xl font-semibold mb-4 text-accent">{t('landing.whatIs')}</h3>
             <p className="text-lg">
               {t("landing.subdescription")}
             </p>
           </div>
 
-          <div className="border border-accent rounded-md p-6">
-            <h2 className="text-xl text-accent mb-4">{t('landing.features.title')}:</h2>
-            <ul className="space-y-3">
-              <li className="flex items-center">
-                <span className="mr-2">🎵</span>
-                {t('landing.features.f1')}
-              </li>
-              <li className="flex items-center">
-                <span className="mr-2">📊</span>
-                {t('landing.features.f2')}
-              </li>
-              <li className="flex items-center">
-                <span className="mr-2">🔍</span>
-                {t('landing.features.f3')}
-              </li>
-              <li className="flex items-center">
-                <span className="mr-2">⭐</span>
-                {t('landing.features.f4')}
-              </li>
-            </ul>
+          {/* Features section */}
+          <div className="mb-16">
+            <h3 className="text-2xl font-semibold mb-8 text-accent text-center">{t('landing.features.title')}</h3>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="bg-teal-dark bg-opacity-40 p-6 rounded-lg">
+                <div className="text-3xl mb-3">🎵</div>
+                <p>{t('landing.features.f1')}</p>
+              </div>
+              <div className="bg-teal-dark bg-opacity-40 p-6 rounded-lg">
+                <div className="text-3xl mb-3">📊</div>
+                <p>{t('landing.features.f2')}</p>
+              </div>
+              <div className="bg-teal-dark bg-opacity-40 p-6 rounded-lg">
+                <div className="text-3xl mb-3">🔍</div>
+                <p>{t('landing.features.f3')}</p>
+              </div>
+              <div className="bg-teal-dark bg-opacity-40 p-6 rounded-lg">
+                <div className="text-3xl mb-3">⭐</div>
+                <p>{t('landing.features.f4')}</p>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <footer className="mt-auto pt-10 text-sm text-gray-600 flex flex-col items-center justify-center">
-        <div>
+      {/* Footer */}
+      <footer className="py-8 text-sm text-gray-500 flex flex-col items-center justify-center">
+        <div className="mb-2">
           beta {version} —{" "}
-          <Link to="/" className="text-accent hover:underline">
+          <Link to="/" className="text-accent hover:text-accent-hover transition-colors duration-300">
             sndtrackr.vercel.app
           </Link>
         </div>
-        <p className="text-accent">made with ❤ by <a className="hover:underline" href="https://github.com/caldeira04">caldeira</a></p>
+        <p className="text-accent">
+          made with ❤ by <a className="hover:underline" href="https://github.com/caldeira04">caldeira</a>
+        </p>
       </footer>
     </div>
   );
