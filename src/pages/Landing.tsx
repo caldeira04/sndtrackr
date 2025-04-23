@@ -7,9 +7,12 @@ export default function LandingPage() {
   return (
     <div className="bg-black text-main min-h-screen flex flex-col">
       {/* Header */}
-      <header className="pt-8 pb-6 px-6 md:px-16">
+      <header className="my-10 pt-8 pb-6 px-6 md:px-16">
         <div className="container mx-auto flex justify-between items-center">
-          <h1 className="text-4xl font-bold text-accent">sndtrackr</h1>
+          <div className="flex sm:flex-col items-start">
+            <h1 className="text-4xl font-bold text-accent">sndtrackr</h1>
+            <p className="text-xl text-gray-400">{t("landing.pronunciation")}</p>
+          </div>
           <ChangeLang />
         </div>
       </header>
@@ -21,9 +24,6 @@ export default function LandingPage() {
             <h2 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
               {t("landing.description")}
             </h2>
-            <p className="text-xl mb-10 text-gray-400">
-              {t("landing.pronunciation")}
-            </p>
             <Link
               to="/register"
               className="bg-accent hover:bg-accent-hover text-black font-medium px-8 py-3 rounded-md transition-colors duration-300 text-lg"
