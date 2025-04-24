@@ -9,7 +9,7 @@ export default function LandingPage() {
       {/* Header */}
       <header className="my-10 pt-8 pb-6 px-6 md:px-16">
         <div className="container mx-auto flex justify-between items-center">
-          <div className="flex sm:flex-col items-start">
+          <div className="flex flex-col items-start">
             <h1 className="text-4xl font-bold text-accent">sndtrackr</h1>
             <p className="text-xl text-gray-400">{t("landing.pronunciation")}</p>
           </div>

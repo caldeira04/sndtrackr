@@ -62,7 +62,7 @@ export default function ProfileCard({ isOwnProfile, username, ownerName, actualN
         onClose={closeModal}
         title={t('profile.followers')}
       >
-        <ul>
+        <ul className="scrollbar max-h-96 overflow-y-auto px-4">
           {followersList?.map(f => (
             <Link onClick={closeModal} to={`/profile/${f.username}`} className='ml-2 text-accent'>
               <li key={f.id} className='flex items-center gap-4 border border-accent p-2 rounded-lg'>
@@ -81,7 +81,7 @@ export default function ProfileCard({ isOwnProfile, username, ownerName, actualN
         onClose={closeModal}
         title={t('profile.following')}
       >
-        <ul>
+        <ul className="scrollbar max-h-96 overflow-y-auto px-4">
           {followingList?.map(f => (
             <Link onClick={closeModal} to={`/profile/${f.username}`} className='ml-2 text-accent'>
               <li key={f.id} className='flex items-center gap-4 border border-accent p-2 rounded-lg'>
