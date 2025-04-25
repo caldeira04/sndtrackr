@@ -17,7 +17,7 @@ const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   return token ? children : <Navigate to='/' />
 }
 
-export const version = '0.4.1'
+export const version = '0.4.2'
 
 createRoot(document.getElementById('root')!).render(
   <BrowserRouter>

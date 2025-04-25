@@ -1,4 +1,9 @@
 # Changelog
+## 0.4.2 (2025-25-04)
+### Fixes
+#### Reviews
+- Reviews now are properly allowed to have no text
+
 ## 0.4.1 (2025-22-04)
 ### Fixes
 #### Screenshots

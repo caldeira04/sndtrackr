@@ -142,17 +142,24 @@ export default function Post() {
             hoveredStar={hoveredStar}
             setHoveredStar={setHoveredStar}
           />
-          <p className="text-accent text-4xl">“</p>
-          {isEditing ? (
-            <textarea
-              value={post?.reviewText}
-              onChange={(e) => setPost({ ...post, reviewText: e.target.value })}
-              rows={4}
-              className="border border-gray-300 rounded-md p-2 w-full"
-            />
-          ) : (
+          {!post?.reviewText && !isEditing ? (
+            <>
+            </>
+          ) : isEditing ? (
+            <>
+              <p className="text-accent text-4xl">“</p>
+
+              <textarea
+                value={post?.reviewText}
+                onChange={(e) => setPost({ ...post, reviewText: e.target.value })}
+                rows={4}
+                className="border border-gray-300 rounded-md p-2 w-full"
+              />
+            </>
+          ) : post?.reviewText && !isEditing && (
             <p className="whitespace-pre-wrap">{post?.reviewText}</p>
           )}
+
           {loggedInUserId === post?.user?.id && (
             <>
               <div className="absolute left-[-9999px] top-[-9999px]">

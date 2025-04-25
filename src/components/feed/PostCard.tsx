@@ -61,10 +61,15 @@ export default function Card({ username, profileImage, rating, albumImage, album
           <p className='opacity-50 text-xs'>{artistName} ({year})</p>
         </div>
       </div>
-      <div>
-        <p className='text-accent text-4xl'>“</p>
-        <p className='text-white whitespace-pre-wrap'>{reviewText}</p>
-      </div>
+      {!reviewText ? (
+        <>
+        </>
+      ) : (
+        <div>
+          <p className='text-accent text-4xl'>“</p>
+          <p className='text-white whitespace-pre-wrap'>{reviewText}</p>
+        </div>
+      )}
     </div>
   )
 }

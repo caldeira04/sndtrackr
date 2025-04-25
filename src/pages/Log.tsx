@@ -179,7 +179,7 @@ export default function Log() {
 
                 <div className='flex flex-col gap-2'>
                   <label htmlFor="reviewText" className='text-accent'>{t('log.modal.review')}:</label>
-                  <textarea name="reviewText" required className='mb-4 py-1 px-2 rounded-lg bg-gray-800 text-white h-24'></textarea>
+                  <textarea name="reviewText" className='mb-4 py-1 px-2 rounded-lg bg-gray-800 text-white h-24'></textarea>
                 </div>
               </div>
               <button type="submit" className={`bg-accent text-black py-2 px-4 rounded-lg cursor-pointer ${isLoading ? 'bg-gray-600 cursor-not-allowed' : ''}`} disabled={isLoading} >{isSubmitting ? 'submitting...' : 'submit'}</button>
