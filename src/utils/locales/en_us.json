@@ -50,7 +50,8 @@
       "following": "following",
       "unfollowing": "unfollowing",
       "editProfile": "edit profile",
-      "logout": "logout"
+      "logout": "logout",
+      "adminPanel": "admin panel"
     },
     "editModal": {
       "title": "edit profile",
@@ -100,5 +101,21 @@
     "prompt": "already have an account?",
     "title": "log in",
     "logging": "logging in..."
+  },
+  "admin": {
+    "return": "return to profile",
+    "title": "admin panel",
+    "admin": "admin",
+    "none": "none",
+    "users": {
+      "username": "username",
+      "actualName": "actual name",
+      "postNumber": "number of posts",
+      "role": "role",
+      "createdAt": "created at",
+      "actions": "actions"
+    },
+    "delete": "delete user",
+    "confirmDelete": "confirm delete"
   }
 }

@@ -7,6 +7,7 @@ interface CardProps {
   id: number
   username?: string;
   profileImage?: string;
+  isAdmin?: boolean;
   rating: number;
   albumImage: string;
   albumName: string;
@@ -16,7 +17,7 @@ interface CardProps {
   createdAt: string;
 }
 
-export default function Card({ username, profileImage, rating, albumImage, albumName, artistName, year, reviewText, createdAt }: CardProps) {
+export default function Card({ username, profileImage, isAdmin, rating, albumImage, albumName, artistName, year, reviewText, createdAt }: CardProps) {
   const lang = i18n.language
   const timeAgo = new Date(createdAt).toLocaleDateString(lang, {
     year: 'numeric',
@@ -31,7 +32,9 @@ export default function Card({ username, profileImage, rating, albumImage, album
           <img src={profileImage} alt='no-pic' className='w-12 rounded-full' />
           <div className='flex items-center justify-between w-full'>
             <div>
-              <h2>{username}</h2>
+              <h2>{isAdmin && (
+                <FontAwesomeIcon icon={faStar} className='text-yellow-400' size="2xs" />
+              )} {username}</h2>
               <div>
                 {[...Array(5)].map((_, index) => (
                   <FontAwesomeIcon key={index} icon={faStar} className={index < rating ? 'text-accent' : 'text-main'} />

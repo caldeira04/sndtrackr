@@ -25,6 +25,7 @@ export default function Post() {
   const [hoveredStar, setHoveredStar] = useState<number>(0);
   const location = useLocation();
   const from = location.state?.from || 'direct'
+  const isAdmin = () => JSON.parse(localStorage.getItem('user') || '{}')?.isAdmin
 
   const fetchPost = async () => {
     try {
@@ -127,6 +128,7 @@ export default function Post() {
             username={post?.user?.username}
             profileImage={post?.user?.profileImage}
             createdAt={timeAgo}
+            isAdmin={post?.user?.isAdmin}
           />
           <AlbumDisplay
             albumLink={post?.albumLink}
@@ -174,6 +176,17 @@ export default function Post() {
                 post={post!}
               />
             </>
+          )}
+
+          {isAdmin() && loggedInUserId !== post?.user?.id && (
+            <SelfButtons
+              handleEdit={handleEdit}
+              handleDelete={handleDelete}
+              isEditing={isEditing}
+              isLoading={isLoading}
+              submitEdit={submitEdit}
+              post={post!}
+            />
           )}
         </div>
       </div >

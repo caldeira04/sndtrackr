@@ -51,6 +51,7 @@ export default function Feed() {
                 id={post.id}
                 username={post.user?.username}
                 profileImage={post.user?.profileImage}
+                isAdmin={post.user?.isAdmin}
                 rating={post.rating}
                 albumImage={post.albumImage}
                 albumName={post.albumName}

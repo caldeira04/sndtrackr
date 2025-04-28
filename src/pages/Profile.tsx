@@ -222,6 +222,7 @@ export default function Profile() {
             followersList={followers}
             followingList={following}
             bio={user?.bio}
+            isAdmin={user?.isAdmin}
           >
             {loggedInUserId !== user?.id && (
               <FollowButtons
@@ -235,6 +236,7 @@ export default function Profile() {
               <ProfileButtons
                 handleEdit={() => setIsEditModalOpen(true)}
                 handleLogout={handleLogout}
+                isAdmin={user?.isAdmin}
               />
 
             )}

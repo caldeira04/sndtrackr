@@ -50,7 +50,8 @@
       "following": "folgend",
       "unfollowing": "unfollowing",
       "editProfile": "profil bearbeiten",
-      "logout": "ausloggen"
+      "logout": "ausloggen",
+      "adminPanel": "admin panel"
     },
     "editModal": {
       "title": "profil bearbeiten",
@@ -100,5 +101,21 @@
     "prompt": "hast du bereits einen account?",
     "title": "einloggen",
     "logging": "einloggen..."
+  },
+  "admin": {
+    "return": "zurück zur admin seite",
+    "title": "admin panel",
+    "admin": "admin",
+    "none": "keine",
+    "users": {
+      "username": "benutzername",
+      "actualName": "eigentlicher name",
+      "postNumber": "anzahl der bewertungen",
+      "role": "rolle",
+      "createdAt": "erstellt am",
+      "actions": "aktionen"
+    },
+    "delete": "delete user",
+    "confirmDelete": "confirm delete"
   }
 }

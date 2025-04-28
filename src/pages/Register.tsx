@@ -84,7 +84,7 @@ export default function Register() {
         return;
       }
 
-      const { token, user } = await response.json();
+      const { token, user, isAdmin } = await response.json();
       localStorage.setItem('token', token);
       localStorage.setItem('user', JSON.stringify(user));
       handleSignUpModalClose();
