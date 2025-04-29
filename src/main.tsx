@@ -4,7 +4,6 @@ import { createRoot } from 'react-dom/client'
 import Feed from './pages/Feed'
 import Explore from './pages/Explore'
 import Log from './pages/Log'
-import Messages from './pages/Messages'
 import Profile from './pages/Profile'
 import Post from './pages/Post'
 import Register from './pages/Register'
@@ -85,7 +84,7 @@ const AdminProtectedRoute = ({ children }: { children: JSX.Element }) => {
   return isAdmin ? children : <Navigate to='/forbidden' />
 }
 
-export const version = '0.4.3'
+export const version = '0.4.4'
 
 createRoot(document.getElementById('root')!).render(
   <BrowserRouter>
@@ -97,7 +96,6 @@ createRoot(document.getElementById('root')!).render(
         <Route path='/profile/:id/post/:id' element={<ProtectedRoute><Post /></ProtectedRoute>} />
         <Route path='/explore' element={<ProtectedRoute><Explore /></ProtectedRoute>} />
         <Route path='/log' element={<ProtectedRoute><Log /></ProtectedRoute>} />
-        <Route path='/messages' element={<ProtectedRoute><Messages /></ProtectedRoute>} />
         <Route path='/profile/:username' element={<ProtectedRoute><Profile /></ProtectedRoute>} />
         <Route path='/notifications' element={<ProtectedRoute><Notifications /></ProtectedRoute>} />
         <Route path='/admin' element={<AdminProtectedRoute><Admin /></AdminProtectedRoute>} />

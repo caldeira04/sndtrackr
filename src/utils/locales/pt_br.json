@@ -32,10 +32,6 @@
       "review": "escreva sua avaliação"
     }
   },
-  "messages": {
-    "title": "mensagens",
-    "placeholderText": "oops, esta página ainda está em desenvolvimento!"
-  },
   "profile": {
     "title": "perfil de {{username}}",
     "yourTitle": "seu perfil",

@@ -32,10 +32,6 @@
       "review": "write your review"
     }
   },
-  "messages": {
-    "title": "messages",
-    "placeholderText": "oops, this page is still work in progress!"
-  },
   "profile": {
     "title": "{{username}}'s profile",
     "yourTitle": "your profile",

@@ -1,4 +1,16 @@
 # Changelog
+## 0.4.4 (2025-29-04)
+### Adjustments
+#### General
+- Removed messages page. Not interested in implementing it anymore.
+
+#### Header
+- Removed bell (notifications) from header
+- Swapped the ChangeLang globe side, making it consistent with all the application
+
+#### Footer
+- Removed messages icon from footer, swapping it out for the bell (notifications)
+
 ## 0.4.3 (2025-29-04)
 ### Features
 #### Security

@@ -1,4 +1,4 @@
-import { faUser, faCompass, faNewspaper, faEnvelope } from '@fortawesome/free-solid-svg-icons'
+import { faUser, faCompass, faNewspaper, faBell } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { NavLink } from 'react-router-dom'
 import PlayButton from './footer/PlayButton'
@@ -7,6 +7,27 @@ import { useState, useEffect } from 'react'
 
 export default function Footer() {
   const [user, setUser] = useState<any>(null)
+  const [notificationsAmount, setNotificationsAmount] = useState(0)
+
+  const getNotifications = async () => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/notifications/unread`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        credentials: 'include'
+      })
+      const data = await response.json()
+      setNotificationsAmount(data.length)
+    } catch (error) {
+      console.error('Error fetching notifications:', error)
+    }
+  }
+
+  useEffect(() => {
+    getNotifications()
+  }, [])
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -33,7 +54,7 @@ export default function Footer() {
     { path: '/feed', icon: faNewspaper },
     { path: '/explore', icon: faCompass },
     { path: '/log', component: PlayButton, isPlayButton: true },
-    { path: '/messages', icon: faEnvelope },
+    { path: '/notifications', icon: faBell, isNotifications: true },
     { path: user ? `/profile/${user.username}` : '/register', icon: faUser },
   ]
 
@@ -50,8 +71,13 @@ export default function Footer() {
                 <item.component />
               </div>
             ) : (
-              <div className='flex flex-col justify-start items-center'>
+              <div className='flex flex-col justify-start items-center relative '>
                 <FontAwesomeIcon icon={item.icon!} size='3x' />
+                {item.isNotifications && notificationsAmount > 0 && (
+                  <span className='absolute bottom-8 right-3 text-xs bg-red-500 text-black rounded-full px-2 py-1'>
+                    {notificationsAmount}
+                  </span>
+                )}
                 {item.path === window.location.pathname ? (
                   <div className={`h-1 mt-2 block rounded-lg w-full bg-accent`} />
                 ) : (
@@ -63,7 +89,7 @@ export default function Footer() {
           </NavLink>
         ))}
       </div>
-    </footer>
+    </footer >
   )
 }
 
