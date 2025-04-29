@@ -68,7 +68,8 @@ export default function Register() {
     try {
       const response = await fetch(`${API_BASE_URL}/account/register`, {
         method: 'POST',
-        body: formData
+        body: formData,
+        credentials: 'include'
       })
 
       if (!response.ok) {
@@ -84,9 +85,6 @@ export default function Register() {
         return;
       }
 
-      const { token, user } = await response.json();
-      localStorage.setItem('token', token);
-      localStorage.setItem('user', JSON.stringify(user));
       handleSignUpModalClose();
       navigate('/feed');
     } catch (error) {
@@ -99,6 +97,7 @@ export default function Register() {
     e.preventDefault();
     setError("");
     setIsLoading(true);
+
     const loginData = {
       username: loginUsername,
       password: loginPassword
@@ -114,7 +113,8 @@ export default function Register() {
       const response = await fetch(`${API_BASE_URL}/account/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(loginData)
+        body: JSON.stringify(loginData),
+        credentials: 'include'
       });
 
       if (!response.ok) {
@@ -124,9 +124,6 @@ export default function Register() {
         return;
       }
 
-      const { token, user } = await response.json();
-      localStorage.setItem('token', token);
-      localStorage.setItem('user', JSON.stringify(user));
       handleLoginModalClose();
       navigate('/feed');
     } catch (error) {

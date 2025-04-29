@@ -3,6 +3,8 @@ import Modal from "../Modal";
 import { Link } from "react-router-dom";
 import { FollowUser } from "../../utils/types";
 import { useTranslation } from "react-i18next";
+import { faStar } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 interface ProfileProps {
   isOwnProfile: boolean;
@@ -18,9 +20,10 @@ interface ProfileProps {
   followingList?: FollowUser[];
   bio?: string;
   children: React.ReactNode;
+  isAdmin: boolean
 }
 
-export default function ProfileCard({ isOwnProfile, username, ownerName, actualName, profileImage, following, followers, totalReviews, averageGrade, followersList, followingList, bio, children }: ProfileProps) {
+export default function ProfileCard({ isOwnProfile, username, ownerName, actualName, profileImage, following, followers, totalReviews, averageGrade, followersList, followingList, bio, children, isAdmin }: ProfileProps) {
   const { t } = useTranslation();
   const [modalType, setModalType] = useState<"followers" | "following" | null>(null);
   const openModal = (type: "followers" | "following") => { setModalType(type); };
@@ -38,7 +41,9 @@ export default function ProfileCard({ isOwnProfile, username, ownerName, actualN
         <div className='flex flex-row items-center justify-center pb-4'>
           <img src={profileImage} alt='no-pic' className='w-24 rounded-full' />
           <div className="px-8">
-            <h2 className='text-2xl'>{username}</h2>
+            <h2 className='text-2xl'>{isAdmin && (
+              <FontAwesomeIcon icon={faStar} className='text-yellow-400' size="2xs" />
+            )} {username}</h2>
             <h3 className='text-sm opacity-50'>({t('profile.aka')} {actualName})</h3>
             <p>{t('profile.totalReviews')}: {totalReviews}</p>
             <p>{t('profile.averageGrade')}: {averageGrade}</p>

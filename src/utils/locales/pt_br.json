@@ -50,7 +50,8 @@
       "following": "seguindo",
       "unfollowing": "deixando de seguir",
       "editProfile": "editar perfil",
-      "logout": "sair"
+      "logout": "sair",
+      "adminPanel": "painel de admin"
     },
     "editModal": {
       "title": "editar perfil",
@@ -100,5 +101,27 @@
     "prompt": "já tem conta?",
     "title": "entrar",
     "logging": "entrando..."
+  },
+  "admin": {
+    "return": "voltar ao perfil",
+    "title": "painel de admin",
+    "admin": "admin",
+    "none": "nenhum",
+    "users": {
+      "username": "nome de usuário",
+      "actualName": "nome real",
+      "postNumber": "número de avaliações",
+      "role": "papel",
+      "createdAt": "criado em",
+      "actions": "ações"
+    },
+    "delete": "deletar usuário",
+    "confirmDelete": "confirmar delete"
+  },
+  "forbidden": {
+    "title": "403 acesso negado",
+    "description": "você não tem permissão para acessar esta página",
+    "description2": "por favor, entre em contato com o administrador do sistema se você acha que isso é um erro",
+    "return": "voltar ao perfil"
   }
 }

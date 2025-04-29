@@ -13,6 +13,7 @@ export interface Post {
     id: number
     username: string
     profileImage: string
+    isAdmin: boolean
   }
 }
 export interface PostDraft {
@@ -29,6 +30,7 @@ export interface PostDraft {
     id: number
     username: string
     profileImage: string
+    isAdmin: boolean
   }
 }
 
@@ -43,14 +45,15 @@ export interface Album {
 }
 
 export interface FollowUser {
-  id: number
-  username: string
+  id: number | null
+  username: string | null
   profileImage: string
 }
 
 interface User {
   id: number
   username: string
+  email: string
   actualName: string
   profileImage: string
   following: number
@@ -59,6 +62,8 @@ interface User {
   averageGrade: number
   bio?: string
   posts: Post[]
+  isAdmin: boolean
+  createdAt: string
 }
 
 interface Notification {
