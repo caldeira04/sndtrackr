@@ -2,27 +2,39 @@ import { faUser, faCompass, faNewspaper, faEnvelope } from '@fortawesome/free-so
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { NavLink } from 'react-router-dom'
 import PlayButton from './footer/PlayButton'
+import { API_BASE_URL } from '../config'
+import { useState, useEffect } from 'react'
 
 export default function Footer() {
-  let user = null
-  let username = ''
+  const [user, setUser] = useState<any>(null)
 
-  try {
-    const userData = localStorage.getItem('user')
-    if (userData) {
-      user = JSON.parse(userData)
-      username = user?.username || ''
+  useEffect(() => {
+    const fetchUser = async () => {
+      try {
+        const response = await fetch(`${API_BASE_URL}/account/verify`, {
+          method: 'GET',
+          credentials: 'include',
+        })
+        if (response.ok) {
+          setUser(await response.json())
+          localStorage.setItem('user', JSON.stringify(user))
+        } else {
+          localStorage.removeItem('user')
+        }
+      } catch (error) {
+        console.error('Error fetching user:', error)
+        localStorage.removeItem('user')
+      }
     }
-  } catch (error) {
-    console.error('Error parsing user data from localStorage:', error)
-  }
+    fetchUser()
+  }, [])
 
   const navItems = [
     { path: '/feed', icon: faNewspaper },
     { path: '/explore', icon: faCompass },
     { path: '/log', component: PlayButton, isPlayButton: true },
     { path: '/messages', icon: faEnvelope },
-    { path: username ? `/profile/${username}` : '/register', icon: faUser },
+    { path: user ? `/profile/${user.username}` : '/register', icon: faUser },
   ]
 
   return (

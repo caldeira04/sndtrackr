@@ -17,9 +17,7 @@ export default function Feed() {
   const fetchFeed = async () => {
     try {
       const response = await fetch(`${API_BASE_URL}/feed`, {
-        headers: {
-          'Authorization': `Bearer ${localStorage.getItem('token')}`,
-        }
+        credentials: 'include',
       })
       if (!response.ok) {
         throw new Error('Network response was not ok')

@@ -45,8 +45,8 @@ export interface Album {
 }
 
 export interface FollowUser {
-  id: number
-  username: string
+  id: number | null
+  username: string | null
   profileImage: string
 }
 

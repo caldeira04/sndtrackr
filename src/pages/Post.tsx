@@ -16,8 +16,7 @@ import i18n from "i18next";
 export default function Post() {
   const { id } = useParams();
   const [post, setPost] = useState<PostDraft>();
-  const getLoggedInUserId = () => JSON.parse(localStorage.getItem('user') || '{}')?.id
-  const loggedInUserId = getLoggedInUserId();
+  const [loggedInUserId, setLoggedInUserId] = useState<number | null>(null)
   const [isPageLoading, setIsPageLoading] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
@@ -25,7 +24,58 @@ export default function Post() {
   const [hoveredStar, setHoveredStar] = useState<number>(0);
   const location = useLocation();
   const from = location.state?.from || 'direct'
-  const isAdmin = () => JSON.parse(localStorage.getItem('user') || '{}')?.isAdmin
+  const [isAdmin, setIsAdmin] = useState<boolean | null>(null)
+
+  useEffect(() => {
+    const verifyAdmin = async () => {
+      try {
+        const response = await fetch(`${API_BASE_URL}/account/verify`, {
+          method: 'GET',
+          credentials: 'include',
+        })
+        if (response.ok) {
+          const user = await response.json()
+          setIsAdmin(user.isAdmin)
+        } else {
+          setIsAdmin(false)
+          localStorage.removeItem('user')
+        }
+      } catch (error) {
+        console.error('Error verifying admin:', error)
+        setIsAdmin(false)
+        localStorage.removeItem('user')
+      } finally {
+        setIsLoading(false)
+      }
+    }
+    verifyAdmin()
+  }, [])
+
+  useEffect(() => {
+    const verifyAuth = async () => {
+      try {
+        const response = await fetch(`${API_BASE_URL}/account/verify`, {
+          method: 'GET',
+          credentials: 'include',
+        })
+        if (response.ok) {
+          const user = await response.json()
+          setLoggedInUserId(user.id)
+        } else {
+          setLoggedInUserId(null)
+          localStorage.removeItem('user')
+        }
+      } catch (error) {
+        console.error('Error verifying authentication:', error)
+        setLoggedInUserId(null)
+        localStorage.removeItem('user')
+      } finally {
+        setIsLoading(false)
+      }
+    }
+    verifyAuth()
+  }, [])
+
 
   const fetchPost = async () => {
     try {
@@ -178,7 +228,7 @@ export default function Post() {
             </>
           )}
 
-          {isAdmin() && loggedInUserId !== post?.user?.id && (
+          {isAdmin && loggedInUserId !== post?.user?.id && (
             <SelfButtons
               handleEdit={handleEdit}
               handleDelete={handleDelete}

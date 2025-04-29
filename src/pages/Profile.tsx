@@ -20,25 +20,63 @@ export default function Profile() {
   const [isFollowing, setIsFollowing] = useState(false)
   const [followers, setFollowers] = useState<FollowUser[]>([])
   const [following, setFollowing] = useState<FollowUser[]>([])
-  const getLoggedInUserId = () => {
-    try {
-      const userData = localStorage.getItem('user')
-      return userData ? JSON.parse(userData).id || null : null
-    } catch (error) {
-      console.error('Error parsing user data from localStorage:', error)
-      return null
+  const [loggedInUserId, setLoggedInUserId] = useState<number | null>(null)
+  const [loggedInUser, setLoggedInUser] = useState<string | null>(null)
+  const [isAdmin, setIsAdmin] = useState<boolean>(false)
+
+  useEffect(() => {
+    const verifyAdmin = async () => {
+      try {
+        const response = await fetch(`${API_BASE_URL}/account/verify`, {
+          method: 'GET',
+          credentials: 'include',
+        })
+        if (response.ok) {
+          const user = await response.json()
+          setIsAdmin(user.isAdmin)
+        } else {
+          setIsAdmin(false)
+          localStorage.removeItem('user')
+        }
+      } catch (error) {
+        console.error('Error verifying admin:', error)
+        setIsAdmin(false)
+        localStorage.removeItem('user')
+      } finally {
+        setIsLoading(false)
+      }
     }
-  }
-  const [loggedInUserId, setLoggedInUserId] = useState(getLoggedInUserId())
-  const getLoggedInUser = () => {
-    try {
-      const userData = localStorage.getItem('user')
-      return userData ? JSON.parse(userData).username || null : null
-    } catch (error) {
-      console.error('Error parsing user data from localStorage:', error)
-      return null
+    verifyAdmin()
+  }, [])
+
+  useEffect(() => {
+    const verifyAuth = async () => {
+      try {
+        const response = await fetch(`${API_BASE_URL}/account/verify`, {
+          method: 'GET',
+          credentials: 'include',
+        })
+        if (response.ok) {
+          const user = await response.json()
+          setLoggedInUserId(user.id)
+          setLoggedInUser(user.username)
+        } else {
+          setLoggedInUserId(null)
+          setLoggedInUser(null)
+          localStorage.removeItem('user')
+        }
+      } catch (error) {
+        console.error('Error verifying authentication:', error)
+        setLoggedInUserId(null)
+        setLoggedInUser(null)
+        localStorage.removeItem('user')
+      } finally {
+        setIsLoading(false)
+      }
     }
-  }
+    verifyAuth()
+  }, [])
+
   const [isEditModalOpen, setIsEditModalOpen] = useState(false)
   const [editForm, setEditForm] = useState({
     username: '',
@@ -100,7 +138,7 @@ export default function Profile() {
       const token = localStorage.getItem('token');
       if (token && loggedInUserId) {
         const followCheck = await fetch(`${API_BASE_URL}/follow/followers/${userData.id}`, {
-          headers: { 'Authorization': `Bearer ${token}` },
+          credentials: 'include',
         });
         const followersData = await followCheck.json();
         setIsFollowing(followersData.some((f: FollowUser) => f.id === loggedInUserId));
@@ -115,12 +153,11 @@ export default function Profile() {
 
   const handleFollow = async () => {
     setIsChanging(true)
-    const loggedInUser = getLoggedInUser()
     try {
       const method = isFollowing ? 'DELETE' : 'POST'
       const response = await fetch(`${API_BASE_URL}/follow/${user?.id}`, {
         method,
-        headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` },
+        credentials: 'include',
       })
       if (!response.ok) {
         setIsChanging(false)
@@ -140,11 +177,26 @@ export default function Profile() {
     }
   }
 
-  const handleLogout = () => {
-    localStorage.removeItem('user')
-    localStorage.removeItem('token')
-    setLoggedInUserId(null)
-    navigate('/')
+  const handleLogout = async () => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/account/logout`, {
+        method: 'POST',
+        credentials: 'include',
+      })
+      if (!response.ok) {
+        throw new Error('Failed to log out')
+      }
+      localStorage.removeItem('user')
+      setLoggedInUserId(null)
+      setLoggedInUser(null)
+      navigate('/')
+    } catch (error) {
+      console.error('Error logging out:', error)
+      setLoggedInUserId(null)
+      setLoggedInUser(null)
+      localStorage.removeItem('user')
+      navigate('/')
+    }
   }
 
   const handleEditSubmit = async (e: React.FormEvent) => {
@@ -155,9 +207,7 @@ export default function Profile() {
     try {
       const response = await fetch(`${API_BASE_URL}/account/users/me`, {
         method: 'PUT',
-        headers: {
-          'Authorization': `Bearer ${localStorage.getItem('token')}`,
-        },
+        credentials: 'include',
         body: formData,
       })
 
@@ -180,7 +230,6 @@ export default function Profile() {
 
   useEffect(() => {
     fetchUser()
-    const loggedInUser = getLoggedInUser()
     if (loggedInUser === username) {
       setOwnerName(loggedInUser)
     } else {
@@ -189,18 +238,6 @@ export default function Profile() {
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [username, loggedInUserId])
-
-  useEffect(() => {
-    const handleStorageChange = () => {
-      const newLoggedInUserId = getLoggedInUserId()
-      if (newLoggedInUserId !== loggedInUserId) {
-        setLoggedInUserId(newLoggedInUserId)
-      }
-    }
-    window.addEventListener('storage', handleStorageChange)
-    return () => window.removeEventListener('storage', handleStorageChange)
-  }, [loggedInUserId])
-
 
   return (
     <>
@@ -222,7 +259,7 @@ export default function Profile() {
             followersList={followers}
             followingList={following}
             bio={user?.bio}
-            isAdmin={user?.isAdmin}
+            isAdmin={isAdmin}
           >
             {loggedInUserId !== user?.id && (
               <FollowButtons

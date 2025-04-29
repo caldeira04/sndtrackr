@@ -5,20 +5,37 @@ import { API_BASE_URL } from "../config";
 import i18n from "../utils/i18n";
 import { Link } from "react-router-dom";
 import ChangeLang from "../components/ChangeLang";
+import { useNavigate } from "react-router-dom";
 
 export default function Admin() {
   const { t } = useTranslation();
   const lang = i18n.language;
+  const navigate = useNavigate();
   const [users, setUsers] = useState<User[]>([]);
   const [confirmingUserId, setConfirmingUserId] = useState<number | null>(null);
-  const username = JSON.parse(localStorage.getItem("user") || "{}")?.username;
+  const [username, setUsername] = useState<string>('');
+
+  const fetchUser = async () => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/account/verify`, {
+        method: "GET",
+        credentials: "include",
+      });
+      if (!response.ok) {
+        throw new Error("Network response was not ok");
+      }
+      const user = await response.json();
+      setUsername(user.username);
+    } catch (error) {
+      console.error("Error fetching user:", error);
+      navigate('/login');
+    }
+  }
 
   const fetchAdminData = async () => {
     try {
       const response = await fetch(`${API_BASE_URL}/admin`, {
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-        },
+        credentials: "include",
       });
       if (!response.ok) {
         throw new Error("Network response was not ok");
@@ -39,9 +56,7 @@ export default function Admin() {
     try {
       const response = await fetch(`${API_BASE_URL}/admin/delete/${userId}`, {
         method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-        },
+        credentials: "include",
       });
       if (!response.ok) {
         throw new Error("Network response was not ok");
@@ -59,6 +74,7 @@ export default function Admin() {
   }
 
   useEffect(() => {
+    fetchUser()
     fetchAdminData();
   }, []);
 

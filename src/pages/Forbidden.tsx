@@ -1,8 +1,33 @@
 import { useNavigate } from "react-router-dom"
+import { useEffect, useState } from "react"
+import { API_BASE_URL } from "../config"
 
 export default function Forbidden() {
+  const [username, setUsername] = useState('')
   const navigate = useNavigate()
-  const user = JSON.parse(localStorage.getItem('user') || '{}')
+
+  const fetchUser = async () => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/account/verify`, {
+        method: 'GET',
+        credentials: 'include',
+      })
+      if (response.ok) {
+        const user = await response.json()
+        setUsername(user.username)
+        return user
+      } else {
+        throw new Error('Failed to fetch user')
+      }
+    } catch (error) {
+      console.error('Error fetching user:', error)
+      return null
+    }
+  }
+
+  useEffect(() => {
+    fetchUser()
+  }, [])
 
   return (
     <div className="flex flex-col items-center justify-center h-screen">
@@ -11,7 +36,7 @@ export default function Forbidden() {
       <p className="mt-2 text-lg text-gray-500">Please contact the administrator if you believe this is an error.</p>
       <button
         className="cursor-pointer bg-accent hover:bg-accent-hover text-black mt-4 px-6 py-3 rounded-md transition-colors"
-        onClick={() => navigate(`/profile/${user.username}`)}>
+        onClick={() => navigate(`/profile/${username}`)}>
         return to profile
       </button>
     </div>
