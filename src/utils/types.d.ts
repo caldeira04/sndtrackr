@@ -69,6 +69,7 @@ interface User {
 interface Notification {
   id: number
   type: string
+  message: string
   fromUser: {
     id: number
     username: string

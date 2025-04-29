@@ -13,14 +13,13 @@ export default function Notifications() {
   const { t } = useTranslation();
 
   const fetchNotifications = async () => {
-    const token = localStorage.getItem('token');
     try {
       const response = await fetch(`${API_BASE_URL}/notifications`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
         },
+        credentials: 'include',
       });
       if (!response.ok) {
         throw new Error('Failed to fetch notifications');
@@ -39,9 +38,9 @@ export default function Notifications() {
       const response = await fetch(`${API_BASE_URL}/notifications`, {
         method: 'PATCH',
         headers: {
-          'Authorization': `Bearer ${localStorage.getItem('token')}`,
           'Content-Type': 'application/json',
         },
+        credentials: 'include',
       });
       if (!response.ok) {
         throw new Error('Failed to mark all notifications as read');

@@ -11,14 +11,13 @@ export default function Header() {
   const [notificationsAmount, setNotificationsAmount] = useState(0)
 
   const getNotifications = async () => {
-    const token = localStorage.getItem('token')
     try {
       const response = await fetch(`${API_BASE_URL}/notifications/unread`, {
         method: 'GET',
         headers: {
-          'Authorization': `Bearer ${token}`,
           'Content-Type': 'application/json'
-        }
+        },
+        credentials: 'include'
       })
       const data = await response.json()
       setNotificationsAmount(data.length)

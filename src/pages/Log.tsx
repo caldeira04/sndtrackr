@@ -72,9 +72,6 @@ export default function Log() {
       reviewText,
     }
 
-    const token = localStorage.getItem('token')
-    console.log('Token:', token)
-
     try {
       const response = await fetch(`${API_BASE_URL}/posts`, {
         method: 'POST',
