@@ -85,7 +85,7 @@ const AdminProtectedRoute = ({ children }: { children: JSX.Element }) => {
   return isAdmin ? children : <Navigate to='/forbidden' />
 }
 
-export const version = '0.4.2'
+export const version = '0.4.3'
 
 createRoot(document.getElementById('root')!).render(
   <BrowserRouter>

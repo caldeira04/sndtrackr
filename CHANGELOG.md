@@ -1,4 +1,11 @@
 # Changelog
+## 0.4.3 (2025-29-04)
+### Features
+#### Security
+- Added cookie-based authentication
+- Removed most of the local storage usage
+- Now relies much more on the backend for authentication, making it more secure
+
 ## 0.4.2 (2025-25-04)
 ### Fixes
 #### Reviews
