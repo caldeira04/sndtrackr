@@ -117,5 +117,11 @@
     },
     "delete": "deletar usuário",
     "confirmDelete": "confirmar delete"
+  },
+  "forbidden": {
+    "title": "403 acesso negado",
+    "description": "você não tem permissão para acessar esta página",
+    "description2": "por favor, entre em contato com o administrador do sistema se você acha que isso é um erro",
+    "return": "voltar ao perfil"
   }
 }

@@ -6,6 +6,9 @@
 - Removed most of the local storage usage
 - Now relies much more on the backend for authentication, making it more secure
 
+#### General
+- Added languages for new pages (admin, forbidden)
+
 ## 0.4.2 (2025-25-04)
 ### Fixes
 #### Reviews

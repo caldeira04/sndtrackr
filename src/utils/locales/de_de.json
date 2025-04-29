@@ -117,5 +117,11 @@
     },
     "delete": "delete user",
     "confirmDelete": "confirm delete"
+  },
+  "forbidden": {
+    "title": "403 verboten",
+    "description": "sie haben keine berechtigung, auf diese seite zuzugreifen",
+    "description2": "bitte kontaktieren sie den administrator, wenn sie glauben, dass dies ein fehler ist",
+    "return": "zurück zum profil"
   }
 }
