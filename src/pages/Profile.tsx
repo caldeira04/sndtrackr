@@ -22,32 +22,6 @@ export default function Profile() {
   const [following, setFollowing] = useState<FollowUser[]>([])
   const [loggedInUserId, setLoggedInUserId] = useState<number | null>(null)
   const [loggedInUser, setLoggedInUser] = useState<string | null>(null)
-  const [isAdmin, setIsAdmin] = useState<boolean>(false)
-
-  useEffect(() => {
-    const verifyAdmin = async () => {
-      try {
-        const response = await fetch(`${API_BASE_URL}/account/verify`, {
-          method: 'GET',
-          credentials: 'include',
-        })
-        if (response.ok) {
-          const user = await response.json()
-          setIsAdmin(user.isAdmin)
-        } else {
-          setIsAdmin(false)
-          localStorage.removeItem('user')
-        }
-      } catch (error) {
-        console.error('Error verifying admin:', error)
-        setIsAdmin(false)
-        localStorage.removeItem('user')
-      } finally {
-        setIsLoading(false)
-      }
-    }
-    verifyAdmin()
-  }, [])
 
   useEffect(() => {
     const verifyAuth = async () => {
@@ -259,7 +233,7 @@ export default function Profile() {
             followersList={followers}
             followingList={following}
             bio={user?.bio}
-            isAdmin={isAdmin}
+            isAdmin={user.isAdmin}
           >
             {loggedInUserId !== user?.id && (
               <FollowButtons
