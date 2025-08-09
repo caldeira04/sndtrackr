@@ -6,21 +6,24 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import Loading from '../components/Loading';
 import NotificationCard from '../components/notifications/NotificationCard';
+import Cookies from 'js-cookie'
 
 export default function Notifications() {
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const token = Cookies.get("token")
   const { t } = useTranslation();
 
   const fetchNotifications = async () => {
-    const token = localStorage.getItem('token');
     try {
       const response = await fetch(`${API_BASE_URL}/notifications`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
+          Authorization: `Bearer ${token}`
         },
+        credentials: 'include',
+        
       });
       if (!response.ok) {
         throw new Error('Failed to fetch notifications');
@@ -39,9 +42,9 @@ export default function Notifications() {
       const response = await fetch(`${API_BASE_URL}/notifications`, {
         method: 'PATCH',
         headers: {
-          'Authorization': `Bearer ${localStorage.getItem('token')}`,
           'Content-Type': 'application/json',
         },
+        credentials: 'include',
       });
       if (!response.ok) {
         throw new Error('Failed to mark all notifications as read');

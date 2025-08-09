@@ -6,6 +6,7 @@ import i18n from "../utils/i18n";
 import { Link } from "react-router-dom";
 import ChangeLang from "../components/ChangeLang";
 import { useNavigate } from "react-router-dom";
+import Cookies from "js-cookie";
 
 export default function Admin() {
   const { t } = useTranslation();
@@ -17,9 +18,14 @@ export default function Admin() {
 
   const fetchUser = async () => {
     try {
+      const token = Cookies.get('token');
       const response = await fetch(`${API_BASE_URL}/account/verify`, {
         method: "GET",
         credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
       });
       if (!response.ok) {
         throw new Error("Network response was not ok");

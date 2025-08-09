@@ -12,6 +12,7 @@ import { API_BASE_URL } from '../config'
 import Loading from '../components/Loading'
 import FollowButtons from '../components/profile/FollowButtons'
 import ProfileButtons from '../components/profile/ProfileButtons'
+import Cookies from 'js-cookie'
 
 export default function Profile() {
   const { t } = useTranslation()
@@ -22,38 +23,19 @@ export default function Profile() {
   const [following, setFollowing] = useState<FollowUser[]>([])
   const [loggedInUserId, setLoggedInUserId] = useState<number | null>(null)
   const [loggedInUser, setLoggedInUser] = useState<string | null>(null)
-  const [isAdmin, setIsAdmin] = useState<boolean>(false)
+  const token = Cookies.get("token")
 
-  useEffect(() => {
-    const verifyAdmin = async () => {
-      try {
-        const response = await fetch(`${API_BASE_URL}/account/verify`, {
-          method: 'GET',
-          credentials: 'include',
-        })
-        if (response.ok) {
-          const user = await response.json()
-          setIsAdmin(user.isAdmin)
-        } else {
-          setIsAdmin(false)
-          localStorage.removeItem('user')
-        }
-      } catch (error) {
-        console.error('Error verifying admin:', error)
-        setIsAdmin(false)
-        localStorage.removeItem('user')
-      } finally {
-        setIsLoading(false)
-      }
-    }
-    verifyAdmin()
-  }, [])
 
   useEffect(() => {
     const verifyAuth = async () => {
+
       try {
         const response = await fetch(`${API_BASE_URL}/account/verify`, {
           method: 'GET',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`
+          },
           credentials: 'include',
         })
         if (response.ok) {
@@ -63,13 +45,11 @@ export default function Profile() {
         } else {
           setLoggedInUserId(null)
           setLoggedInUser(null)
-          localStorage.removeItem('user')
         }
       } catch (error) {
         console.error('Error verifying authentication:', error)
         setLoggedInUserId(null)
         setLoggedInUser(null)
-        localStorage.removeItem('user')
       } finally {
         setIsLoading(false)
       }
@@ -135,10 +115,13 @@ export default function Profile() {
         bio: userData.bio
       });
 
-      const token = localStorage.getItem('token');
       if (token && loggedInUserId) {
         const followCheck = await fetch(`${API_BASE_URL}/follow/followers/${userData.id}`, {
           credentials: 'include',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`
+          },
         });
         const followersData = await followCheck.json();
         setIsFollowing(followersData.some((f: FollowUser) => f.id === loggedInUserId));
@@ -158,6 +141,10 @@ export default function Profile() {
       const response = await fetch(`${API_BASE_URL}/follow/${user?.id}`, {
         method,
         credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
       })
       if (!response.ok) {
         setIsChanging(false)
@@ -182,19 +169,23 @@ export default function Profile() {
       const response = await fetch(`${API_BASE_URL}/account/logout`, {
         method: 'POST',
         credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
       })
       if (!response.ok) {
         throw new Error('Failed to log out')
       }
-      localStorage.removeItem('user')
+      Cookies.remove("token")
       setLoggedInUserId(null)
       setLoggedInUser(null)
       navigate('/')
     } catch (error) {
       console.error('Error logging out:', error)
+      Cookies.remove("token")
       setLoggedInUserId(null)
       setLoggedInUser(null)
-      localStorage.removeItem('user')
       navigate('/')
     }
   }
@@ -208,6 +199,10 @@ export default function Profile() {
       const response = await fetch(`${API_BASE_URL}/account/users/me`, {
         method: 'PUT',
         credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
         body: formData,
       })
 
@@ -259,7 +254,7 @@ export default function Profile() {
             followersList={followers}
             followingList={following}
             bio={user?.bio}
-            isAdmin={isAdmin}
+            isAdmin={user.isAdmin}
           >
             {loggedInUserId !== user?.id && (
               <FollowButtons

@@ -6,7 +6,6 @@ import { useState } from "react"
 export default function ChangeLang() {
   const [isOpen, setIsOpen] = useState(false)
   const currentLang = i18n.language
-  const isOnRight = window.location.pathname === '/' || window.location.pathname === '/admin'
 
   return (
     <div>
@@ -15,7 +14,7 @@ export default function ChangeLang() {
           <FontAwesomeIcon icon={faGlobe} className='text-white text-2xl' />
         </button>
         {isOpen && (
-          <div className={`absolute bg-background-secondary rounded-md shadow-lg p-2 border border-accent ${isOnRight ? 'top-10 right-0 ' : 'top-10 left-0'}`}>
+          <div className={`absolute bg-background-secondary rounded-md shadow-lg p-2 border border-accent top-10 right-0`}>
             <div className="flex flex-col gap-2">
               <button
                 onClick={() => {

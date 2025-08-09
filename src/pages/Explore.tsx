@@ -52,10 +52,10 @@ export default function Explore() {
           onChange={(e) => setQuery(e.target.value)}
           className="my-4 py-1 px-4 rounded-lg bg-gray-800 text-white w-full"
         />
-        {query.length > 0 && users.length === 0 && (
-          <Loading />
-        )}
         <div className="flex flex-col gap-4 w-full">
+          {query.length > 0 && users.length === 0 && (
+            <Loading />
+          )}
           {users.map((user: User) => (
             <div key={user.id} className="border border-accent p-4 rounded shadow">
               <Link to={`/profile/${user.username}`}>

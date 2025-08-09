@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { API_BASE_URL } from "../config";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
+import Cookies from "js-cookie";
 
 export default function Register() {
   const { t } = useTranslation();
@@ -123,6 +124,9 @@ export default function Register() {
         setIsLoading(false);
         return;
       }
+
+      const data = await response.json();
+      Cookies.set('token', data.token, { expires: 7 });
 
       handleLoginModalClose();
       navigate('/feed');

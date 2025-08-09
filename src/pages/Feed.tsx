@@ -8,6 +8,7 @@ import { Post } from '../utils/types'
 import { API_BASE_URL } from '../config'
 import Loading from '../components/Loading'
 import { useTranslation } from 'react-i18next'
+import Cookies from 'js-cookie'
 
 export default function Feed() {
   const { t } = useTranslation()
@@ -15,9 +16,14 @@ export default function Feed() {
   const [isLoading, setIsLoading] = useState(true)
 
   const fetchFeed = async () => {
+    const token = Cookies.get('token')
     try {
       const response = await fetch(`${API_BASE_URL}/feed`, {
         credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
       })
       if (!response.ok) {
         throw new Error('Network response was not ok')

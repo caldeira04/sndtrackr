@@ -12,6 +12,7 @@ import HeaderReturn from "../components/posts/HeaderReturn";
 import Loading from "../components/Loading";
 import StarRating from "../components/posts/Rating";
 import i18n from "i18next";
+import Cookies from "js-cookie";
 
 export default function Post() {
   const { id } = useParams();
@@ -25,12 +26,17 @@ export default function Post() {
   const location = useLocation();
   const from = location.state?.from || 'direct'
   const [isAdmin, setIsAdmin] = useState<boolean | null>(null)
+  const token = Cookies.get("token")
 
   useEffect(() => {
     const verifyAdmin = async () => {
       try {
         const response = await fetch(`${API_BASE_URL}/account/verify`, {
           method: 'GET',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`
+          },
           credentials: 'include',
         })
         if (response.ok) {

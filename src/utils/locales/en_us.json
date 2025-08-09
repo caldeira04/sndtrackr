@@ -32,10 +32,6 @@
       "review": "write your review"
     }
   },
-  "messages": {
-    "title": "messages",
-    "placeholderText": "oops, this page is still work in progress!"
-  },
   "profile": {
     "title": "{{username}}'s profile",
     "yourTitle": "your profile",
@@ -117,5 +113,11 @@
     },
     "delete": "delete user",
     "confirmDelete": "confirm delete"
+  },
+  "forbidden": {
+    "title": "403 forbidden",
+    "description": "you do not have permission to access this page",
+    "description2": "please contact the administrator if you think this is a mistake",
+    "return": "return to profile"
   }
 }

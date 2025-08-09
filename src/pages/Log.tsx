@@ -9,6 +9,7 @@ import { Album } from '../utils/types'
 import { useNavigate } from 'react-router-dom'
 import { API_BASE_URL } from '../config'
 import { useTranslation } from 'react-i18next'
+import Cookies from 'js-cookie'
 
 export default function Log() {
   const { t } = useTranslation()
@@ -72,14 +73,13 @@ export default function Log() {
       reviewText,
     }
 
-    const token = localStorage.getItem('token')
-    console.log('Token:', token)
-
     try {
+      const token = Cookies.get('token')
       const response = await fetch(`${API_BASE_URL}/posts`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
         },
         credentials: 'include',
         body: JSON.stringify(reviewData)
