@@ -1,6 +1,8 @@
+"use client"
+
 import React from "react";
 
-function PlayBtn() {
+export default function PlayBtn() {
     return (
         <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="-translate-y-4 hover:opacity-80 transition-opacity duration-200">
             <g filter="url(#filter0_d_20_331)">
@@ -22,13 +24,3 @@ function PlayBtn() {
         </svg>
     )
 }
-
-export default const PlayButtonWrapper = React.forwardRef<
-    HTMLSpanElement,
-    React.HTMLAttributes<HTMLSpanElement>
->(({ ...props }, ref) => (
-    <span ref={ref} {...props}>
-        <PlayBtn />
-    </span>
-));
-

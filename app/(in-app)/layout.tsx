@@ -18,7 +18,15 @@ export default function InAppLayout({ children }: Readonly<{ children: React.Rea
     ]
 
     return (
-        <div className="h-screen w-96 m-auto flex flex-col items-center">
+        <div className="h-screen w-1/2 m-auto flex flex-col items-center">
+            <header className="my-4">
+                <h1
+                    className="text-4xl"
+                >
+                    sndtrackr
+                </h1>
+                <p className="text-center opacity-50">beta</p>
+            </header>
             {children}
             <footer className=' text-[8pt] fixed bottom-0 left-0 w-full h-20 justify-center items-center' style={{ background: 'linear-gradient(180deg, #000 0%, #002F2F 100%)' }}>
                 <div className='flex justify-between items-center h-full w-full mx-auto md:w-1/2 lg:w-1/2 xl:w-1/3'>
