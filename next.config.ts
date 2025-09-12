@@ -12,6 +12,9 @@ const nextConfig: NextConfig = {
             },
             {
                 hostname: "i.scdn.co"
+            },
+            {
+                hostname: "upload.wikimedia.org"
             }
         ]
     }
