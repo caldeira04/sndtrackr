@@ -4,6 +4,7 @@ import PlayButton from "@/components/play-button";
 import { Button } from "@/components/ui/button";
 import { Bell, Compass, GalleryVertical, User } from "lucide-react";
 import { useRouter, usePathname } from "next/navigation";
+import Link from "next/link";
 
 export default function InAppLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     const router = useRouter();
@@ -32,16 +33,24 @@ export default function InAppLayout({ children }: Readonly<{ children: React.Rea
                 <div className='flex justify-between items-center h-full w-full mx-auto md:w-1/2 lg:w-1/2 xl:w-1/3'>
                     {items.map((item) => (
                         item.name === "log" ? (
+                            <Link key={item.name}
+                                href={`/${item.name}`}
+                                className='hover:cursor-pointer w-20 h-20 rounded-full text-accent hover:opacity-80'
+                            >
+                                {item.icon}
+                            </Link>
+                        ) : item.name === "profile" ? (
                             <Button key={item.name}
-                                asChild className='w-20 h-20 rounded-full text-accent hover:opacity-80'
-                                onClick={() => console.log(item.name)}
+                                variant={`${item.name === pathname.split("/")[1] ? "outline" : "link"}`}
+                                asChild className='hover:cursor-pointer w-16 h-16 text-main'
+                                onClick={() => router.push(`/${item.name}/${localStorage.getItem("username")}`)}
                             >
                                 {item.icon}
                             </Button>
                         ) : (
                             <Button key={item.name}
                                 variant={`${item.name === pathname.split("/")[1] ? "outline" : "link"}`}
-                                asChild className='w-16 h-16 text-main'
+                                asChild className='hover:cursor-pointer w-16 h-16 text-main'
                                 onClick={() => router.push(`/${item.name}`)}
                             >
                                 {item.icon}

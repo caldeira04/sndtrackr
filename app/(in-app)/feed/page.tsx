@@ -21,7 +21,7 @@ const reviews: Review[] = []
 
 export default function Feed() {
     return (
-        <div className="w-full flex flex-col gap-4">
+        <div className="w-full flex flex-col gap-4 pb-24">
             <h2 className="text-primary">friend's activity</h2>
             {reviews.map((review) => (
                 <FeedCard

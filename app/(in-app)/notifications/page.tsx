@@ -201,7 +201,7 @@ const notifications: Notification[] = [
 
 export default function Notifications() {
     return (
-        <div className="w-full flex flex-col gap-4">
+        <div className="w-full flex flex-col gap-4 pb-24">
             <h2 className="text-primary">notifications</h2>
             {notifications.map((notification) => (
                 <NotificationCard
