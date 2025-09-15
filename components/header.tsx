@@ -1,0 +1,43 @@
+"use client"
+import { EllipsisIcon, LogOutIcon } from "lucide-react"
+import {
+    Popover,
+    PopoverContent,
+    PopoverTrigger,
+} from "@/components/ui/popover"
+import { Button } from "./ui/button"
+import { toast } from "sonner"
+
+interface HeaderProps {
+    children: React.ReactNode
+}
+
+export default function Header({ children }: HeaderProps) {
+    function handleLogout() {
+        toast("logoff")
+    }
+
+    return (
+        <div className="w-full flex justify-between items-center">
+            {children}
+            <Popover>
+                <PopoverTrigger asChild>
+                    <Button variant="outline">
+                        <EllipsisIcon />
+                    </Button>
+                </PopoverTrigger>
+                <PopoverContent className="flex gap-2 p-0 border-0">
+                    <Button
+                        variant="ghost"
+                        type="button"
+                        className="w-full justify-start items-center"
+                        onClick={handleLogout}
+                    >
+                        <span><LogOutIcon /></span>
+                        <span>logout</span>
+                    </Button>
+                </PopoverContent>
+            </Popover>
+        </div>
+    )
+}

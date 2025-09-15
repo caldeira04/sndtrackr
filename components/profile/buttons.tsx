@@ -1,7 +1,7 @@
 "use client"
 import { Button } from "@/components/ui/button"
-import EditDialog from "./edit-dialog";
 import { toast } from "sonner";
+import { EditDialog } from "../account-dialog";
 
 interface CardProps {
     isSelf: boolean;

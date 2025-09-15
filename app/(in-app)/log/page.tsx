@@ -508,7 +508,7 @@ export default function Log() {
 
     return (
         <div className="w-full flex flex-col gap-4 pb-24">
-            <h2 className="text-primary">search for other users</h2>
+            <h2 className="text-primary">log a new album</h2>
             <Input
                 placeholder="search"
                 onChange={handleSearch}

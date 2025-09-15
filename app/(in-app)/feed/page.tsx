@@ -25,7 +25,7 @@ export default function Feed() {
             <h2 className="text-primary">friend's activity</h2>
             {reviews.map((review) => (
                 <FeedCard
-                    id={review.id}
+                    id={String(review.id)}
                     key={review.id}
                     username={review.user.username}
                     profileImage={review.user.profileImage}

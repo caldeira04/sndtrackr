@@ -4,6 +4,7 @@ import Buttons from "@/components/profile/buttons"
 import { FollowDialog } from "@/components/profile/follow-dialog"
 import { Header } from "@/components/profile/header"
 import { Strip } from "@/components/profile/strip"
+import LogoutHeader from "@/components/header"
 
 interface User {
     id: number;
@@ -194,11 +195,19 @@ const reviews = [
 
 
 export default function Page() {
-    const isSelf = String(user.id) === localStorage.getItem("userId")
+    // const isSelf = String(user.id) === localStorage.getItem("userId")
+    const isSelf = true
 
     return (
         <div className="w-full flex flex-col gap-4 pb-24">
-            <h2 className="text-primary">{isSelf ? "your profile" : `${user.username}'s profile`}</h2>
+            {isSelf ? (
+                <LogoutHeader>
+                    <h2 className="text-primary">{isSelf ? "your profile" : `${user.username}'s profile`}</h2>
+                </LogoutHeader>
+            ) : (
+                <h2 className="text-primary">{`${user.username}'s profile`}</h2>
+
+            )}
             <Header
                 username={user.username}
                 actualName={user.actualName}
