@@ -24,26 +24,46 @@ import { useForm } from "react-hook-form";
 import { Input } from "./ui/input";
 import { DialogClose } from "@radix-ui/react-dialog";
 import { toast } from "sonner";
+import { useActionState } from "react";
+import { signup } from "@/app/actions/auth";
 
-const registerSchema = z.object({
+export const registerSchema = z.object({
     username: z.string()
         .min(3, { message: "Username is too short" })
-        .max(32, { message: "Username is too long" }),
+        .max(32, { message: "Username is too long" })
+        .trim(),
     actualName: z.string()
-        .min(3, { message: "Name is too short" })
-        .max(128, { message: "Name is too long" }),
+        .max(128, { message: "Name is too long" })
+        .trim()
+        .optional(),
     email: z.string()
-        .min(1, { message: "Email is required" })
-        .max(255, { message: "Email is too long" }),
+        .email({ message: 'Please provide a valid email' }),
     profileImage: z.instanceof(File)
         .refine((file) => file.size < 5 * 1024 * 1024, { message: "File size must be less than 5MB" })
         .optional(),
     password: z.string()
-        .min(8, { message: "Password is too short" })
-        .max(64, { message: "Password is too long" }),
+        .min(8, { message: 'Be at least 8 characters long' })
+        .regex(/[a-zA-Z]/, { message: 'Contain at least one letter.' })
+        .regex(/[0-9]/, { message: 'Contain at least one number.' })
+        .regex(/[^a-zA-Z0-9]/, {
+            message: 'Contain at least one special character.',
+        }),
 })
 
+export type formState =
+    | {
+        errors?: {
+            name?: string[]
+            email?: string[]
+            password?: string[]
+        }
+        message?: string
+    }
+    | undefined
+
 export function RegisterDialog() {
+    const [state, action, pending] = useActionState(signup, undefined)
+
     const form = useForm<z.infer<typeof registerSchema>>({
         resolver: zodResolver(registerSchema),
         defaultValues: {
