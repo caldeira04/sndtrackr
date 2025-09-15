@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/popover"
 import { Button } from "./ui/button"
 import { toast } from "sonner"
+import { deleteSession } from "@/app/actions/session"
 
 interface HeaderProps {
     children: React.ReactNode
@@ -14,6 +15,7 @@ interface HeaderProps {
 
 export default function Header({ children }: HeaderProps) {
     function handleLogout() {
+        deleteSession()
         toast("logoff")
     }
 

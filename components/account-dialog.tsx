@@ -1,6 +1,5 @@
 "use client"
 
-import axios from "axios";
 import {
     Dialog,
     DialogContent,
@@ -25,45 +24,11 @@ import { useForm } from "react-hook-form";
 import { Input } from "./ui/input";
 import { DialogClose } from "@radix-ui/react-dialog";
 import { toast } from "sonner";
-import { useActionState } from "react";
-import { signup } from "@/app/actions/auth";
+import { login, signup } from "@/app/actions/auth";
+import { registerSchema, loginSchema } from "@/lib/validations/auth";
 
-export const registerSchema = z.object({
-    username: z.string()
-        .min(3, { message: "Username is too short" })
-        .max(32, { message: "Username is too long" })
-        .trim(),
-    actualName: z.string()
-        .max(128, { message: "Name is too long" })
-        .trim()
-        .optional(),
-    email: z.string()
-        .email({ message: 'Please provide a valid email' }),
-    profileImage: z.instanceof(File)
-        .refine((file) => file.size < 5 * 1024 * 1024, { message: "File size must be less than 5MB" })
-        .optional(),
-    password: z.string()
-        .min(8, { message: 'Be at least 8 characters long' })
-        .regex(/[a-zA-Z]/, { message: 'Contain at least one letter.' })
-        .regex(/[0-9]/, { message: 'Contain at least one number.' })
-        .regex(/[^a-zA-Z0-9]/, {
-            message: 'Contain at least one special character.',
-        }),
-})
-
-export type formState =
-    | {
-        errors?: {
-            name?: string[]
-            email?: string[]
-            password?: string[]
-        }
-        message?: string
-    }
-    | undefined
 
 export function RegisterDialog() {
-    const [state, registerAction, pending] = useActionState(signup, undefined)
 
     const form = useForm<z.infer<typeof registerSchema>>({
         resolver: zodResolver(registerSchema),
@@ -76,15 +41,19 @@ export function RegisterDialog() {
         }
     })
 
-    async function onSubmit(data: z.infer<typeof registerSchema>) {
-        await axios.post("/api/register", data)
-            .then(res => {
-                toast("Account created successfully")
-                console.log(res)
-            })
-            .catch(err => {
-                toast.error("Failed to create account", { description: err.message })
-            })
+    async function onSubmit(data: any) {
+        const formData = new FormData()
+        formData.append("username", data.username)
+        if (data.actualName) formData.append("actualName", data.actualName)
+        formData.append("email", data.email)
+        formData.append("password", data.password)
+        if (data.profileImage) formData.append("profileImage", data.profileImage)
+
+        const res = await signup(undefined, formData)
+
+        console.log(res)
+        if (res.errors) return toast.error(JSON.stringify(res.errors, null, 2))
+        toast.success("your account has been created successfully!")
     }
 
     const { t } = useTranslation();
@@ -199,15 +168,6 @@ export function RegisterDialog() {
     )
 }
 
-const loginSchema = z.object({
-    username: z.string()
-        .min(3, { message: "Username is too short" })
-        .max(32, { message: "Username is too long" }),
-    password: z.string()
-        .min(8, { message: "Password is too short" })
-        .max(64, { message: "Password is too long" }),
-})
-
 export function LoginDialog() {
     const form = useForm<z.infer<typeof loginSchema>>({
         resolver: zodResolver(loginSchema),
@@ -217,14 +177,16 @@ export function LoginDialog() {
         }
     })
 
-    function onSubmit(data: z.infer<typeof loginSchema>) {
-        toast("You submitted the following values", {
-            description: (
-                <pre className="mt-2 w-[320px] rounded-md bg-neutral-950 p-4">
-                    <code className="text-white">{JSON.stringify(data, null, 2)}</code>
-                </pre>
-            ),
-        })
+    async function onSubmit(data: any) {
+        const formData = new FormData()
+        formData.append("username", data.username)
+        formData.append("password", data.password)
+
+        const res = await login(undefined, formData)
+
+        console.log(res)
+        if (res.errors) return toast.error(JSON.stringify(res.errors, null, 2))
+        toast.success("your account has been created successfully!")
     }
 
     const { t } = useTranslation();

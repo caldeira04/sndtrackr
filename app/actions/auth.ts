@@ -1,8 +1,10 @@
 "use server"
 import bcrypt from "bcrypt"
-import { registerSchema, formState } from '@/components/account-dialog'
+import { registerSchema, formState, loginSchema } from '@/lib/validations/auth'
 import { PrismaClient } from "@/generated/prisma"
 import { v2 as cloudinary } from 'cloudinary'
+import { createSession } from "@/app/actions/session"
+import { redirect } from "next/navigation"
 
 cloudinary.config({
     cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -63,5 +65,48 @@ export async function signup(state: formState, formData: FormData) {
         },
     })
 
-    return { user: data }
+    await createSession(String(data.id))
+    redirect(`/profile/${data.username}`)
+}
+
+export async function login(state: formState, formData: FormData) {
+    const validatedFields = loginSchema.safeParse({
+        username: formData.get('username'),
+        password: formData.get('password'),
+    })
+
+    if (!validatedFields.success) {
+        return {
+            errors: validatedFields.error.flatten().fieldErrors
+        }
+    }
+
+    const { username, password } = validatedFields.data
+
+    const user = await prisma.user.findUnique({
+        where: {
+            username
+        },
+    })
+
+    if (!user) {
+        return {
+            errors: {
+                username: "Invalid username or password",
+            }
+        }
+    }
+
+    const isPasswordValid = await bcrypt.compare(password, user.password)
+
+    if (!isPasswordValid) {
+        return {
+            errors: {
+                password: "Invalid username or password",
+            }
+        }
+    }
+
+    await createSession(String(user.id))
+    redirect(`/profile/${user.username}`)
 }
