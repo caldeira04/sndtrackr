@@ -1,5 +1,6 @@
 "use client"
 
+import axios from "axios";
 import {
     Dialog,
     DialogContent,
@@ -62,7 +63,7 @@ export type formState =
     | undefined
 
 export function RegisterDialog() {
-    const [state, action, pending] = useActionState(signup, undefined)
+    const [state, registerAction, pending] = useActionState(signup, undefined)
 
     const form = useForm<z.infer<typeof registerSchema>>({
         resolver: zodResolver(registerSchema),
@@ -75,14 +76,15 @@ export function RegisterDialog() {
         }
     })
 
-    function onSubmit(data: z.infer<typeof registerSchema>) {
-        toast("You submitted the following values", {
-            description: (
-                <pre className="mt-2 w-[320px] rounded-md bg-neutral-950 p-4">
-                    <code className="text-white">{JSON.stringify(data, null, 2)}</code>
-                </pre>
-            ),
-        })
+    async function onSubmit(data: z.infer<typeof registerSchema>) {
+        await axios.post("/api/register", data)
+            .then(res => {
+                toast("Account created successfully")
+                console.log(res)
+            })
+            .catch(err => {
+                toast.error("Failed to create account", { description: err.message })
+            })
     }
 
     const { t } = useTranslation();
