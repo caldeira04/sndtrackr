@@ -1,10 +1,13 @@
-"use client"
 import { FeedCard } from "@/components/feed-card"
 import Buttons from "@/components/profile/buttons"
 import { FollowDialog } from "@/components/profile/follow-dialog"
 import { Header } from "@/components/profile/header"
 import { Strip } from "@/components/profile/strip"
 import LogoutHeader from "@/components/header"
+import { PrismaClient } from "@/generated/prisma"
+import { cookies } from "next/headers"
+import { decrypt } from "@/lib/session"
+import { getSession } from "@/app/actions/session"
 
 interface User {
     id: number;
@@ -38,15 +41,6 @@ interface Review {
     reviewText: string;
     createdAt: string;
     userId: number;
-}
-
-const user = {
-    "id": 1,
-    "username": "c4lde1ra",
-    "actualName": "João Pedro Caldeira",
-    "profileImage": "https://res.cloudinary.com/dv1c8yszd/image/upload/v1745351104/sndtrackr/owpo6z46lqiscfin7kin.jpg",
-    "bio": "o dev. \r\nadorador clássico de música moderna (ou antiga) brasileira (ou gringa)",
-    "isAdmin": true,
 }
 
 const users = {
@@ -193,10 +187,45 @@ const reviews = [
     },
 ]
 
+const prisma = new PrismaClient()
 
-export default function Page() {
-    // const isSelf = String(user.id) === localStorage.getItem("userId")
-    const isSelf = true
+export default async function Page({ params }: { params: { username: string } }) {
+    const { username } = await params
+
+    const user = await prisma.user.findUnique({
+        where: {
+            username: params.username
+        },
+        select: {
+            id: true,
+            username: true,
+            actualName: true,
+            profileImage: true,
+            bio: true,
+            isAdmin: true,
+        }
+    })
+
+    if (!user) {
+        return <div>User not found</div>
+    }
+
+    const cookie = await getSession()
+    const isSelf = cookie?.userId === String(user.id)
+
+    const reviews = await prisma.post.findMany({
+        where: {
+            userId: user.id
+        },
+        orderBy: {
+            createdAt: "desc"
+        },
+        take: 10
+    })
+
+    function handleGetMoreReviews() {
+        console.log("get more reviews")
+    }
 
     return (
         <div className="w-full flex flex-col gap-4 pb-24">
@@ -212,7 +241,7 @@ export default function Page() {
                 username={user.username}
                 actualName={user.actualName}
                 profileImage={user.profileImage}
-                bio={user.bio}
+                bio={user.bio ?? ""}
                 isAdmin={user.isAdmin}
             />
             <Strip>
@@ -234,7 +263,6 @@ export default function Page() {
             <h2 className="text-primary">last reviews for this user</h2>
             {reviews.map((review) => (
                 <FeedCard
-                    username={review.username}
                     key={review.id}
                     id={String(review.id)}
                     rating={review.rating}
@@ -242,7 +270,7 @@ export default function Page() {
                     albumName={review.albumName}
                     artistName={review.artistName}
                     year={review.year}
-                    reviewText={review.reviewText}
+                    reviewText={review.reviewText ?? ""}
                     createdAt={review.createdAt}
                 />
             ))}

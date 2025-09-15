@@ -12,7 +12,7 @@ interface CardProps {
     username: string;
     actualName: string;
     profileImage: string;
-    bio: string;
+    bio?: string;
     isAdmin: boolean;
 }
 

@@ -20,8 +20,8 @@ interface CardProps {
     albumName: string;
     artistName: string;
     year: number;
-    reviewText: string;
-    createdAt: string;
+    reviewText?: string;
+    createdAt: Date;
 }
 
 export function FeedCard({ id, username, profileImage, isAdmin, rating, albumImage, albumName, artistName, year, reviewText, createdAt }: CardProps) {
