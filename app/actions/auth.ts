@@ -1,3 +1,4 @@
+import bcrypt from "bcrypt"
 import { registerSchema, formState } from '@/components/account-dialog'
 
 export async function signup(state: formState, formData: FormData) {
@@ -14,4 +15,5 @@ export async function signup(state: formState, formData: FormData) {
     }
 
     const { username, email, password } = validatedFields.data
+    const hashedPassword = await bcrypt.hash(password, 10)
 }
