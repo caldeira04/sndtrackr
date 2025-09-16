@@ -6,7 +6,6 @@ import { Strip } from "@/components/profile/strip"
 import LogoutHeader from "@/components/header"
 import { PrismaClient } from "@/generated/prisma"
 import { getSession } from "@/app/actions/session"
-import { mapFollows } from "@/lib/utils"
 
 const prisma = new PrismaClient()
 
@@ -108,9 +107,9 @@ export default async function Page(props: { params: Promise<{ username: string }
 
     const isFollowing = flatFollowers?.includes(username)
 
-    function handleGetMoreReviews() {
-        console.log("get more reviews")
-    }
+    // function handleGetMoreReviews() {
+    //     console.log("get more reviews")
+    // }
 
     return (
         <div className="w-full flex flex-col gap-4 pb-24">
@@ -144,6 +143,9 @@ export default async function Page(props: { params: Promise<{ username: string }
                     isSelf={isSelf}
                     isAdmin={user.isAdmin}
                     isFollowing={isFollowing ?? false}
+                    followerId={String(cookie?.userId)}
+                    followingId={String(user.id)}
+
                 />
             </Strip>
             <h2 className="text-primary">last reviews for this user</h2>

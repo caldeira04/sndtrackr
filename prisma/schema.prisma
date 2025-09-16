@@ -13,36 +13,48 @@ datasource db {
     url      = env("DATABASE_URL_UNPOOLED")
 }
 
+enum Role {
+    user
+    admin
+}
+
 model User {
     id                Int            @id @default(autoincrement())
     username          String         @unique
-    email             String?        @unique @default("")
+    email             String         @unique
     actualName        String
-    profileImage      String
+    profileImage      String?
     password          String
     following         Follow[]       @relation("Followers")
     followers         Follow[]       @relation("Following")
     bio               String?
-    totalReviews      Int?
-    averageGrade      Int?
     notifications     Notification[] @relation("UserNotifications")
     fromNotifications Notification[] @relation("FromUserNotifications")
     posts             Post[]
-    isAdmin           Boolean        @default(false)
+    role              Role           @default(user)
     createdAt         DateTime       @default(now())
 }
 
+enum NotificationType {
+    follow
+    post
+    comment
+    like
+}
+
 model Notification {
-    id         Int      @id @default(autoincrement())
-    type       String
+    id         Int              @id @default(autoincrement())
+    type       NotificationType
     userId     Int
     fromUserId Int
-    seen       Boolean  @default(false)
-    createdAt  DateTime @default(now())
-    message    String   @default("")
+    seen       Boolean          @default(false)
+    createdAt  DateTime         @default(now())
+    message    String           @default("")
 
-    user     User? @relation("UserNotifications", fields: [userId], references: [id])
-    fromUser User? @relation("FromUserNotifications", fields: [fromUserId], references: [id])
+    user     User? @relation("UserNotifications", fields: [userId], references: [id], onDelete: Cascade)
+    fromUser User? @relation("FromUserNotifications", fields: [fromUserId], references: [id], onDelete: Cascade)
+
+    @@index([userId, createdAt])
 }
 
 model Post {
@@ -51,21 +63,25 @@ model Post {
     albumImage String
     albumName  String
     artistName String
-    albumId    String?
-    albumLink  String?
+    albumId    String
+    albumLink  String
     year       Int
     reviewText String?
     createdAt  DateTime @default(now())
-    user       User?    @relation(fields: [userId], references: [id])
+    user       User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
     userId     Int
+
+    @@index([userId, createdAt])
 }
 
 model Follow {
     id          Int   @id @default(autoincrement())
     followerId  Int
     followingId Int
-    follower    User? @relation("Followers", fields: [followerId], references: [id])
+    follower    User? @relation("Followers", fields: [followerId], references: [id], onDelete: Cascade)
     following   User? @relation("Following", fields: [followingId], references: [id])
 
     @@unique([followerId, followingId])
+    @@index([followerId])
+    @@index([followingId])
 }
