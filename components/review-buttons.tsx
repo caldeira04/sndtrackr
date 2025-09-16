@@ -1,3 +1,4 @@
+"use client"
 import { ShareIcon } from "lucide-react"
 import { Button } from "./ui/button"
 import { toast } from "sonner"
@@ -12,7 +13,7 @@ export function ReviewButtons() {
     }
 
     function handleShare() {
-        toast("review edited")
+        toast("review shared")
     }
 
     return (

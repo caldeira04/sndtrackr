@@ -6,6 +6,7 @@ import {
 import Image from 'next/image';
 import { StarIcon } from 'lucide-react';
 import { Button } from "./ui/button";
+import Link from "next/link";
 
 interface CardProps {
     albumLink: string;
@@ -14,7 +15,7 @@ interface CardProps {
     artistName: string;
     year: number;
     reviewText: string;
-    createdAt: string;
+    createdAt: Date;
     rating: number
 }
 
@@ -46,7 +47,7 @@ const review = {
 
 function ProfileDetails({ username, profileImage, isAdmin }: ProfileProps) {
     return (
-        <div className='flex items-center justify-start gap-4 w-full'>
+        <Link href={`/profile/${username}`} className='flex items-center justify-start gap-4 w-full'>
             <Image
                 className="rounded-md object-cover"
                 src={profileImage}
@@ -63,7 +64,7 @@ function ProfileDetails({ username, profileImage, isAdmin }: ProfileProps) {
                 ) : ("")}
                 <span>{username}</span>
             </div>
-        </div>
+        </Link>
     )
 }
 

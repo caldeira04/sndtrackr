@@ -24,7 +24,8 @@ const review = {
 
 const prisma = new PrismaClient()
 
-export default async function Page({ params }: { params: { username: string, id: string } }) {
+export default async function Page(props: { params: Promise<{ username: string, id: string }> }) {
+    const params = await props.params;
 
     const review = await prisma.post.findUnique({
         where: {
@@ -33,6 +34,7 @@ export default async function Page({ params }: { params: { username: string, id:
         select: {
             id: true,
             rating: true,
+            albumLink: true,
             albumImage: true,
             albumName: true,
             artistName: true,
@@ -63,28 +65,20 @@ export default async function Page({ params }: { params: { username: string, id:
     }
 
     const isSelf = true
-    const history = window.document.referrer
     return (
         <div className="pb-24 col">
             <Link href={`/profile/${params.username}`}>
                 <Button variant="link">
-                    <ArrowLeft /> return to {
-                        history.includes("profile") ? "profile" : "feed"
-                    }
+                    <ArrowLeft /> return to profile
                 </Button>
             </Link>
-            <Button variant="link">
-                <ArrowLeft /> return to {
-                    history.includes("profile") ? "profile" : "feed"
-                }
-            </Button>
             <ReviewDetails
-                albumLink={review.albumLink}
+                albumLink={review.albumLink!}
                 albumImage={review.albumImage}
                 albumName={review.albumName}
                 artistName={review.artistName}
                 year={review.year}
-                reviewText={review.reviewText}
+                reviewText={review.reviewText ?? ""}
                 createdAt={review.createdAt}
                 rating={review.rating}
             />
