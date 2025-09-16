@@ -1,7 +1,6 @@
 import 'server-only'
 import { SignJWT, jwtVerify } from 'jose'
 import { SessionPayload } from '@/lib/validations/auth'
-import { cookies } from 'next/headers'
 
 const secret = process.env.SESSION_SECRET
 const encodedKey = new TextEncoder().encode(secret)

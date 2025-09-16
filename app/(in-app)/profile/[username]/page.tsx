@@ -22,7 +22,7 @@ export default async function Page(props: { params: Promise<{ username: string }
             actualName: true,
             profileImage: true,
             bio: true,
-            isAdmin: true,
+            role: true
         }
     })
 
