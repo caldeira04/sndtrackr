@@ -5,10 +5,10 @@ import { EditDialog } from "../account-dialog";
 
 interface CardProps {
     isSelf: boolean;
-    isAdmin: boolean;
+    role: string;
 }
 
-export default function Buttons({ isSelf, isAdmin }: CardProps) {
+export default function Buttons({ isSelf, role }: CardProps) {
 
     function handleFollow() {
         toast.success("successfully followed user")

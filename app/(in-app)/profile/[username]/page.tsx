@@ -12,7 +12,7 @@ interface User {
     actualName: string;
     profileImage: string;
     bio: string;
-    isAdmin: boolean;
+    role: string;
 }
 
 interface Users {
@@ -46,7 +46,7 @@ const user = {
     "actualName": "João Pedro Caldeira",
     "profileImage": "https://res.cloudinary.com/dv1c8yszd/image/upload/v1745351104/sndtrackr/owpo6z46lqiscfin7kin.jpg",
     "bio": "o dev. \r\nadorador clássico de música moderna (ou antiga) brasileira (ou gringa)",
-    "isAdmin": true,
+    "role": "admin",
 }
 
 const users = {
@@ -213,7 +213,7 @@ export default function Page() {
                 actualName={user.actualName}
                 profileImage={user.profileImage}
                 bio={user.bio}
-                isAdmin={user.isAdmin}
+                role={user.role}
             />
             <Strip>
                 <div className="flex flex-col gap-1">
@@ -228,7 +228,7 @@ export default function Page() {
                 </div>
                 <Buttons
                     isSelf={isSelf}
-                    isAdmin={user.isAdmin}
+                    role={user.role}
                 />
             </Strip>
             <h2 className="text-primary">last reviews for this user</h2>

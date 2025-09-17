@@ -14,7 +14,7 @@ interface CardProps {
     id: string;
     username?: string;
     profileImage?: string;
-    isAdmin?: boolean;
+    role?: string;
     rating: number;
     albumImage: string;
     albumName: string;
@@ -24,7 +24,7 @@ interface CardProps {
     createdAt: string;
 }
 
-export function FeedCard({ id, username, profileImage, isAdmin, rating, albumImage, albumName, artistName, year, reviewText, createdAt }: CardProps) {
+export function FeedCard({ id, username, profileImage, role, rating, albumImage, albumName, artistName, year, reviewText, createdAt }: CardProps) {
     const lang = i18n.language
     const timeAgo = new Date(createdAt).toLocaleDateString(lang, {
         year: 'numeric',
@@ -49,7 +49,7 @@ export function FeedCard({ id, username, profileImage, isAdmin, rating, albumIma
                                 />
                                 <div>
                                     <CardTitle className='font-normal text-sm flex items-center gap-2'>
-                                        {isAdmin &&
+                                        {role === "admin" &&
                                             <StarIcon
                                                 fill='#fcc800'
                                                 size={12}
