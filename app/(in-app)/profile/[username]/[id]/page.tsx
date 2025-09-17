@@ -51,7 +51,7 @@ export default async function Page(props: { params: Promise<{ username: string, 
 
     const isSelf = true
     return (
-        <div className="pb-24 col">
+        <div className="pb-24 w-full">
             <Link href={`/profile/${params.username}`}>
                 <Button variant="link">
                     <ArrowLeft /> return to profile
@@ -66,6 +66,9 @@ export default async function Page(props: { params: Promise<{ username: string, 
                 reviewText={review.reviewText ?? ""}
                 createdAt={review.createdAt}
                 rating={review.rating}
+                username={user.username}
+                profileImage={user.profileImage ?? ""}
+                role={user.role}
             />
             {
                 isSelf && (

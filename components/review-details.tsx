@@ -17,6 +17,9 @@ interface CardProps {
     reviewText: string;
     createdAt: Date;
     rating: number
+    username: string;
+    profileImage: string;
+    role: string;
 }
 
 interface ProfileProps {
@@ -25,33 +28,13 @@ interface ProfileProps {
     role: string;
 }
 
-const review = {
-    "id": 207,
-    "rating": 5,
-    "albumImage": "https://i.scdn.co/image/ab67616d0000b273bbf35173afc8f6ae9041b6c3",
-    "albumName": "Getz/Gilberto",
-    "artistName": "Stan Getz",
-    "albumId": "73ZRKdD3Ds43IjHrhKgucY",
-    "albumLink": "https://open.spotify.com/album/73ZRKdD3Ds43IjHrhKgucY",
-    "year": 1964,
-    "reviewText": "nao consigo acreditar que nao tinha feito esse ainda… tudo nesse lp eh tao perfeito; violão e vocal do joao somado com o piano do tom e o grupo do stan fazem o cara afundar numa melancolia tao “moody” mas ao mesmo tempo tao gostosa\nacho que esse foi um dos álbuns que mudou minha vida de fato",
-    "createdAt": "2025-09-13T13:43:57.378Z",
-    "userId": 1,
-    "user": {
-        "id": 1,
-        "username": "c4lde1ra",
-        "profileImage": "https://res.cloudinary.com/dv1c8yszd/image/upload/v1745351104/sndtrackr/owpo6z46lqiscfin7kin.jpg",
-        "role": "admin"
-    }
-}
-
 function ProfileDetails({ username, profileImage, role }: ProfileProps) {
     return (
         <Link href={`/profile/${username}`} className='flex items-center justify-start gap-4 w-full'>
             <Image
                 className="rounded-md object-cover"
                 src={profileImage}
-                alt={`${review.user.username}'s profile image`}
+                alt={`${username}'s profile image`}
                 width={48}
                 height={48}
             />
@@ -76,15 +59,18 @@ export function ReviewDetails({
     year,
     reviewText,
     createdAt,
-    rating
+    rating,
+    username,
+    profileImage,
+    role,
 }: CardProps) {
     return (
         <Card className='min-w-full max-h-full bg-transparent border-0'>
             <CardHeader className="flex items-center gap-4">
                 <ProfileDetails
-                    role={review.user.role}
-                    profileImage={review.user.profileImage}
-                    username={review.user.username}
+                    role={role}
+                    profileImage={profileImage}
+                    username={username}
                 />
                 <span className="opacity-50">{new Date(createdAt).toLocaleDateString()}</span>
             </CardHeader>
@@ -107,13 +93,12 @@ export function ReviewDetails({
                         </a></Button>
                 </div>
                 <div className="flex gap-1 items-center justify-center">
-                    {[...Array(5)].map((_index) => (
+                    {[...Array(5)].map((_, index) => (
                         <StarIcon
-                            key={_index}
-                            fill={rating <= _index ? "#FFF" : "#0FF"}
-                            className={rating <= _index ? "text-white" : "text-primary"}
+                            key={index}
+                            fill={rating <= index ? "#FFF" : "#0FF"}
+                            className={rating <= index ? "text-white" : "text-primary"}
                         />
-
                     ))}
                 </div>
                 <p className="text-main whitespace-pre-wrap">{reviewText}</p>
