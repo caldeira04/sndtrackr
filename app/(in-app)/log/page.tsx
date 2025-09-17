@@ -3,7 +3,7 @@
 import { spotifySearch } from "@/app/actions/spotifySearch"
 import LogDialog from "@/components/log-dialog"
 import { Input } from "@/components/ui/input"
-import { useState } from "react"
+import { useState, useRef } from "react"
 
 interface Album {
     id: string
@@ -21,17 +21,31 @@ interface Album {
 export default function Log() {
     const [query, setQuery] = useState("")
     const [albums, setAlbums] = useState<Album[]>([])
+    const timeoutRef = useRef<NodeJS.Timeout | null>(null)
 
-    function handleSearch(e: React.ChangeEvent<HTMLInputElement>) {
-        setTimeout(() => {
-            setQuery(e.target.value)
-        }, 500)
+    async function searchAlbums(q: string) {
+        if (!q.trim()) return
         try {
-            const results = spotifySearch(query)
-            setAlbums(JSON.parse(JSON.stringify(results)))
+            const res = await fetch(`/api/spotify/search?q=${encodeURIComponent(query)}`)
+            const data = await res.json()
+            setAlbums(data)
         } catch (error) {
-            console.error("Error searching for albums:", error)
+            console.error("Error searching for albums:", error);
         }
+    }
+
+    async function handleSearch(e: React.ChangeEvent<HTMLInputElement>) {
+        const value = e.target.value
+        setQuery(value)
+
+        if (timeoutRef.current) {
+            clearTimeout(timeoutRef.current)
+        }
+
+        timeoutRef.current = setTimeout(() => {
+            searchAlbums(value)
+        }, 1000)
+
     }
 
     return (
