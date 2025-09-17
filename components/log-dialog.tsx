@@ -1,4 +1,4 @@
-
+import { formSchema } from "@/lib/validations/review"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
@@ -27,14 +27,15 @@ import {
 import {
     Dialog,
     DialogContent,
-    DialogDescription,
     DialogFooter,
-    DialogHeader,
     DialogTitle,
     DialogTrigger,
 } from "@/components/ui/dialog"
 import { Textarea } from "./ui/textarea"
 import { StarIcon } from "lucide-react"
+import { useState } from "react"
+import { Album } from "@/app/(in-app)/log/page"
+import { createReview } from "@/app/actions/review"
 
 interface DialogProps {
     album: {
@@ -48,31 +49,14 @@ interface DialogProps {
             height: number
             url: string
             width: number
-        }[]
+        }[],
+        url: string
     }
 }
 
-const example = {
-    "id": 209,
-    "rating": 5,
-    "albumImage": "https://i.scdn.co/image/ab67616d0000b273639fea4197e676cfe9512e04",
-    "albumName": "Greatest Hits",
-    "artistName": "The Notorious B.I.G.",
-    "albumId": "5XqEf16OrHdmMoNS1b6WDg",
-    "albumLink": "https://open.spotify.com/album/5XqEf16OrHdmMoNS1b6WDg",
-    "year": 2007,
-    "reviewText": "teasdasdga3eta",
-    "createdAt": "2025-09-15T03:32:48.879Z",
-    "userId": 1
-}
-
-const formSchema = z.object({
-    rating: z.string(),
-    reviewText: z.string()
-        .optional()
-})
-
 export default function LogDialog({ album }: DialogProps) {
+    const [selected, setSelected] = useState<Album | null>(null)
+
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
         defaultValues: {
@@ -82,17 +66,33 @@ export default function LogDialog({ album }: DialogProps) {
         }
     })
 
-    function handleReview(data: z.infer<typeof formSchema>) {
-        toast("You submitted the following values", {
-            description: (
-                <pre className="mt-2 w-[320px] rounded-md bg-neutral-950 p-4">
-                    <code className="text-white">{JSON.stringify(data, null, 2)}</code>
-                </pre>
-            ),
-        })
+    async function handleReview(data: z.infer<typeof formSchema>) {
+        const formData = new FormData()
+        formData.append('rating', data.rating)
+        formData.append('reviewText', data.reviewText ?? "")
+
+        if (!selected) return toast.error("you must select an album to review")
+
+        const body = {
+            albumId: selected.id,
+            albumLink: selected.url,
+            albumName: selected.name,
+            artistName: selected.artists[0].name,
+            albumImage: selected.images[0].url,
+            year: new Date(selected.release_date).getFullYear()
+        }
+
+        try {
+            const res = await createReview(formData, body)
+            toast.success(`review for ${selected?.name} has been created successfully`)
+        } catch (error) {
+            console.error(error)
+        }
     }
 
     function eraseData() {
+        setSelected(album)
+        toast(JSON.stringify(album, null, 2))
         toast.error("data erased")
     }
 
@@ -113,7 +113,7 @@ export default function LogDialog({ album }: DialogProps) {
                                 {album.name}
                             </CardTitle>
                             <CardDescription>
-                                {album.artist} ({new Date(album.release_date).getFullYear()})
+                                {album.artists[0].name} ({new Date(album.release_date).getFullYear()})
                             </CardDescription>
                         </div>
                     </CardHeader>
@@ -129,7 +129,7 @@ export default function LogDialog({ album }: DialogProps) {
                         alt={`${album.name} cover art`}
                     />
                     <div className="flex flex-col">
-                        <span className="opacity-50">{album.artist} ({new Date(album.release_date).getFullYear()})</span>
+                        <span className="opacity-50">{album.artists[0].name} ({new Date(album.release_date).getFullYear()})</span>
                         <span>{album.name}</span>
                     </div>
                 </div>

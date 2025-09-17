@@ -5,13 +5,13 @@ import { Input } from "@/components/ui/input"
 import { useSpotifySearch } from "@/hooks/use-spotify-search"
 import { useState, useRef } from "react"
 
-interface Album {
+export interface Album {
     id: string
     name: string
     artists: {
         name: string
     }[]
-    release_date: number
+    release_date: string
     images: {
         height: number
         url: string

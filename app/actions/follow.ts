@@ -51,5 +51,4 @@ export async function toggleFollow(followerId: string, followingId: string) {
             success: true
         }
     }
-
 }
