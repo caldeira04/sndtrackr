@@ -6,6 +6,7 @@ import {
 import Image from 'next/image';
 import { StarIcon } from 'lucide-react';
 import { Button } from "./ui/button";
+import Link from "next/link";
 
 interface CardProps {
     albumLink: string;
@@ -14,14 +15,14 @@ interface CardProps {
     artistName: string;
     year: number;
     reviewText: string;
-    createdAt: string;
+    createdAt: Date;
     rating: number
 }
 
 interface ProfileProps {
     username: string;
     profileImage: string;
-    role: string;
+    isAdmin: boolean;
 }
 
 const review = {
@@ -40,13 +41,13 @@ const review = {
         "id": 1,
         "username": "c4lde1ra",
         "profileImage": "https://res.cloudinary.com/dv1c8yszd/image/upload/v1745351104/sndtrackr/owpo6z46lqiscfin7kin.jpg",
-        "role": "admin"
+        "isAdmin": true
     }
 }
 
-function ProfileDetails({ username, profileImage, role }: ProfileProps) {
+function ProfileDetails({ username, profileImage, isAdmin }: ProfileProps) {
     return (
-        <div className='flex items-center justify-start gap-4 w-full'>
+        <Link href={`/profile/${username}`} className='flex items-center justify-start gap-4 w-full'>
             <Image
                 className="rounded-md object-cover"
                 src={profileImage}
@@ -55,15 +56,15 @@ function ProfileDetails({ username, profileImage, role }: ProfileProps) {
                 height={48}
             />
             <div className="flex items-center gap-2">
-                {role === "admin" && (
+                {isAdmin ? (
                     <StarIcon fill="#fdc700"
                         className="text-yellow-400"
                         size={16}
                     />
-                )}
+                ) : ("")}
                 <span>{username}</span>
             </div>
-        </div>
+        </Link>
     )
 }
 
@@ -81,7 +82,7 @@ export function ReviewDetails({
         <Card className='min-w-full max-h-full bg-transparent border-0'>
             <CardHeader className="flex items-center gap-4">
                 <ProfileDetails
-                    role={review.user.role}
+                    isAdmin={review.user.isAdmin}
                     profileImage={review.user.profileImage}
                     username={review.user.username}
                 />
@@ -106,7 +107,7 @@ export function ReviewDetails({
                         </a></Button>
                 </div>
                 <div className="flex gap-1 items-center justify-center">
-                    {[...Array(5)].map((_index) => (
+                    {[...Array(5)].map((item, _index) => (
                         <StarIcon
                             key={_index}
                             fill={rating <= _index ? "#FFF" : "#0FF"}

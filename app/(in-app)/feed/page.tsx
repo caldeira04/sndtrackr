@@ -6,7 +6,7 @@ interface Review {
         id: number
         username: string
         profileImage: string
-        role: string
+        isAdmin: boolean
     }
     rating: number
     albumImage: string
@@ -29,7 +29,7 @@ export default function Feed() {
                     key={review.id}
                     username={review.user.username}
                     profileImage={review.user.profileImage}
-                    role={review.user.role}
+                    isAdmin={review.user.isAdmin}
                     rating={review.rating}
                     albumImage={review.albumImage}
                     albumName={review.albumName}

@@ -12,32 +12,30 @@ interface CardProps {
     username: string;
     actualName: string;
     profileImage: string;
-    bio: string;
-    role: string;
+    bio?: string;
+    isAdmin: boolean;
 }
 
-export function Header({ username, actualName, profileImage, bio, role }: CardProps) {
+export function Header({ username, actualName, profileImage, bio, isAdmin }: CardProps) {
     return (
         <Card className='min-w-full bg-transparent border-0'>
             <CardHeader className="flex items-center gap-4">
                 <Image
-                    src={profileImage}
+                    src={profileImage !== "null" ? profileImage : "https://via.placeholder.com/120"}
                     alt={username}
                     width={120}
                     height={120}
-                    className='rounded-md object-cover'
+                    className='rounded-md object-cover w-30 h-30'
                 />
                 <div className="flex flex-col gap-4">
                     <div className="flex flex-col gap-1">
                         <CardTitle className="flex items-center gap-2">
-                            {role === "admin" &&
-                                <span className="text-yellow-400">
-                                    <StarIcon
-                                        size={16}
-                                        fill='#fcc800'
-                                    />
-                                </span>
-                            }
+                            <span className="text-yellow-400">
+                                <StarIcon
+                                    size={16}
+                                    fill='#fcc800'
+                                />
+                            </span>
                             <span>{username}</span>
                         </CardTitle>
                         <CardDescription>(aka {actualName})</CardDescription>
