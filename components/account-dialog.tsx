@@ -62,7 +62,6 @@ export type formState =
     | undefined
 
 export function RegisterDialog() {
-    const [state, action, pending] = useActionState(signup, undefined)
 
     const form = useForm<z.infer<typeof registerSchema>>({
         resolver: zodResolver(registerSchema),
@@ -75,14 +74,21 @@ export function RegisterDialog() {
         }
     })
 
-    function onSubmit(data: z.infer<typeof registerSchema>) {
-        toast("You submitted the following values", {
-            description: (
-                <pre className="mt-2 w-[320px] rounded-md bg-neutral-950 p-4">
-                    <code className="text-white">{JSON.stringify(data, null, 2)}</code>
-                </pre>
-            ),
-        })
+    async function onSubmit(data: z.infer<typeof registerSchema>) {
+        const formData = new FormData()
+        formData.append('username', data.username)
+        if (data.actualName) formData.append('actualName', data.actualName)
+        formData.append('email', data.email)
+        formData.append('password', data.password)
+        if (data.profileImage) formData.append('profileImage', data.profileImage)
+
+        const res = await signup(undefined, formData)
+
+        console.log(res)
+        if (res.errors) return toast.error(JSON.stringify(res.errors, null, 2))
+
+        toast.success("your account has been created successfully")
+
     }
 
     const { t } = useTranslation();
