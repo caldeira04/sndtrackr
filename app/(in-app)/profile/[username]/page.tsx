@@ -101,6 +101,8 @@ export default async function Page(props: { params: Promise<{ username: string }
                 profileImage={user.profileImage ?? ""}
                 bio={user.bio ?? ""}
                 role={user.role}
+                reviewAverage={reviews.reduce((acc, review) => acc + review.rating, 0) / reviews.length}
+                reviewCount={reviews.length}
             />
             <Strip>
                 <div className="flex flex-col gap-1">
@@ -119,7 +121,8 @@ export default async function Page(props: { params: Promise<{ username: string }
                     isFollowing={isFollowing}
                     followerId={String(cookie?.userId)}
                     followingId={String(user.id)}
-
+                    actualName={user.actualName}
+                    bio={user.bio}
                 />
             </Strip>
             <h2 className="text-primary">last reviews for this user</h2>

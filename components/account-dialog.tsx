@@ -26,6 +26,9 @@ import { DialogClose } from "@radix-ui/react-dialog";
 import { toast } from "sonner";
 import { login, signup } from "@/app/actions/auth";
 import { registerSchema, loginSchema } from "@/lib/validations/auth";
+import { editSchema } from "@/lib/validations/user";
+import { Textarea } from "./ui/textarea";
+import { editUser } from "@/app/actions/users";
 
 
 export function RegisterDialog() {
@@ -247,32 +250,39 @@ export function LoginDialog() {
     )
 }
 
-const editSchema = z.object({
-    actualName: z.string()
-        .min(3, { message: "Name is too short" })
-        .max(128, { message: "Name is too long" }),
-    profileImage: z.instanceof(File)
-        .refine((file) => file.size < 5 * 1024 * 1024, { message: "File size must be less than 5MB" })
-        .optional(),
-})
+interface EditDialogProps {
+    actualName: string | null
+    bio: string | null
+}
 
-export function EditDialog() {
+export function EditDialog({
+    actualName,
+    bio
+}: EditDialogProps) {
     const form = useForm<z.infer<typeof editSchema>>({
         resolver: zodResolver(editSchema),
         defaultValues: {
-            actualName: "",
+            actualName: actualName || "",
             profileImage: undefined,
+            bio: bio || ""
         }
     })
 
-    function handleEdit(data: z.infer<typeof editSchema>) {
-        toast("You submitted the following values", {
-            description: (
-                <pre className="mt-2 w-[320px] rounded-md bg-neutral-950 p-4">
-                    <code className="text-white">{JSON.stringify(data, null, 2)}</code>
-                </pre>
-            ),
-        })
+    async function handleEdit(data: z.infer<typeof editSchema>) {
+        const formData = new FormData()
+        if (data.actualName) formData.append("actualName", data.actualName)
+        if (data.profileImage) formData.append("profileImage", data.profileImage)
+        if (data.bio) formData.append("bio", data.bio)
+
+        const res = await editUser(formData)
+
+        if (!res.success) {
+            toast.error(JSON.stringify(res.errors, null, 2))
+            return
+        }
+
+        toast.success("data edited successfully")
+        window.location.reload()
     }
 
     function eraseData() {
@@ -333,6 +343,18 @@ export function EditDialog() {
                                                 />
                                             )}
                                         </div>
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+                        <FormField
+                            control={form.control}
+                            name="bio"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormControl>
+                                        <Textarea {...field} placeholder={t('register.form.bio')} />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>

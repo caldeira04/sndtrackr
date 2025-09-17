@@ -2,6 +2,14 @@
 
 import { PrismaClient } from "@prisma/client"
 import { getSession } from "./session"
+import { editSchema } from "@/lib/validations/user"
+import { v2 as cloudinary } from 'cloudinary'
+
+cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET
+})
 
 const prisma = new PrismaClient()
 
@@ -46,5 +54,79 @@ export async function getUsers(query: string) {
     return {
         success: true,
         data: users
+    }
+}
+
+export async function editUser(formData: FormData) {
+    const session = await getSession()
+    if (!session) {
+        return {
+            errors: {
+                "session": "You must be logged in to edit user"
+            }
+        }
+    }
+
+    const userId = session.userId
+    const validatedFields = editSchema.safeParse({
+        actualName: formData.get('actualName'),
+        profileImage: formData.get('profileImage'),
+        bio: formData.get('bio')
+    })
+
+    if (!validatedFields.success) {
+        return {
+            errors: validatedFields.error.flatten().fieldErrors
+        }
+    }
+
+    const { actualName, profileImage, bio } = validatedFields.data
+
+    let imageUrl: string | null = null
+
+    if (profileImage) {
+        const bytes = await profileImage.arrayBuffer()
+        const buffer = Buffer.from(bytes)
+
+        const uploaded = await new Promise<any>((resolve, reject) => {
+            const stream = cloudinary.uploader.upload_stream(
+                {
+                    folder: 'sndtrackr',
+                    resource_type: 'image',
+                },
+                (err, result) => {
+                    if (err) reject(err)
+                    else resolve(result)
+                }
+            )
+            stream.end(buffer)
+        })
+
+        imageUrl = uploaded.url
+    }
+
+    try {
+
+        const data = await prisma.user.update({
+            where: {
+                id: String(userId)
+            },
+            data: {
+                actualName,
+                profileImage: imageUrl ?? "https://placehold.jp/150x150.png",
+                bio
+            }
+        })
+        return {
+            success: true,
+            data
+        }
+    } catch (error) {
+        console.error(error)
+        return {
+            errors: {
+                "database": "Something went wrong while editing user"
+            }
+        }
     }
 }

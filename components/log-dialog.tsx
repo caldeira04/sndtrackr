@@ -1,3 +1,4 @@
+"use client"
 import { formSchema } from "@/lib/validations/review"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
@@ -36,6 +37,7 @@ import { StarIcon } from "lucide-react"
 import { useState } from "react"
 import { Album } from "@/app/(in-app)/log/page"
 import { createReview } from "@/app/actions/review"
+import { useRouter } from "next/navigation"
 
 interface DialogProps {
     album: {
@@ -55,6 +57,7 @@ interface DialogProps {
 }
 
 export default function LogDialog({ album }: DialogProps) {
+    const router = useRouter()
     const [selected, setSelected] = useState<Album | null>(null)
 
     const form = useForm<z.infer<typeof formSchema>>({
@@ -84,20 +87,19 @@ export default function LogDialog({ album }: DialogProps) {
 
         try {
             const res = await createReview(formData, body)
+            if (!res.success) {
+                toast.error(JSON.stringify(res.errors, null, 2))
+                return
+            }
             toast.success(`review for ${selected?.name} has been created successfully`)
+            router.push(res.redirect)
         } catch (error) {
             console.error(error)
         }
     }
 
-    function eraseData() {
-        setSelected(album)
-        toast(JSON.stringify(album, null, 2))
-        toast.error("data erased")
-    }
-
     return (
-        <Dialog onOpenChange={eraseData}>
+        <Dialog onOpenChange={() => setSelected(album)}>
             <DialogTrigger asChild>
                 <Card className="min-w-full p-0 border-0 bg-secondary">
                     <CardHeader className="flex items-center gap-4 pl-0">

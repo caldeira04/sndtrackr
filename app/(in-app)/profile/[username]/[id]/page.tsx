@@ -1,53 +1,24 @@
-"use server"
+"use client"
 
+import { getReview } from "@/app/actions/review"
 import { ReviewButtons } from "@/components/review-buttons"
 import { ReviewDetails } from "@/components/review-details"
 import { Button } from "@/components/ui/button"
 import { ArrowLeft } from "lucide-react"
-import { PrismaClient } from "@prisma/client"
 import Link from "next/link"
-
-const prisma = new PrismaClient()
+import { useState } from "react"
 
 export default async function Page(props: { params: Promise<{ username: string, id: string }> }) {
+    const [editing, setEditing] = useState(false)
     const params = await props.params;
 
-    const review = await prisma.post.findUnique({
-        where: {
-            id: Number(params.id)
-        },
-        select: {
-            id: true,
-            rating: true,
-            albumLink: true,
-            albumImage: true,
-            albumName: true,
-            artistName: true,
-            year: true,
-            reviewText: true,
-            createdAt: true,
-            userId: true,
-        },
-    })
+    const res = await getReview(params.id)
 
-    if (!review) {
-        return <div>Review not found</div>
+    if (!res.success) {
+        return <div>error fetching review</div>
     }
 
-    const user = await prisma.user.findUnique({
-        where: {
-            id: review.userId
-        },
-        select: {
-            username: true,
-            profileImage: true,
-            role: true
-        },
-    })
-
-    if (!user) {
-        return <div>User not found</div>
-    }
+    const { review, user } = res.data
 
     const isSelf = true
     return (
@@ -72,8 +43,9 @@ export default async function Page(props: { params: Promise<{ username: string, 
             />
             {
                 isSelf && (
-                    <ReviewButtons />
-
+                    <ReviewButtons
+                        reviewId={String(review.id)}
+                    />
                 )
             }
         </div >

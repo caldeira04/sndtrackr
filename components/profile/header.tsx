@@ -14,9 +14,11 @@ interface CardProps {
     profileImage: string;
     bio?: string;
     role: string;
+    reviewCount?: number
+    reviewAverage?: number
 }
 
-export function Header({ username, actualName, profileImage, bio, role }: CardProps) {
+export function Header({ username, reviewAverage, reviewCount, actualName, profileImage, bio, role }: CardProps) {
     return (
         <Card className='min-w-full bg-transparent border-0'>
             <CardHeader className="flex items-center gap-4">
@@ -43,8 +45,8 @@ export function Header({ username, actualName, profileImage, bio, role }: CardPr
                         <CardDescription>(aka {actualName})</CardDescription>
                     </div>
                     <div className="flex flex-col gap-1">
-                        <span>total reviews: 19</span>
-                        <span>average rating: 4.5</span>
+                        <span>total reviews: {reviewCount}</span>
+                        <span>average rating: {reviewAverage}</span>
                     </div>
                 </div>
             </CardHeader>

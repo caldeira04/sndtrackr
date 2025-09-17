@@ -9,17 +9,22 @@ interface CardProps {
     isFollowing: boolean;
     followerId: string;
     followingId: string;
+    actualName: string | null;
+    bio: string | null;
 }
 
 export default async function Buttons({
-    isSelf, role, isFollowing, followerId, followingId
+    isSelf, role, isFollowing, followerId, followingId, actualName, bio
 }: CardProps) {
 
     return (
         <div>
             {isSelf ? (
                 <div className="flex flex-col gap-2 w-full">
-                    <EditDialog />
+                    <EditDialog
+                        actualName={actualName}
+                        bio={bio}
+                    />
                 </div>
             ) : (
                 <div className="flex flex-col gap-2 w-full">

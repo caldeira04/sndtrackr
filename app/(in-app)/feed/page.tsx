@@ -24,8 +24,6 @@ export default async function Feed() {
         return <div>error fetching reviews</div>
     }
 
-    console.log(res)
-
     const reviews: Review[] = res.data.map((review: any) => ({
         id: review.id,
         user: {
@@ -42,8 +40,6 @@ export default async function Feed() {
         reviewText: review.reviewText,
         createdAt: review.createdAt
     }))
-
-    console.log(reviews)
 
     return (
         <div className="w-full flex flex-col gap-4 pb-24">
