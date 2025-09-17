@@ -1,11 +1,6 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
     provider = "prisma-client-js"
+    output   = "../generated/prisma"
 }
 
 datasource db {
@@ -13,48 +8,26 @@ datasource db {
     url      = env("DATABASE_URL_UNPOOLED")
 }
 
-enum Role {
-    user
-    admin
-}
+model Follow {
+    id                            Int  @id @default(autoincrement())
+    followerId                    Int
+    followingId                   Int
+    User_Follow_followerIdToUser  User @relation("Follow_followerIdToUser", fields: [followerId], references: [id])
+    User_Follow_followingIdToUser User @relation("Follow_followingIdToUser", fields: [followingId], references: [id])
 
-model User {
-    id                String         @id @default(uuid())
-    username          String         @unique
-    email             String         @unique
-    actualName        String
-    profileImage      String?
-    password          String
-    following         Follow[]       @relation("Followers")
-    followers         Follow[]       @relation("Following")
-    bio               String?
-    notifications     Notification[] @relation("UserNotifications")
-    fromNotifications Notification[] @relation("FromUserNotifications")
-    posts             Post[]
-    role              Role           @default(user)
-    createdAt         DateTime       @default(now())
-}
-
-enum NotificationType {
-    follow
-    post
-    comment
-    like
+    @@unique([followerId, followingId])
 }
 
 model Notification {
-    id         Int              @id @default(autoincrement())
-    type       NotificationType
-    userId     String
-    fromUserId String
-    seen       Boolean          @default(false)
-    createdAt  DateTime         @default(now())
-    message    String           @default("")
-
-    user     User? @relation("UserNotifications", fields: [userId], references: [id], onDelete: Cascade)
-    fromUser User? @relation("FromUserNotifications", fields: [fromUserId], references: [id], onDelete: Cascade)
-
-    @@index([userId, createdAt])
+    id                                 Int      @id @default(autoincrement())
+    type                               String
+    userId                             Int
+    fromUserId                         Int
+    seen                               Boolean  @default(false)
+    createdAt                          DateTime @default(now())
+    message                            String   @default("")
+    User_Notification_fromUserIdToUser User     @relation("Notification_fromUserIdToUser", fields: [fromUserId], references: [id])
+    User_Notification_userIdToUser     User     @relation("Notification_userIdToUser", fields: [userId], references: [id])
 }
 
 model Post {
@@ -63,25 +36,28 @@ model Post {
     albumImage String
     albumName  String
     artistName String
-    albumId    String
-    albumLink  String
     year       Int
     reviewText String?
     createdAt  DateTime @default(now())
-    user       User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
-    userId     String
-
-    @@index([userId, createdAt])
+    userId     Int
+    albumId    String?
+    albumLink  String?
+    User       User     @relation(fields: [userId], references: [id])
 }
 
-model Follow {
-    id          Int    @id @default(autoincrement())
-    followerId  String
-    followingId String
-    follower    User?  @relation("Followers", fields: [followerId], references: [id], onDelete: Cascade)
-    following   User?  @relation("Following", fields: [followingId], references: [id])
-
-    @@unique([followerId, followingId])
-    @@index([followerId])
-    @@index([followingId])
+model User {
+    id                                         Int            @id @default(autoincrement())
+    username                                   String         @unique
+    actualName                                 String
+    profileImage                               String
+    password                                   String
+    bio                                        String?
+    email                                      String?        @unique @default("")
+    isAdmin                                    Boolean        @default(false)
+    createdAt                                  DateTime       @default(now())
+    Follow_Follow_followerIdToUser             Follow[]       @relation("Follow_followerIdToUser")
+    Follow_Follow_followingIdToUser            Follow[]       @relation("Follow_followingIdToUser")
+    Notification_Notification_fromUserIdToUser Notification[] @relation("Notification_fromUserIdToUser")
+    Notification_Notification_userIdToUser     Notification[] @relation("Notification_userIdToUser")
+    Post                                       Post[]
 }

@@ -1,19 +1,18 @@
-"use server"
+"use client"
+import { Button } from "@/components/ui/button"
 import { toast } from "sonner";
 import { EditDialog } from "../account-dialog";
-import FollowButton from "./follow-button";
 
 interface CardProps {
     isSelf: boolean;
     isAdmin: boolean;
-    isFollowing: boolean;
-    followerId: string;
-    followingId: string;
 }
 
-export default async function Buttons({
-    isSelf, isAdmin, isFollowing, followerId, followingId
-}: CardProps) {
+export default function Buttons({ isSelf, isAdmin }: CardProps) {
+
+    function handleFollow() {
+        toast.success("successfully followed user")
+    }
 
     return (
         <div>
@@ -22,13 +21,12 @@ export default async function Buttons({
                     <EditDialog />
                 </div>
             ) : (
-                <div className="flex flex-col gap-2 w-full">
-                    <FollowButton
-                        isFollowing={isFollowing}
-                        followerId={String(followerId)}
-                        followingId={String(followingId)}
-                    />
-                </div>
+                <Button
+                    variant="outline"
+                    onClick={handleFollow}
+                >
+                    follow
+                </Button>
             )}
         </div>
     )

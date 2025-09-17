@@ -15,7 +15,7 @@ interface CardProps {
     users: {
         username: string
         profileImage: string
-    }[] | undefined
+    }[]
     which: "following" | "followers"
 
 }

@@ -1,11 +1,10 @@
-"use server"
+"use client"
 
 import { ReviewButtons } from "@/components/review-buttons"
 import { ReviewDetails } from "@/components/review-details"
 import { Button } from "@/components/ui/button"
 import { ArrowLeft } from "lucide-react"
-import { PrismaClient } from "@/generated/prisma"
-import Link from "next/link"
+import { usePathname, useRouter } from "next/navigation"
 
 const review = {
     "id": 207,
@@ -22,63 +21,30 @@ const review = {
     "username": "c4lde1ra"
 }
 
-const prisma = new PrismaClient()
-
-export default async function Page(props: { params: Promise<{ username: string, id: string }> }) {
-    const params = await props.params;
-
-    const review = await prisma.post.findUnique({
-        where: {
-            id: Number(params.id)
-        },
-        select: {
-            id: true,
-            rating: true,
-            albumLink: true,
-            albumImage: true,
-            albumName: true,
-            artistName: true,
-            year: true,
-            reviewText: true,
-            createdAt: true,
-            userId: true,
-        },
-    })
-
-    if (!review) {
-        return <div>Review not found</div>
-    }
-
-    const user = await prisma.user.findUnique({
-        where: {
-            id: review.userId
-        },
-        select: {
-            username: true,
-            profileImage: true,
-            isAdmin: true
-        },
-    })
-
-    if (!user) {
-        return <div>User not found</div>
-    }
-
+export default function Page() {
+    // const pathname = usePathname()
+    // const [username, id] = pathname.split("/").slice(2)
+    const router = useRouter()
     const isSelf = true
+    const history = window.document.referrer
     return (
         <div className="pb-24 col">
-            <Link href={`/profile/${params.username}`}>
-                <Button variant="link">
-                    <ArrowLeft /> return to profile
-                </Button>
-            </Link>
+            <Button variant="link" onClick={() => {
+                history.includes("profile") || history.includes("feed") ?
+                    window.history.back() :
+                    router.push("/feed")
+            }}>
+                <ArrowLeft /> return to {
+                    history.includes("profile") ? "profile" : "feed"
+                }
+            </Button>
             <ReviewDetails
-                albumLink={review.albumLink!}
+                albumLink={review.albumLink}
                 albumImage={review.albumImage}
                 albumName={review.albumName}
                 artistName={review.artistName}
                 year={review.year}
-                reviewText={review.reviewText ?? ""}
+                reviewText={review.reviewText}
                 createdAt={review.createdAt}
                 rating={review.rating}
             />

@@ -12,7 +12,7 @@ interface CardProps {
     username: string;
     actualName: string;
     profileImage: string;
-    bio?: string;
+    bio: string;
     isAdmin: boolean;
 }
 
@@ -21,11 +21,11 @@ export function Header({ username, actualName, profileImage, bio, isAdmin }: Car
         <Card className='min-w-full bg-transparent border-0'>
             <CardHeader className="flex items-center gap-4">
                 <Image
-                    src={profileImage !== "null" ? profileImage : "https://via.placeholder.com/120"}
+                    src={profileImage}
                     alt={username}
                     width={120}
                     height={120}
-                    className='rounded-md object-cover w-30 h-30'
+                    className='rounded-md object-cover'
                 />
                 <div className="flex flex-col gap-4">
                     <div className="flex flex-col gap-1">

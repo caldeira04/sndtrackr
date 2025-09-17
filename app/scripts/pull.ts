@@ -7,9 +7,7 @@ async function main() {
     try {
         const all = {
             users: await prisma.user.findMany(),
-            posts: await prisma.post.findMany(),
-            notifications: await prisma.notification.findMany(),
-            follows: await prisma.follow.findMany()
+            posts: await prisma.post.findMany()
         }
 
         console.log(all)
