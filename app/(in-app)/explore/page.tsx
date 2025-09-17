@@ -1,6 +1,8 @@
 "use client"
 import { ExploreCard } from "@/components/explore-card"
 import { Input } from "@/components/ui/input"
+import { useUserSearch } from "@/hooks/use-user-search"
+import { useState } from "react"
 
 interface User {
     id: number
@@ -11,21 +13,19 @@ interface User {
 const users: User[] = []
 
 export default function Explore() {
-
-    function handleSearch(e: React.ChangeEvent<HTMLInputElement>) {
-        setTimeout(() => {
-            console.log(e.target.value)
-        }, 1000)
-    }
+    const [query, setQuery] = useState("")
+    const { results, loading } = useUserSearch(query)
 
     return (
         <div className="w-full flex flex-col gap-4 pb-24">
             <h2 className="text-primary">search for other users</h2>
             <Input
                 placeholder="search"
-                onChange={handleSearch}
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
             />
-            {users.map((user: User) => (
+            {loading && <div>loading...</div>}
+            {results.map((user) => (
                 <ExploreCard
                     key={user.id}
                     username={user.username}

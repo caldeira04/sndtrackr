@@ -48,7 +48,6 @@ export function useSpotifySearch(query: string) {
             try {
                 const res = await fetch(`/api/spotify/search?q=${encodeURIComponent(query)}`)
                 const data = await res.json()
-                console.log(data)
                 const albums: Album[] = data.map(mapSpotifyAlbum)
                 cache.set(query, albums)
                 setResults(albums)
