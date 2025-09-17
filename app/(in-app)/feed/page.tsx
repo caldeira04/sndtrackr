@@ -1,9 +1,10 @@
+import { getFollowingFeed } from "@/app/actions/feed"
 import { FeedCard } from "@/components/feed-card"
 
-interface Review {
+export interface Review {
     id: number
     user: {
-        id: number
+        id: string
         username: string
         profileImage: string
         role: string
@@ -17,16 +18,40 @@ interface Review {
     createdAt: Date
 }
 
-const reviews: Review[] = []
+export default async function Feed() {
+    const res = await getFollowingFeed()
+    if (!res.success) {
+        return <div>error fetching reviews</div>
+    }
 
-export default function Feed() {
+    console.log(res)
+
+    const reviews: Review[] = res.data.map((review: any) => ({
+        id: review.id,
+        user: {
+            id: review.userId,
+            username: review.user.username,
+            profileImage: review.user.profileImage,
+            role: review.user.role
+        },
+        rating: review.rating,
+        albumImage: review.albumImage,
+        albumName: review.albumName,
+        artistName: review.artistName,
+        year: review.year,
+        reviewText: review.reviewText,
+        createdAt: review.createdAt
+    }))
+
+    console.log(reviews)
+
     return (
         <div className="w-full flex flex-col gap-4 pb-24">
             <h2 className="text-primary">friend's activity</h2>
             {reviews.map((review) => (
                 <FeedCard
+                    key={String(review.id)}
                     id={String(review.id)}
-                    key={review.id}
                     username={review.user.username}
                     profileImage={review.user.profileImage}
                     role={review.user.role}
