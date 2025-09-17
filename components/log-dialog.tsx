@@ -40,7 +40,9 @@ interface DialogProps {
     album: {
         id: string
         name: string
-        artist: string
+        artists: {
+            name: string
+        }[]
         release_date: string
         images: {
             height: number
@@ -111,7 +113,7 @@ export default function LogDialog({ album }: DialogProps) {
                                 {album.name}
                             </CardTitle>
                             <CardDescription>
-                                {album.artist} ({new Date(album.release_date).getFullYear})
+                                {album.artist} ({new Date(album.release_date).getFullYear()})
                             </CardDescription>
                         </div>
                     </CardHeader>
@@ -127,7 +129,7 @@ export default function LogDialog({ album }: DialogProps) {
                         alt={`${album.name} cover art`}
                     />
                     <div className="flex flex-col">
-                        <span className="opacity-50">{album.artist} {new Date(album.release_date).getFullYear}</span>
+                        <span className="opacity-50">{album.artist} ({new Date(album.release_date).getFullYear()})</span>
                         <span>{album.name}</span>
                     </div>
                 </div>
