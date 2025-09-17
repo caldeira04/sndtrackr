@@ -1,52 +1,44 @@
-"use server"
+"use client"
 
 import { Button } from "@/components/ui/button"
 import { toast } from "sonner"
-import { PrismaClient } from "@/generated/prisma"
+import { toggleFollow } from "@/app/actions/follow"
+import { useState, useTransition } from "react"
 
-const prisma = new PrismaClient()
-
-export default async function FollowButton({
-    isFollowing,
+export default function FollowButton({
+    initialIsFollowing,
     followerId,
     followingId
 }: {
-    isFollowing: boolean,
+    initialIsFollowing: boolean,
     followerId: string,
     followingId: string
 }) {
+    const [pending, startTransition] = useTransition()
+    const [isFollowing, setIsFollowing] = useState<boolean>(initialIsFollowing)
 
-    async function handleFollow() {
-        if (isFollowing) {
-            toast("unfollowed")
-        } else {
-            toast("followed")
-
-            if (!followerId) {
-                toast("you need to be logged in to follow someone")
-            }
-
-            if (followerId === followingId) {
-                toast("you can't follow yourself")
-            }
-
+    function handleFollow() {
+        startTransition(async () => {
             try {
-                await prisma.follow.create({
-                    data: {
-                        followerId: Number(followerId),
-                        followingId: Number(followingId)
-                    }
-                })
-            } catch (e) {
-                toast("error following")
-                console.error(e)
-            }
+                const res = await toggleFollow(followerId, followingId)
 
-        }
+                if (res.success) {
+                    setIsFollowing((prev) => !prev)
+                    toast.success(res.status)
+                } else {
+                    toast.error("something went wrong")
+                }
+            } catch (err) {
+                console.error(err)
+                toast.error(JSON.stringify(err, null, 2))
+            }
+        })
     }
 
     return (
         <Button
+            onClick={handleFollow}
+            disabled={pending}
             variant={isFollowing ? "destructive" : "outline"}
         >
             {isFollowing ? "unfollow" : "follow"}

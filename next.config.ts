@@ -15,6 +15,9 @@ const nextConfig: NextConfig = {
             },
             {
                 hostname: "upload.wikimedia.org"
+            },
+            {
+                hostname: "placehold.jp"
             }
         ]
     }

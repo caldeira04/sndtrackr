@@ -22,7 +22,7 @@ interface CardProps {
 interface ProfileProps {
     username: string;
     profileImage: string;
-    isAdmin: boolean;
+    role: string;
 }
 
 const review = {
@@ -41,11 +41,11 @@ const review = {
         "id": 1,
         "username": "c4lde1ra",
         "profileImage": "https://res.cloudinary.com/dv1c8yszd/image/upload/v1745351104/sndtrackr/owpo6z46lqiscfin7kin.jpg",
-        "isAdmin": true
+        "role": "admin"
     }
 }
 
-function ProfileDetails({ username, profileImage, isAdmin }: ProfileProps) {
+function ProfileDetails({ username, profileImage, role }: ProfileProps) {
     return (
         <Link href={`/profile/${username}`} className='flex items-center justify-start gap-4 w-full'>
             <Image
@@ -56,12 +56,12 @@ function ProfileDetails({ username, profileImage, isAdmin }: ProfileProps) {
                 height={48}
             />
             <div className="flex items-center gap-2">
-                {isAdmin ? (
+                {role === "admin" && (
                     <StarIcon fill="#fdc700"
                         className="text-yellow-400"
                         size={16}
                     />
-                ) : ("")}
+                )}
                 <span>{username}</span>
             </div>
         </Link>
@@ -82,7 +82,7 @@ export function ReviewDetails({
         <Card className='min-w-full max-h-full bg-transparent border-0'>
             <CardHeader className="flex items-center gap-4">
                 <ProfileDetails
-                    isAdmin={review.user.isAdmin}
+                    role={review.user.role}
                     profileImage={review.user.profileImage}
                     username={review.user.username}
                 />
@@ -107,7 +107,7 @@ export function ReviewDetails({
                         </a></Button>
                 </div>
                 <div className="flex gap-1 items-center justify-center">
-                    {[...Array(5)].map((item, _index) => (
+                    {[...Array(5)].map((_index) => (
                         <StarIcon
                             key={_index}
                             fill={rating <= _index ? "#FFF" : "#0FF"}

@@ -4,13 +4,16 @@ import { FollowDialog } from "@/components/profile/follow-dialog"
 import { Header } from "@/components/profile/header"
 import { Strip } from "@/components/profile/strip"
 import LogoutHeader from "@/components/header"
-import { PrismaClient } from "@/generated/prisma"
+import { PrismaClient } from "@prisma/client"
 import { getSession } from "@/app/actions/session"
 
 const prisma = new PrismaClient()
 
 export default async function Page(props: { params: Promise<{ username: string }> }) {
     const params = await props.params;
+
+    const cookie = await getSession()
+    const viewerId = cookie?.userId
 
     const user = await prisma.user.findUnique({
         where: {
@@ -22,7 +25,28 @@ export default async function Page(props: { params: Promise<{ username: string }
             actualName: true,
             profileImage: true,
             bio: true,
-            role: true
+            role: true,
+            followers: {
+                select: {
+                    follower: {
+                        select: {
+                            id: true,
+                            username: true,
+                            profileImage: true,
+                        }
+                    }
+                }
+            }, following: {
+                select: {
+                    following: {
+                        select: {
+                            id: true,
+                            username: true,
+                            profileImage: true,
+                        }
+                    }
+                }
+            }
         }
     })
 
@@ -30,8 +54,16 @@ export default async function Page(props: { params: Promise<{ username: string }
         return <div>User not found</div>
     }
 
-    const cookie = await getSession()
-    const isSelf = cookie?.userId === String(user.id)
+    const isSelf = cookie?.userId === user.id
+
+    const isFollowing = !!user.followers?.find(f => f.follower?.id === viewerId)
+
+    const followerList = user.followers
+        .map(f => f.follower)
+        .filter((u): u is { id: string; username: string; profileImage: string | null } => !!u)
+    const followingList = user.following
+        .map(f => f.following)
+        .filter((u): u is { id: string; username: string; profileImage: string | null } => !!u)
 
     const reviews = await prisma.post.findMany({
         where: {
@@ -42,74 +74,16 @@ export default async function Page(props: { params: Promise<{ username: string }
         },
         take: 10,
         include: {
-            User: {
+            user: {
                 select: {
                     username: true,
                     profileImage: true,
-                    isAdmin: true
+                    role: true
                 }
             }
         }
 
     })
-
-    const followers = await prisma.user.findUnique({
-        where: { id: user.id },
-        include: {
-            Follow_Follow_followingIdToUser: {
-                select: {
-                    User_Follow_followerIdToUser: {
-                        select: {
-                            username: true,
-                            profileImage: true,
-                            isAdmin: true
-                        }
-                    }
-                }
-            }
-        }
-    })
-
-    const followersData = (followers?.Follow_Follow_followingIdToUser
-        .map((follow: any) => {
-            return follow.User_Follow_followerIdToUser
-        })
-    )
-
-    const following = await prisma.user.findUnique({
-        where: { id: user.id },
-        include: {
-            Follow_Follow_followerIdToUser: {
-                select: {
-                    User_Follow_followingIdToUser: {
-                        select: {
-                            username: true,
-                            profileImage: true,
-                            isAdmin: true
-                        }
-                    }
-                }
-            }
-        }
-    })
-
-    const followingData = (following?.Follow_Follow_followerIdToUser
-        .map((follow: any) => {
-            return follow.User_Follow_followingIdToUser
-        })
-    )
-
-    const username = cookie?.username
-
-    const flatFollowers = followersData?.map((f: any) => {
-        return f.username
-    })
-
-    const isFollowing = flatFollowers?.includes(username)
-
-    // function handleGetMoreReviews() {
-    //     console.log("get more reviews")
-    // }
 
     return (
         <div className="w-full flex flex-col gap-4 pb-24">
@@ -124,25 +98,25 @@ export default async function Page(props: { params: Promise<{ username: string }
             <Header
                 username={user.username}
                 actualName={user.actualName}
-                profileImage={user.profileImage}
+                profileImage={user.profileImage ?? ""}
                 bio={user.bio ?? ""}
-                isAdmin={user.isAdmin}
+                role={user.role}
             />
             <Strip>
                 <div className="flex flex-col gap-1">
                     <FollowDialog
-                        users={followersData}
+                        users={followerList}
                         which="followers"
                     />
                     <FollowDialog
-                        users={followingData}
+                        users={followingList}
                         which="following"
                     />
                 </div>
                 <Buttons
                     isSelf={isSelf}
-                    isAdmin={user.isAdmin}
-                    isFollowing={isFollowing ?? false}
+                    role={user.role}
+                    isFollowing={isFollowing}
                     followerId={String(cookie?.userId)}
                     followingId={String(user.id)}
 
@@ -153,9 +127,9 @@ export default async function Page(props: { params: Promise<{ username: string }
                 <FeedCard
                     key={review.id}
                     id={String(review.id)}
-                    isAdmin={review.User.isAdmin}
-                    username={review.User.username}
-                    profileImage={review.User.profileImage}
+                    role={review.user?.role ?? "user"}
+                    username={review.user?.username ?? ""}
+                    profileImage={review.user?.profileImage ?? ""}
                     rating={review.rating}
                     albumImage={review.albumImage}
                     albumName={review.albumName}

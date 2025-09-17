@@ -6,7 +6,7 @@ interface Review {
         id: number
         username: string
         profileImage: string
-        isAdmin: boolean
+        role: string
     }
     rating: number
     albumImage: string
@@ -14,7 +14,7 @@ interface Review {
     artistName: string
     year: number
     reviewText: string
-    createdAt: string
+    createdAt: Date
 }
 
 const reviews: Review[] = []
@@ -29,7 +29,7 @@ export default function Feed() {
                     key={review.id}
                     username={review.user.username}
                     profileImage={review.user.profileImage}
-                    isAdmin={review.user.isAdmin}
+                    role={review.user.role}
                     rating={review.rating}
                     albumImage={review.albumImage}
                     albumName={review.albumName}

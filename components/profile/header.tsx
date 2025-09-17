@@ -13,10 +13,10 @@ interface CardProps {
     actualName: string;
     profileImage: string;
     bio?: string;
-    isAdmin: boolean;
+    role: string;
 }
 
-export function Header({ username, actualName, profileImage, bio, isAdmin }: CardProps) {
+export function Header({ username, actualName, profileImage, bio, role }: CardProps) {
     return (
         <Card className='min-w-full bg-transparent border-0'>
             <CardHeader className="flex items-center gap-4">
@@ -30,12 +30,14 @@ export function Header({ username, actualName, profileImage, bio, isAdmin }: Car
                 <div className="flex flex-col gap-4">
                     <div className="flex flex-col gap-1">
                         <CardTitle className="flex items-center gap-2">
-                            <span className="text-yellow-400">
-                                <StarIcon
-                                    size={16}
-                                    fill='#fcc800'
-                                />
-                            </span>
+                            {role === "admin" &&
+                                <span className="text-yellow-400">
+                                    <StarIcon
+                                        size={16}
+                                        fill='#fcc800'
+                                    />
+                                </span>
+                            }
                             <span>{username}</span>
                         </CardTitle>
                         <CardDescription>(aka {actualName})</CardDescription>

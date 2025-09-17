@@ -16,24 +16,24 @@ interface CardProps {
     message: string;
     username: string
     profileImage: string
+    role: string
 }
 
-export function NotificationCard({ type, userId, seen, createdAt, message, username, profileImage }: CardProps) {
+export function NotificationCard({ type, message, username, profileImage }: CardProps) {
     const router = useRouter();
 
     return (
         <Card
             className={`
                 min-w-full bg-secondary
-                ${type === "FOLLOW" && "hover:cursor-pointer"}
+                ${type === "follow" && "hover:cursor-pointer"}
                 `}
-            onClick={type === "FOLLOW" ? () => router.push(`/profile/${username}`) : undefined
+            onClick={type === "follow" ? () => router.push(`/profile/${username}`) : undefined
             }
         >
             <CardHeader className="flex flex-col gap-4">
                 <div className="flex items-center gap-4">
-                    {type === "FOLLOW" && (
-
+                    {type === "follow" && (
                         <Image
                             src={profileImage}
                             alt={"no-pic"}
@@ -43,16 +43,12 @@ export function NotificationCard({ type, userId, seen, createdAt, message, usern
                         />
                     )}
                     <CardTitle className={`
-                    ${type === "FOLLOW" ? "text-main" : "text-primary"}
+                    ${type === "follow" ? "text-main" : "text-primary"}
                     `}>
                         {username}
                     </CardTitle>
+                    {message}
                 </div>
-                {message && (
-                    <CardDescription>
-                        {message}
-                    </CardDescription>
-                )}
             </CardHeader>
         </Card >
 

@@ -1,7 +1,7 @@
 "use server"
 import bcrypt from "bcrypt"
 import { registerSchema, formState, loginSchema } from '@/lib/validations/auth'
-import { PrismaClient } from "@/generated/prisma"
+import { PrismaClient } from "@prisma/client"
 import { v2 as cloudinary } from 'cloudinary'
 import { createSession } from "@/app/actions/session"
 import { redirect } from "next/navigation"
@@ -58,10 +58,10 @@ export async function signup(state: formState, formData: FormData) {
     const data = await prisma.user.create({
         data: {
             username,
-            actualName: actualName ? actualName : "null",
+            actualName: actualName ? actualName : "",
             email,
             password: hashedPassword,
-            profileImage: imageUrl ? imageUrl : "null",
+            profileImage: imageUrl ? imageUrl : "https://placehold.jp/150x150.png",
         },
     })
 

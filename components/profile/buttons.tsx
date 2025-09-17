@@ -5,14 +5,14 @@ import FollowButton from "./follow-button";
 
 interface CardProps {
     isSelf: boolean;
-    isAdmin: boolean;
+    role: string;
     isFollowing: boolean;
     followerId: string;
     followingId: string;
 }
 
 export default async function Buttons({
-    isSelf, isAdmin, isFollowing, followerId, followingId
+    isSelf, role, isFollowing, followerId, followingId
 }: CardProps) {
 
     return (
@@ -24,7 +24,7 @@ export default async function Buttons({
             ) : (
                 <div className="flex flex-col gap-2 w-full">
                     <FollowButton
-                        isFollowing={isFollowing}
+                        initialIsFollowing={isFollowing}
                         followerId={String(followerId)}
                         followingId={String(followingId)}
                     />

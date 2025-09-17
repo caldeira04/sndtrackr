@@ -14,10 +14,9 @@ import Link from "next/link"
 interface CardProps {
     users: {
         username: string
-        profileImage: string
-    }[] | undefined
+        profileImage?: string | null
+    }[] | null | undefined
     which: "following" | "followers"
-
 }
 
 export function FollowDialog({ users, which }: CardProps) {
@@ -25,7 +24,7 @@ export function FollowDialog({ users, which }: CardProps) {
         <Dialog>
             <DialogTrigger asChild>
                 <Button variant="ghost" className="w-fit">
-                    {which}: {users.length}
+                    {which}: {users?.length}
                 </Button>
             </DialogTrigger>
             <DialogContent className="w-full h-full overflow-y-auto">
@@ -35,20 +34,24 @@ export function FollowDialog({ users, which }: CardProps) {
                         list of users that you follow
                     </DialogDescription>
                 </DialogHeader>
-                {users.map((user) => (
+                {users?.map((user) => (
                     <Link
                         key={user.username}
                         href={`/profile/${user.username}`}
                     >
                         <Card>
                             <CardContent className="flex items-center gap-4">
-                                <Image
-                                    src={user.profileImage}
-                                    alt="no-pic"
-                                    width={64}
-                                    height={64}
-                                    className="object-cover h-10 w-10 rounded-full"
-                                />
+                                {user.profileImage ? (
+                                    <Image
+                                        src={user.profileImage}
+                                        alt="no-pic"
+                                        width={64}
+                                        height={64}
+                                        className="object-cover h-10 w-10 rounded-full"
+                                    />
+                                ) : (
+                                    <span>{user.username}</span>
+                                )}
                                 <span>{user.username}</span>
                             </CardContent>
                         </Card>
