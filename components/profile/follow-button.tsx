@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button"
 import { toast } from "sonner"
 import { toggleFollow } from "@/app/actions/follow"
+import { useTranslation } from "react-i18next"
 import { useState, useTransition } from "react"
 
 export default function FollowButton({
@@ -14,6 +15,7 @@ export default function FollowButton({
     followerId: string,
     followingId: string
 }) {
+    const { t } = useTranslation()
     const [pending, startTransition] = useTransition()
     const [isFollowing, setIsFollowing] = useState<boolean>(initialIsFollowing)
 
@@ -41,7 +43,7 @@ export default function FollowButton({
             disabled={pending}
             variant={isFollowing ? "destructive" : "outline"}
         >
-            {isFollowing ? "unfollow" : "follow"}
+            {isFollowing ? t('profile.follow.follow') : t('profile.follow.unfollow')}
         </Button>
     )
 }

@@ -9,6 +9,7 @@ import {
 import { Button } from "../ui/button"
 import { Card, CardContent } from "../ui/card"
 import Image from "next/image"
+import { useTranslation } from "react-i18next"
 import Link from "next/link"
 
 interface CardProps {
@@ -20,18 +21,20 @@ interface CardProps {
 }
 
 export function FollowDialog({ users, which }: CardProps) {
+    const { t } = useTranslation()
+
     return (
         <Dialog>
             <DialogTrigger asChild>
                 <Button variant="ghost" className="w-fit">
-                    {which}: {users?.length}
+                    {t(`profile.${which}.title`)}: {users?.length}
                 </Button>
             </DialogTrigger>
             <DialogContent className="w-full h-full overflow-y-auto">
                 <DialogHeader>
-                    <DialogTitle>{which}</DialogTitle>
+                    <DialogTitle>{t(`profile.${which}.title`)}</DialogTitle>
                     <DialogDescription hidden>
-                        list of users that you follow
+                        {t(`profile.${which}.description`)}
                     </DialogDescription>
                 </DialogHeader>
                 {users?.map((user) => (

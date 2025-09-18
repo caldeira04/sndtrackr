@@ -57,7 +57,7 @@ export function RegisterDialog() {
 
         console.log(res)
         if (res.errors) return toast.error(JSON.stringify(res.errors, null, 2))
-        toast.success("your account has been created successfully!")
+        toast.success(t('register.success'))
     }
 
     const { t } = useTranslation();
@@ -159,7 +159,7 @@ export function RegisterDialog() {
                         <DialogFooter>
                             <DialogClose asChild>
                                 <Button variant="link">
-                                    {t('login.cancel')}
+                                    {t('cancel')}
                                 </Button>
                             </DialogClose>
                             <Button type="submit" variant="default">
@@ -192,7 +192,7 @@ export function LoginDialog() {
 
         console.log(res)
         if (res.errors) return toast.error(JSON.stringify(res.errors, null, 2))
-        toast.success("your account has been created successfully!")
+        toast.success(t('login.success'))
     }
 
     const { t } = useTranslation();
@@ -218,7 +218,7 @@ export function LoginDialog() {
                             render={({ field }) => (
                                 <FormItem>
                                     <FormControl>
-                                        <Input {...field} type="text" placeholder={t('login.form.username')} />
+                                        <Input {...field} type="text" placeholder={t('register.form.username')} />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>
@@ -230,7 +230,7 @@ export function LoginDialog() {
                             render={({ field }) => (
                                 <FormItem>
                                     <FormControl>
-                                        <Input {...field} type="password" placeholder={t('login.form.password')} />
+                                        <Input {...field} type="password" placeholder={t('register.form.password')} />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>
@@ -239,7 +239,7 @@ export function LoginDialog() {
                         <DialogFooter>
                             <DialogClose asChild>
                                 <Button variant="link">
-                                    {t('login.cancel')}
+                                    {t('cancel')}
                                 </Button>
                             </DialogClose>
                             <Button type="submit" variant="default">
@@ -284,7 +284,7 @@ export function EditDialog({
             return
         }
 
-        toast.success("data edited successfully")
+        toast.success(t('edit.success'))
         window.location.reload()
     }
 
@@ -300,13 +300,13 @@ export function EditDialog({
                 <Button variant="default"
                     className="w-full"
                 >
-                    {t('profile.edit')}
+                    {t('edit.title')}
                 </Button>
             </DialogTrigger>
             <DialogContent>
                 <DialogHeader>
-                    <DialogTitle>{t('profile.edit')}</DialogTitle>
-                    <DialogDescription hidden>{t('register.description')}</DialogDescription>
+                    <DialogTitle>{t('edit.title')}</DialogTitle>
+                    <DialogDescription hidden>{t('edit.description')}</DialogDescription>
                 </DialogHeader>
                 <Form {...form}>
                     <form onSubmit={form.handleSubmit(handleEdit)} className="space-y-4">
@@ -358,7 +358,7 @@ export function EditDialog({
                             render={({ field }) => (
                                 <FormItem>
                                     <FormControl>
-                                        <Textarea {...field} placeholder={t('register.form.bio')} />
+                                        <Textarea {...field} placeholder={t('edit.bio')} />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>
@@ -367,11 +367,11 @@ export function EditDialog({
                         <DialogFooter>
                             <DialogClose asChild>
                                 <Button variant="link">
-                                    {t('login.cancel')}
+                                    {t('cancel')}
                                 </Button>
                             </DialogClose>
                             <Button type="submit" variant="default">
-                                {t('login.submit')}
+                                {t('edit.submit')}
                             </Button>
                         </DialogFooter>
                     </form>

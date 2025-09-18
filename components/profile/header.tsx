@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/card"
 import { StarIcon } from "lucide-react";
 import Image from 'next/image';
+import { useTranslation } from "react-i18next";
 
 interface CardProps {
     username: string;
@@ -19,6 +20,7 @@ interface CardProps {
 }
 
 export function Header({ username, reviewAverage, reviewCount, actualName, profileImage, bio, role }: CardProps) {
+    const { t } = useTranslation()
     return (
         <Card className='min-w-full bg-transparent border-0'>
             <CardHeader className="flex items-center gap-4">
@@ -42,11 +44,11 @@ export function Header({ username, reviewAverage, reviewCount, actualName, profi
                             }
                             <span>{username}</span>
                         </CardTitle>
-                        <CardDescription>(aka {actualName})</CardDescription>
+                        <CardDescription>({t('profile.aka')} {actualName})</CardDescription>
                     </div>
                     <div className="flex flex-col gap-1">
-                        <span>total reviews: {reviewCount}</span>
-                        <span>average rating: {reviewAverage}</span>
+                        <span>{t('profile.totalReviews')}: {reviewCount}</span>
+                        <span>{t('profile.averageRating')}: {reviewAverage}</span>
                     </div>
                 </div>
             </CardHeader>
@@ -54,6 +56,5 @@ export function Header({ username, reviewAverage, reviewCount, actualName, profi
                 <p className="text-main whitespace-pre-wrap">{bio}</p>
             </CardContent>
         </Card>
-
     )
 }

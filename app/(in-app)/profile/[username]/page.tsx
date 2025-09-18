@@ -7,10 +7,13 @@ import LogoutHeader from "@/components/header"
 import { PrismaClient } from "@prisma/client"
 import { getSession } from "@/app/actions/session"
 import { getUser } from "@/app/actions/users"
+import { getTranslation } from "@/lib/getTranslation"
+
 
 const prisma = new PrismaClient()
 
 export default async function Page(props: { params: Promise<{ username: string }> }) {
+    const t = await getTranslation()
     const params = await props.params;
 
     const cookie = await getSession()
@@ -63,10 +66,10 @@ export default async function Page(props: { params: Promise<{ username: string }
         <div className="w-full flex flex-col gap-4 pb-24">
             {isSelf ? (
                 <LogoutHeader>
-                    <h2 className="text-primary">{isSelf ? "your profile" : `${user.username}'s profile`}</h2>
+                    <h2 className="text-primary">{isSelf ? t('profile.self') : t('profile.other')}</h2>
                 </LogoutHeader>
             ) : (
-                <h2 className="text-primary">{`${user.username}'s profile`}</h2>
+                <h2 className="text-primary">{t('profile.other')}</h2>
 
             )}
             <Header
@@ -98,7 +101,7 @@ export default async function Page(props: { params: Promise<{ username: string }
                     bio={user.bio}
                 />
             </Strip>
-            <h2 className="text-primary">last reviews for this user</h2>
+            <h2 className="text-primary">{t('profile.reviews')}</h2>
             {reviews.map((review) => (
                 <FeedCard
                     key={review.id}

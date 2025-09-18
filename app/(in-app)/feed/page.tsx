@@ -1,5 +1,6 @@
 import { getFollowingFeed } from "@/app/actions/feed"
 import { FeedCard } from "@/components/feed-card"
+import { useTranslation } from "react-i18next"
 
 export interface Review {
     id: number
@@ -19,9 +20,11 @@ export interface Review {
 }
 
 export default async function Feed() {
+    const { t } = useTranslation()
+
     const res = await getFollowingFeed()
     if (!res.success) {
-        return <div>error fetching reviews</div>
+        return <div>{t('feed.404')}</div>
     }
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -44,7 +47,7 @@ export default async function Feed() {
 
     return (
         <div className="w-full flex flex-col gap-4 pb-24">
-            <h2 className="text-primary">friend&apos;s activity</h2>
+            <h2 className="text-primary">{t('feed.title')}</h2>
             {reviews.map((review) => (
                 <FeedCard
                     key={String(review.id)}

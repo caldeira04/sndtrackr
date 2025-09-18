@@ -34,7 +34,11 @@ export default async function middleware(req: NextRequest) {
         return NextResponse.redirect(new URL('/feed', req.nextUrl))
     }
 
-    return NextResponse.next()
+    const lang = req.cookies.get('lang')?.value || 'en'
+    const res = NextResponse.next()
+    res.headers.set('x-lang', lang)
+
+    return res
 }
 
 export const config = {

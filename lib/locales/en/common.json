@@ -1,0 +1,91 @@
+{
+    "cancel": "cancel",
+    "landing": {
+        "pronunciation": "pronounced 'soundtracker'",
+        "description": "a social network for music lovers",
+        "getStarted": "get started",
+        "whatIs": "what is sndtrackr?",
+        "subdescription": "sndtrackr connects music lovers through reviews. log the albums you hear, rate them, write your thoughts, and share with friends. it's like letterboxd — but for albums.",
+        "features": {
+            "title": "features",
+            "f1": "friend activity feed with latest reviews",
+            "f2": "profile with listening stats and ratings",
+            "f3": "search albums via spotify integration",
+            "f4": "detailed rating system with reviews"
+        },
+        "greet": "made with ❤ by"
+    },
+    "register": {
+        "title": "sign up",
+        "description": "create your account",
+        "success": "your account has been created successfully!",
+        "form": {
+            "username": "username",
+            "actualName": "actual name",
+            "email": "email",
+            "password": "password"
+        }
+    },
+    "login": {
+        "prompt": "already have an account?",
+        "title": "log in",
+        "description": "log in to your account",
+        "success": "logged in successfully!",
+        "submit": "log in"
+    },
+    "edit": {
+        "success": "data edited successfully",
+        "title": "edit profile",
+        "description": "edit your profile",
+        "bio": "add a about you section",
+        "submit": "save changes"
+    },
+    "explore": {
+        "title": "search for other users"
+    },
+    "feed": {
+        "404": "error finding friend's activity feed",
+        "title": "friend's activity feed"
+    },
+    "log": {
+        "title": "log a new album",
+        "successStart": "review for ",
+        "successEnd": " has been created successfully",
+        "error": {
+            "notSelected": "you must select an album to review"
+        },
+        "rating": "rating",
+        "reviewText": "write your review",
+        "submit": "submit"
+    },
+    "notifications": {
+        "error": {
+            "auth": "you must be logged in to view notifications",
+            "fetch": "error fetching notifications"
+        },
+        "empty": "no notifications",
+        "title": "notifications",
+        "follow": "followed you"
+    },
+    "profile": {
+        "self": "your profile",
+        "other": "{{user.username}}'s profile",
+        "reviews": "last reviews for this user",
+        "follow": {
+            "error": "error following user",
+            "follow": "follow",
+            "unfollow": "unfollow"
+        },
+        "followers": {
+            "title": "followers",
+            "description": "users that follow this user"
+        },
+        "following": {
+            "title": "following",
+            "description": "users that this user follows"
+        },
+        "aka": "a.k.a.",
+        "totalReviews": "total reviews",
+        "averageRating": "average rating"
+    }
+}

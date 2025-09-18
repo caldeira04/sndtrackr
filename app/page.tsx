@@ -1,7 +1,6 @@
 "use client"
 
 import { useTranslation } from "react-i18next";
-// import { version } from "../main";
 // import ChangeLang from "../components/ChangeLang";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -73,13 +72,13 @@ export default function Home() {
             {/* Footer */}
             <footer className="py-8 text-sm text-gray-500 flex flex-col items-center justify-center">
                 <div className="mb-2">
-                    beta {} —{" "}
+                    beta {} — {" "}
                     <Link href="/" className="text-primary hover:text-accent-hover transition-colors duration-300">
                         sndtrackr.vercel.app
                     </Link>
                 </div>
                 <p className="text-primary">
-                    made with ❤ by <a className="hover:underline" href="https://github.com/caldeira04">caldeira</a>
+                    {t("landing.greet")} <a className="hover:underline" href="https://github.com/caldeira04">caldeira</a>
                 </p>
             </footer>
         </div>

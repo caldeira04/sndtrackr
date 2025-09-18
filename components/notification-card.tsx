@@ -17,8 +17,10 @@ interface CardProps {
     profileImage: string | null
     role: string
 }
+import { useTranslation } from "react-i18next";
 
-export function NotificationCard({ type, message, username, profileImage }: CardProps) {
+export function NotificationCard({ type, username, profileImage }: CardProps) {
+    const { t } = useTranslation()
     const router = useRouter();
 
     return (
@@ -48,7 +50,7 @@ export function NotificationCard({ type, message, username, profileImage }: Card
                     `}>
                         {username}
                     </CardTitle>
-                    {message}
+                    {t(`notifications.${type}`)}
                 </div>
             </CardHeader>
         </Card >

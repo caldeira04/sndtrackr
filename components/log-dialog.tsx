@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { z } from "zod"
 
+import { useTranslation } from "react-i18next"
 import { Button } from "@/components/ui/button"
 import {
     Form,
@@ -56,6 +57,7 @@ interface DialogProps {
 }
 
 export default function LogDialog({ album }: DialogProps) {
+    const { t } = useTranslation()
     const router = useRouter()
     const [selected, setSelected] = useState<Album | null>(null)
 
@@ -73,7 +75,7 @@ export default function LogDialog({ album }: DialogProps) {
         formData.append('rating', data.rating)
         formData.append('reviewText', data.reviewText ?? "")
 
-        if (!selected) return toast.error("you must select an album to review")
+        if (!selected) return toast.error(t('log.error.notSelected'))
 
         const body = {
             albumId: selected.id,
@@ -90,7 +92,7 @@ export default function LogDialog({ album }: DialogProps) {
                 toast.error(JSON.stringify(res.errors, null, 2))
                 return
             }
-            toast.success(`review for ${selected?.name} has been created successfully`)
+            toast.success(`${t('log.successStart')}${selected?.name}${t('log.successEnd')}`)
             router.push(res.redirect)
         } catch (error) {
             console.error(error)
@@ -121,7 +123,7 @@ export default function LogDialog({ album }: DialogProps) {
                 </Card>
             </DialogTrigger>
             <DialogContent>
-                <DialogTitle className="text-primary pb-2">log new album</DialogTitle>
+                <DialogTitle className="text-primary pb-2">{t('log.title')}</DialogTitle>
                 <div className="flex items-center gap-4">
                     <Image
                         src={album.images[0].url}
@@ -141,7 +143,7 @@ export default function LogDialog({ album }: DialogProps) {
                             name="rating"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel className="text-primary">rating</FormLabel>
+                                    <FormLabel className="text-primary">{t('log.rating')}</FormLabel>
                                     <FormControl>
                                         <RadioGroup
                                             onValueChange={field.onChange}
@@ -178,7 +180,7 @@ export default function LogDialog({ album }: DialogProps) {
                             name="reviewText"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel className="text-primary">write your review</FormLabel>
+                                    <FormLabel className="text-primary">{t('log.reviewText')}</FormLabel>
                                     <FormControl>
                                         <Textarea {...field} />
                                     </FormControl>
@@ -191,7 +193,7 @@ export default function LogDialog({ album }: DialogProps) {
                                 type="submit"
                                 variant="default"
                                 className="w-full"
-                            >submit</Button>
+                            >{t('log.submit')}</Button>
                         </DialogFooter>
                     </form>
                 </Form>
