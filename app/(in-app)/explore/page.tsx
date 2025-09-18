@@ -4,14 +4,6 @@ import { Input } from "@/components/ui/input"
 import { useUserSearch } from "@/hooks/use-user-search"
 import { useState } from "react"
 
-interface User {
-    id: number
-    username: string
-    profileImage: string
-}
-
-const users: User[] = []
-
 export default function Explore() {
     const [query, setQuery] = useState("")
     const { results, loading } = useUserSearch(query)

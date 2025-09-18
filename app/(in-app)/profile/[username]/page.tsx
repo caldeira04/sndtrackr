@@ -91,7 +91,6 @@ export default async function Page(props: { params: Promise<{ username: string }
                 </div>
                 <Buttons
                     isSelf={isSelf ?? false}
-                    role={user.role}
                     isFollowing={isFollowing}
                     followerId={String(cookie?.userId)}
                     followingId={String(user.id)}

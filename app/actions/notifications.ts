@@ -24,7 +24,7 @@ export async function getNotifications() {
     }
 
     try {
-        let notifications = await prisma.notification.findMany({
+        const notifications = await prisma.notification.findMany({
             where: {
                 userId: userId,
             },

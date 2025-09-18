@@ -32,7 +32,7 @@ export function NotificationCard({ type, message, username, profileImage }: Card
         >
             <CardHeader className="flex flex-col gap-4">
                 <div className="flex items-center gap-4">
-                    {type === "follow" && (
+                    {type === "follow" && profileImage ? (
                         <Image
                             src={profileImage}
                             alt={"no-pic"}
@@ -40,6 +40,8 @@ export function NotificationCard({ type, message, username, profileImage }: Card
                             height={64}
                             className='rounded-md object-cover h-10 w-10'
                         />
+                    ) : (
+                        <div className="w-10 h-10 rounded-md bg-primary"></div>
                     )}
                     <CardTitle className={`
                     ${type === "follow" ? "text-main" : "text-primary"}

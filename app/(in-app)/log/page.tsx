@@ -3,7 +3,7 @@
 import LogDialog from "@/components/log-dialog"
 import { Input } from "@/components/ui/input"
 import { useSpotifySearch } from "@/hooks/use-spotify-search"
-import { useState, useRef } from "react"
+import { useState } from "react"
 
 export interface Album {
     id: string

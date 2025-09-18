@@ -44,6 +44,7 @@ export function RegisterDialog() {
         }
     })
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     async function onSubmit(data: any) {
         const formData = new FormData()
         formData.append("username", data.username)
@@ -130,6 +131,7 @@ export function RegisterDialog() {
                                                 ref={field.ref}
                                             />
                                             {field.value && (
+                                                // eslint-disable-next-line @next/next/no-img-element
                                                 <img
                                                     src={URL.createObjectURL(field.value)}
                                                     alt="Upload Preview"
@@ -180,6 +182,7 @@ export function LoginDialog() {
         }
     })
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     async function onSubmit(data: any) {
         const formData = new FormData()
         formData.append("username", data.username)
@@ -252,7 +255,7 @@ export function LoginDialog() {
 
 interface EditDialogProps {
     actualName: string | null
-    bio: string | null
+    bio: string
 }
 
 export function EditDialog({
@@ -336,6 +339,7 @@ export function EditDialog({
                                                 ref={field.ref}
                                             />
                                             {field.value && (
+                                                // eslint-disable-next-line @next/next/no-img-element
                                                 <img
                                                     src={URL.createObjectURL(field.value)}
                                                     alt="Upload Preview"

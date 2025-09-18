@@ -165,6 +165,7 @@ export async function editUser(formData: FormData) {
         const bytes = await profileImage.arrayBuffer()
         const buffer = Buffer.from(bytes)
 
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const uploaded = await new Promise<any>((resolve, reject) => {
             const stream = cloudinary.uploader.upload_stream(
                 {

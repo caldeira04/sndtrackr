@@ -6,6 +6,7 @@ import { getSession } from "./session"
 
 const prisma = new PrismaClient()
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function createReview(formData: FormData, body: any) {
     const session = await getSession()
     if (!session) {
@@ -178,7 +179,6 @@ export async function editReview(formData: FormData, reviewId: string) {
         }
     }
 
-    const userId = session.userId
     const validatedFields = formSchema.safeParse({
         rating: formData.get('rating'),
         reviewText: formData.get('reviewText'),

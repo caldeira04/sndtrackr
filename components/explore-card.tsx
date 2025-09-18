@@ -6,7 +6,6 @@ import {
 } from "@/components/ui/card"
 import Image from 'next/image';
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 
 interface CardProps {
     username: string;
@@ -14,7 +13,6 @@ interface CardProps {
 }
 
 export function ExploreCard({ username, profileImage }: CardProps) {
-    const router = useRouter();
 
     return (
         <Link href={`/profile/${username}`}>

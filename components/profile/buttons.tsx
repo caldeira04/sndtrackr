@@ -1,11 +1,9 @@
 "use server"
-import { toast } from "sonner";
 import { EditDialog } from "../account-dialog";
 import FollowButton from "./follow-button";
 
 interface CardProps {
     isSelf: boolean;
-    role: string;
     isFollowing: boolean;
     followerId: string;
     followingId: string;
@@ -14,7 +12,7 @@ interface CardProps {
 }
 
 export default async function Buttons({
-    isSelf, role, isFollowing, followerId, followingId, actualName, bio
+    isSelf, isFollowing, followerId, followingId, actualName, bio
 }: CardProps) {
 
     return (
@@ -23,7 +21,7 @@ export default async function Buttons({
                 <div className="flex flex-col gap-2 w-full">
                     <EditDialog
                         actualName={actualName}
-                        bio={bio}
+                        bio={bio ?? ""}
                     />
                 </div>
             ) : (

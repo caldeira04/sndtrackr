@@ -8,50 +8,54 @@ export function useFeed(query: string) {
     const [results, setResults] = useState<Review[]>([])
     const [loading, setLoading] = useState(false)
 
-    useEffect(async () => {
-        if (!query.trim()) {
-            setResults([])
-            return
-        }
-        if (cache.has(query)) {
-            setResults(cache.get(query)!)
-            return
-        }
-
-        setLoading(true)
-
-        try {
-            const res = await getFollowingFeed()
-            if (!res.success) {
+    useEffect(() => {
+        async function fetchData() {
+            if (!query.trim()) {
                 setResults([])
                 return
             }
-            const reviews: Review[] = res.data.map((review: any) => ({
-                id: review.id,
-                user: {
-                    id: review.userId,
-                    username: review.user.username,
-                    profileImage: review.user.profileImage,
-                    role: review.user.role
-                },
-                rating: review.rating,
-                albumImage: review.albumImage,
-                albumName: review.albumName,
-                artistName: review.artistName,
-                year: review.year,
-                reviewText: review.reviewText,
-                createdAt: review.createdAt
-            }))
-            cache.set(query, reviews)
-            setResults(reviews)
+            if (cache.has(query)) {
+                setResults(cache.get(query)!)
+                return
+            }
 
-        } catch (error) {
-            console.error("Error searching for albums:", error);
-            setResults([])
-        } finally {
-            setLoading(false)
+            setLoading(true)
+
+            try {
+                const res = await getFollowingFeed()
+                if (!res.success) {
+                    setResults([])
+                    return
+                }
+                const reviews: Review[] = res.data.map((review: any) => ({
+                    id: review.id,
+                    user: {
+                        id: review.userId,
+                        username: review.user.username,
+                        profileImage: review.user.profileImage,
+                        role: review.user.role
+                    },
+                    rating: review.rating,
+                    albumImage: review.albumImage,
+                    albumName: review.albumName,
+                    artistName: review.artistName,
+                    year: review.year,
+                    reviewText: review.reviewText,
+                    createdAt: review.createdAt
+                }))
+                cache.set(query, reviews)
+                setResults(reviews)
+
+            } catch (error) {
+                console.error("Error searching for albums:", error);
+                setResults([])
+            } finally {
+                setLoading(false)
+            }
+
         }
 
+        fetchData()
     }, [query])
 
     return { results, loading }

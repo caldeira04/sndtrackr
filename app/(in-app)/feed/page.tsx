@@ -24,6 +24,7 @@ export default async function Feed() {
         return <div>error fetching reviews</div>
     }
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const reviews: Review[] = res.data.map((review: any) => ({
         id: review.id,
         user: {
@@ -43,7 +44,7 @@ export default async function Feed() {
 
     return (
         <div className="w-full flex flex-col gap-4 pb-24">
-            <h2 className="text-primary">friend's activity</h2>
+            <h2 className="text-primary">friend&apos;s activity</h2>
             {reviews.map((review) => (
                 <FeedCard
                     key={String(review.id)}

@@ -15,8 +15,7 @@ import {
     FormMessage,
 } from "@/components/ui/form"
 import {
-    RadioGroup,
-    RadioGroupItem,
+    RadioGroup
 } from "@/components/ui/radio-group"
 import Image from "next/image"
 import {

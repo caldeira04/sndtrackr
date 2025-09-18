@@ -12,6 +12,5 @@ export const editSchema = z.object({
         .min(0)
         .max(256)
         .optional()
-        .nullable()
 })
 
