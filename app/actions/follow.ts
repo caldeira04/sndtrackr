@@ -38,14 +38,25 @@ export async function toggleFollow(followerId: string, followingId: string) {
                 followingId
             }
         })
-        await prisma.notification.create({
-            data: {
+        const existingNotification = await prisma.notification.findFirst({
+            where: {
                 fromUserId: followerId,
                 userId: followingId,
-                type: "follow",
-                message: "followed you"
+                type: "follow"
             }
         })
+
+        if (!existingNotification) {
+            await prisma.notification.create({
+                data: {
+                    fromUserId: followerId,
+                    userId: followingId,
+                    type: "follow",
+                    message: "followed you"
+                }
+            })
+        }
+
         return {
             status: "followed",
             success: true

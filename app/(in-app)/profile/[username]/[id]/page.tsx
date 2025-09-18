@@ -1,18 +1,25 @@
-"use client"
+"use server"
 
 import { getReview } from "@/app/actions/review"
 import { ReviewButtons } from "@/components/review-buttons"
 import { ReviewDetails } from "@/components/review-details"
 import { Button } from "@/components/ui/button"
+import { decrypt } from "@/lib/session"
 import { ArrowLeft } from "lucide-react"
+import { cookies } from "next/headers"
 import Link from "next/link"
-import { useState } from "react"
 
 export default async function Page(props: { params: Promise<{ username: string, id: string }> }) {
-    const [editing, setEditing] = useState(false)
     const params = await props.params;
-
     const res = await getReview(params.id)
+
+    const cookie = (await cookies()).get('session')?.value
+    if (!cookie) return <div>error fetching session</div>
+    const session = await decrypt(cookie)
+    const username = session?.username
+    if (!username) return <div>error fetching session</div>
+
+    const isSelf = username === params.username
 
     if (!res.success) {
         return <div>error fetching review</div>
@@ -20,7 +27,6 @@ export default async function Page(props: { params: Promise<{ username: string, 
 
     const { review, user } = res.data
 
-    const isSelf = true
     return (
         <div className="pb-24 w-full">
             <Link href={`/profile/${params.username}`}>

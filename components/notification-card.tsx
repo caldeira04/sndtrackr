@@ -1,7 +1,6 @@
 "use client"
 import {
     Card,
-    CardDescription,
     CardHeader,
     CardTitle,
 } from "@/components/ui/card"
@@ -10,12 +9,12 @@ import { useRouter } from "next/navigation";
 
 interface CardProps {
     type: string;
-    userId: number;
+    userId: string;
     seen: boolean;
-    createdAt: string;
+    createdAt: Date;
     message: string;
     username: string
-    profileImage: string
+    profileImage: string | null
     role: string
 }
 

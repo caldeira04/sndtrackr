@@ -15,7 +15,7 @@ interface CardProps {
     bio?: string;
     role: string;
     reviewCount?: number
-    reviewAverage?: number
+    reviewAverage?: string
 }
 
 export function Header({ username, reviewAverage, reviewCount, actualName, profileImage, bio, role }: CardProps) {

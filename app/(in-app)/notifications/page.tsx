@@ -2,8 +2,7 @@
 
 import { getSession } from "@/app/actions/session"
 import { NotificationCard } from "@/components/notification-card"
-import { PrismaClient } from "@prisma/client"
-
+import { getNotifications, markNotificationsAsSeen } from "@/app/actions/notifications"
 
 export interface Notification {
     id: number
@@ -19,8 +18,6 @@ export interface Notification {
     }
 }
 
-const prisma = new PrismaClient()
-
 export default async function Notifications() {
     const session = await getSession()
     const userId = session?.userId
@@ -28,24 +25,19 @@ export default async function Notifications() {
     if (!userId) {
         return <div>you must be logged in to view your notifications</div>
     }
+    const res = await getNotifications()
 
-    const notifications = await prisma.notification.findMany({
-        where: {
-            userId: userId
-        },
-        select: {
-            fromUser: {
-                select: {
-                    username: true,
-                    profileImage: true,
-                    role: true
-                }
-            },
-            message: true,
-            type: true,
-            id: true,
-        }
-    })
+    if (!res.success) {
+        return <div>error fetching notifications</div>
+    }
+
+    const notifications = res.data
+
+    if (!notifications) {
+        return <div>no notifications</div>
+    }
+
+    await markNotificationsAsSeen()
 
     return (
         <div className="w-full flex flex-col gap-4 pb-24" >
@@ -58,8 +50,9 @@ export default async function Notifications() {
                     seen={notification.seen}
                     createdAt={notification.createdAt}
                     message={notification.message}
-                    username={notification.fromUser.username}
-                    profileImage={notification.fromUser.profileImage}
+                    username={notification.fromUser!.username}
+                    profileImage={notification.fromUser!.profileImage}
+                    role={notification.fromUser!.role}
                 />
             ))
             }

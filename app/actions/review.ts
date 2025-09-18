@@ -3,7 +3,6 @@
 import { PrismaClient } from "@prisma/client"
 import { formSchema } from "@/lib/validations/review"
 import { getSession } from "./session"
-import { redirect } from "next/navigation"
 
 const prisma = new PrismaClient()
 
@@ -169,7 +168,7 @@ export async function getReview(reviewId: string) {
 
 }
 
-export async function editReview(formData: FormData) {
+export async function editReview(formData: FormData, reviewId: string) {
     const session = await getSession()
     if (!session) {
         return {
@@ -193,7 +192,7 @@ export async function editReview(formData: FormData) {
     try {
         const data = await prisma.post.update({
             where: {
-                id: Number(userId)
+                id: Number(reviewId)
             },
             data: {
                 rating: Number(validatedFields.data.rating),

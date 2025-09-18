@@ -13,6 +13,83 @@ cloudinary.config({
 
 const prisma = new PrismaClient()
 
+export async function getUser(username: string) {
+    const session = await getSession()
+    if (!session) {
+        return {
+            errors: {
+                "session": "You must be logged in to get user"
+            }
+        }
+    }
+
+    try {
+        const user = await prisma.user.findUnique({
+            where: {
+                username
+            },
+            select: {
+                id: true,
+                username: true,
+                actualName: true,
+                profileImage: true,
+                bio: true,
+                role: true,
+                followers: {
+                    select: {
+                        follower: {
+                            select: {
+                                id: true,
+                                username: true,
+                                profileImage: true,
+                            }
+                        }
+                    }
+                }, following: {
+                    select: {
+                        following: {
+                            select: {
+                                id: true,
+                                username: true,
+                                profileImage: true,
+                            }
+                        }
+                    }
+                }
+            }
+        })
+
+        if (!user) {
+            return {
+                errors: {
+                    "user": "User not found"
+                }
+            }
+        }
+
+        if (user.id === session.userId) {
+            return {
+                success: true,
+                data: user,
+                isSelf: true
+            }
+        } else {
+            return {
+                success: true,
+                data: user,
+            }
+        }
+
+    } catch (error) {
+        console.error(error)
+        return {
+            errors: {
+                "database": "Something went wrong while fetching user"
+            }
+        }
+    }
+}
+
 export async function getUsers(query: string) {
     const session = await getSession()
     if (!session) {

@@ -6,6 +6,7 @@ import { Strip } from "@/components/profile/strip"
 import LogoutHeader from "@/components/header"
 import { PrismaClient } from "@prisma/client"
 import { getSession } from "@/app/actions/session"
+import { getUser } from "@/app/actions/users"
 
 const prisma = new PrismaClient()
 
@@ -15,46 +16,19 @@ export default async function Page(props: { params: Promise<{ username: string }
     const cookie = await getSession()
     const viewerId = cookie?.userId
 
-    const user = await prisma.user.findUnique({
-        where: {
-            username: params.username
-        },
-        select: {
-            id: true,
-            username: true,
-            actualName: true,
-            profileImage: true,
-            bio: true,
-            role: true,
-            followers: {
-                select: {
-                    follower: {
-                        select: {
-                            id: true,
-                            username: true,
-                            profileImage: true,
-                        }
-                    }
-                }
-            }, following: {
-                select: {
-                    following: {
-                        select: {
-                            id: true,
-                            username: true,
-                            profileImage: true,
-                        }
-                    }
-                }
-            }
-        }
-    })
+    const res = await getUser(params.username)
 
-    if (!user) {
+    if (!res.success) {
+        return <div>error fetching user</div>
+    }
+
+    const user = res.data
+
+    if (!res.data) {
         return <div>User not found</div>
     }
 
-    const isSelf = cookie?.userId === user.id
+    const isSelf = res.isSelf
 
     const isFollowing = !!user.followers?.find(f => f.follower?.id === viewerId)
 
@@ -101,7 +75,7 @@ export default async function Page(props: { params: Promise<{ username: string }
                 profileImage={user.profileImage ?? ""}
                 bio={user.bio ?? ""}
                 role={user.role}
-                reviewAverage={reviews.reduce((acc, review) => acc + review.rating, 0) / reviews.length}
+                reviewAverage={(reviews.reduce((acc, review) => acc + review.rating, 0) / reviews.length).toFixed(2)}
                 reviewCount={reviews.length}
             />
             <Strip>
@@ -116,7 +90,7 @@ export default async function Page(props: { params: Promise<{ username: string }
                     />
                 </div>
                 <Buttons
-                    isSelf={isSelf}
+                    isSelf={isSelf ?? false}
                     role={user.role}
                     isFollowing={isFollowing}
                     followerId={String(cookie?.userId)}
