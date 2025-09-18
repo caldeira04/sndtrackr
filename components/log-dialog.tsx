@@ -5,7 +5,6 @@ import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { z } from "zod"
 
-import { useTranslation } from "react-i18next"
 import { Button } from "@/components/ui/button"
 import {
     Form,
@@ -38,6 +37,7 @@ import { useState } from "react"
 import { Album } from "@/app/(in-app)/log/page"
 import { createReview } from "@/app/actions/review"
 import { useRouter } from "next/navigation"
+import { getTranslation } from "@/lib/i18n/server"
 
 interface DialogProps {
     album: {
@@ -57,7 +57,7 @@ interface DialogProps {
 }
 
 export default function LogDialog({ album }: DialogProps) {
-    const { t } = useTranslation()
+    const t = getTranslation()
     const router = useRouter()
     const [selected, setSelected] = useState<Album | null>(null)
 

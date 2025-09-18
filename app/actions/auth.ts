@@ -67,7 +67,9 @@ export async function signup(state: formState, formData: FormData) {
     })
 
     await createSession(String(data.id), username)
-    redirect(`/profile/${data.username}`)
+    return {
+        success: true,
+    }
 }
 
 export async function login(state: formState, formData: FormData) {
@@ -109,5 +111,7 @@ export async function login(state: formState, formData: FormData) {
     }
 
     await createSession(String(user.id), user.username)
-    redirect(`/profile/${user.username}`)
+    return {
+        success: true,
+    }
 }

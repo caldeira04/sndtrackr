@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input"
 import { useSpotifySearch } from "@/hooks/use-spotify-search"
 import { Loader2 } from "lucide-react"
 import { useState } from "react"
-import { useTranslation } from "react-i18next"
+import { getTranslation } from "@/lib/i18n/server"
 
 export interface Album {
     id: string
@@ -23,7 +23,7 @@ export interface Album {
 }
 
 export default function Log() {
-    const { t } = useTranslation()
+    const t = getTranslation()
     const [query, setQuery] = useState("")
     const { results, loading } = useSpotifySearch(query)
 
@@ -31,7 +31,7 @@ export default function Log() {
         <div className="w-full flex flex-col gap-4 pb-24">
             <h2 className="text-primary">{t('log.title')}</h2>
             <Input
-                placeholder="search"
+                placeholder={t('log.search')}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
             />

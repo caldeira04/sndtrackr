@@ -7,7 +7,7 @@ import {
 } from "@/components/ui/card"
 import { StarIcon } from "lucide-react";
 import Image from 'next/image';
-import { useTranslation } from "react-i18next";
+import { getTranslation } from "@/lib/i18n/server";
 
 interface CardProps {
     username: string;
@@ -20,7 +20,7 @@ interface CardProps {
 }
 
 export function Header({ username, reviewAverage, reviewCount, actualName, profileImage, bio, role }: CardProps) {
-    const { t } = useTranslation()
+    const t = getTranslation()
     return (
         <Card className='min-w-full bg-transparent border-0'>
             <CardHeader className="flex items-center gap-4">

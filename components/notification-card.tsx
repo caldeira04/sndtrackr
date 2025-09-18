@@ -4,6 +4,7 @@ import {
     CardHeader,
     CardTitle,
 } from "@/components/ui/card"
+import { getTranslation } from "@/lib/i18n/server";
 import Image from 'next/image';
 import { useRouter } from "next/navigation";
 
@@ -17,10 +18,9 @@ interface CardProps {
     profileImage: string | null
     role: string
 }
-import { useTranslation } from "react-i18next";
 
 export function NotificationCard({ type, username, profileImage }: CardProps) {
-    const { t } = useTranslation()
+    const t = getTranslation()
     const router = useRouter();
 
     return (

@@ -3,7 +3,7 @@
 import { getSession } from "@/app/actions/session"
 import { NotificationCard } from "@/components/notification-card"
 import { getNotifications, markNotificationsAsSeen } from "@/app/actions/notifications"
-import { getTranslation } from "@/lib/getTranslation"
+import { getTranslation } from "@/lib/i18n/server"
 
 export interface Notification {
     id: number
@@ -20,7 +20,7 @@ export interface Notification {
 }
 
 export default async function Notifications() {
-    const t = await getTranslation()
+    const t = getTranslation()
     const session = await getSession()
     const userId = session?.userId
 

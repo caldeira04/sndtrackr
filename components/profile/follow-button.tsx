@@ -3,8 +3,8 @@
 import { Button } from "@/components/ui/button"
 import { toast } from "sonner"
 import { toggleFollow } from "@/app/actions/follow"
-import { useTranslation } from "react-i18next"
 import { useState, useTransition } from "react"
+import { getTranslation } from "@/lib/i18n/server"
 
 export default function FollowButton({
     initialIsFollowing,
@@ -15,7 +15,7 @@ export default function FollowButton({
     followerId: string,
     followingId: string
 }) {
-    const { t } = useTranslation()
+    const t = getTranslation()
     const [pending, startTransition] = useTransition()
     const [isFollowing, setIsFollowing] = useState<boolean>(initialIsFollowing)
 

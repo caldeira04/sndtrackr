@@ -41,7 +41,8 @@
         "submit": "save changes"
     },
     "explore": {
-        "title": "search for other users"
+        "title": "search for other users",
+        "search": "search"
     },
     "feed": {
         "404": "error finding friend's activity feed",
@@ -49,6 +50,7 @@
     },
     "log": {
         "title": "log a new album",
+        "search": "search",
         "successStart": "review for ",
         "successEnd": " has been created successfully",
         "error": {
@@ -69,12 +71,12 @@
     },
     "profile": {
         "self": "your profile",
-        "other": "{{user.username}}'s profile",
+        "other": "{{username}}'s profile",
         "reviews": "last reviews for this user",
         "follow": {
             "error": "error following user",
-            "follow": "follow",
-            "unfollow": "unfollow"
+            "follow": "unfollow",
+            "unfollow": "follow"
         },
         "followers": {
             "title": "followers",

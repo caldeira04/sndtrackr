@@ -1,12 +1,12 @@
 "use client"
 
-import { useTranslation } from "react-i18next";
 // import ChangeLang from "../components/ChangeLang";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { getTranslation } from "@/lib/i18n/server";
 
 export default function Home() {
-    const { t } = useTranslation();
+    const t = getTranslation();
     return (
         <div className="bg-black text-main min-h-screen flex flex-col">
             {/* Header */}

@@ -20,7 +20,7 @@ export default function Header({ children }: HeaderProps) {
     }
 
     return (
-        <div className="w-full flex justify-between items-center">
+        <div className="m-0 p-0 w-full flex justify-between items-center">
             {children}
             <Popover>
                 <PopoverTrigger asChild>

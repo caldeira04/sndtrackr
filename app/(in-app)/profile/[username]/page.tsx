@@ -7,13 +7,13 @@ import LogoutHeader from "@/components/header"
 import { PrismaClient } from "@prisma/client"
 import { getSession } from "@/app/actions/session"
 import { getUser } from "@/app/actions/users"
-import { getTranslation } from "@/lib/getTranslation"
+import { getTranslation } from "@/lib/i18n/server"
 
 
 const prisma = new PrismaClient()
 
 export default async function Page(props: { params: Promise<{ username: string }> }) {
-    const t = await getTranslation()
+    const t = getTranslation()
     const params = await props.params;
 
     const cookie = await getSession()
@@ -62,15 +62,15 @@ export default async function Page(props: { params: Promise<{ username: string }
 
     })
 
+    const reviewAverage = reviews.reduce((acc, review) => acc + review.rating, 0) / reviews.length
+
     return (
         <div className="w-full flex flex-col gap-4 pb-24">
             {isSelf ? (
                 <LogoutHeader>
-                    <h2 className="text-primary">{isSelf ? t('profile.self') : t('profile.other')}</h2>
-                </LogoutHeader>
+                    <h2 className="text-primary">{t('profile.self')}</h2></LogoutHeader>
             ) : (
-                <h2 className="text-primary">{t('profile.other')}</h2>
-
+                <h2 className="text-primary">{t('profile.other', { username: user.username })}</h2>
             )}
             <Header
                 username={user.username}
@@ -78,7 +78,7 @@ export default async function Page(props: { params: Promise<{ username: string }
                 profileImage={user.profileImage ?? ""}
                 bio={user.bio ?? ""}
                 role={user.role}
-                reviewAverage={(reviews.reduce((acc, review) => acc + review.rating, 0) / reviews.length).toFixed(2)}
+                reviewAverage={reviewAverage.toFixed(2)}
                 reviewCount={reviews.length}
             />
             <Strip>

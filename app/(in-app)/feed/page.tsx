@@ -1,6 +1,6 @@
 import { getFollowingFeed } from "@/app/actions/feed"
 import { FeedCard } from "@/components/feed-card"
-import { useTranslation } from "react-i18next"
+import { getTranslation } from "@/lib/i18n/server"
 
 export interface Review {
     id: number
@@ -20,7 +20,7 @@ export interface Review {
 }
 
 export default async function Feed() {
-    const { t } = useTranslation()
+    const t = getTranslation()
 
     const res = await getFollowingFeed()
     if (!res.success) {

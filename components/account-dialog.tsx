@@ -9,7 +9,7 @@ import {
     DialogTitle,
     DialogTrigger,
 } from "@/components/ui/dialog"
-import { useTranslation } from "react-i18next";
+import { getTranslation } from "@/lib/i18n/server";
 import { Button } from "./ui/button";
 import {
     Form,
@@ -29,9 +29,11 @@ import { registerSchema, loginSchema } from "@/lib/validations/auth";
 import { editSchema } from "@/lib/validations/user";
 import { Textarea } from "./ui/textarea";
 import { editUser } from "@/app/actions/users";
+import { redirect } from "next/navigation";
 
 
 export function RegisterDialog() {
+    const t = getTranslation();
 
     const form = useForm<z.infer<typeof registerSchema>>({
         resolver: zodResolver(registerSchema),
@@ -52,15 +54,14 @@ export function RegisterDialog() {
         formData.append("email", data.email)
         formData.append("password", data.password)
         if (data.profileImage) formData.append("profileImage", data.profileImage)
-
-        const res = await signup(undefined, formData)
-
-        console.log(res)
-        if (res.errors) return toast.error(JSON.stringify(res.errors, null, 2))
-        toast.success(t('register.success'))
+        try {
+            await signup(undefined, formData)
+            toast.success(t('register.success'))
+            redirect('/profile')
+        } catch (error) {
+            console.error(error)
+        }
     }
-
-    const { t } = useTranslation();
 
     return (
         <Dialog>
@@ -174,6 +175,8 @@ export function RegisterDialog() {
 }
 
 export function LoginDialog() {
+    const t = getTranslation();
+
     const form = useForm<z.infer<typeof loginSchema>>({
         resolver: zodResolver(loginSchema),
         defaultValues: {
@@ -184,18 +187,20 @@ export function LoginDialog() {
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     async function onSubmit(data: any) {
+
         const formData = new FormData()
         formData.append("username", data.username)
         formData.append("password", data.password)
 
-        const res = await login(undefined, formData)
+        try {
+            await login(undefined, formData)
+            toast.success(t('login.success'))
+            redirect('/profile')
 
-        console.log(res)
-        if (res.errors) return toast.error(JSON.stringify(res.errors, null, 2))
-        toast.success(t('login.success'))
+        } catch (error) {
+            console.error(error)
+        }
     }
-
-    const { t } = useTranslation();
 
     return (
         <Dialog>
@@ -262,6 +267,8 @@ export function EditDialog({
     actualName,
     bio
 }: EditDialogProps) {
+    const t = getTranslation();
+
     const form = useForm<z.infer<typeof editSchema>>({
         resolver: zodResolver(editSchema),
         defaultValues: {
@@ -285,17 +292,11 @@ export function EditDialog({
         }
 
         toast.success(t('edit.success'))
-        window.location.reload()
+        redirect('/profile')
     }
-
-    function eraseData() {
-        toast.error("data erased")
-    }
-
-    const { t } = useTranslation();
 
     return (
-        <Dialog onOpenChange={eraseData}>
+        <Dialog>
             <DialogTrigger asChild>
                 <Button variant="default"
                     className="w-full"
