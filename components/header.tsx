@@ -1,5 +1,5 @@
 "use client"
-import { EllipsisIcon, Languages, LogOutIcon } from "lucide-react"
+import { EllipsisIcon, LogOutIcon } from "lucide-react"
 import {
     Popover,
     PopoverContent,

@@ -2,7 +2,7 @@ import i18next, { InitOptions } from "i18next"
 import resourcesToBackend from "i18next-resources-to-backend"
 
 const initOptions: InitOptions = {
-    fallbackLng: "en",
+    fallbackLng: "pt",
     supportedLngs: ["en", "pt"],
     defaultNS: "common",
     ns: ["common", "feed", "login"],
@@ -19,7 +19,7 @@ if (!i18next.isInitialized) {
 }
 
 export function getTranslation(ns: string[] = ["common"], lng?: string) {
-    const t = i18next.getFixedT(lng ?? "en", ns)
+    const t = i18next.getFixedT(lng ?? "pt", ns)
     return t
 }
 
