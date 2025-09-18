@@ -37,7 +37,7 @@
         }
     },
     "edit": {
-        "success": "data edited successfully",
+        "success": "profile edited successfully",
         "title": "edit profile",
         "description": "edit your profile",
         "bio": "add a about you section",
@@ -109,10 +109,10 @@
         "nameTooLong": "name is too long",
         "emailInvalid": "please provide a valid email",
         "fileSizeTooLarge": "file size must be less than 5MB",
-        "passwordTooShort": "is too short",
-        "passwordOneLetter": "must contain at least one letter",
-        "passwordOneNumber": "must contain at least one number",
-        "passwordOneSpecial": "must contain at least one special character",
+        "passwordTooShort": "password is too short",
+        "passwordOneLetter": "password must contain at least one letter",
+        "passwordOneNumber": "password must contain at least one number",
+        "passwordOneSpecial": "password must contain at least one special character",
         "reviewTooLong": "review must be at max 256 characters long"
     },
     "follows": {

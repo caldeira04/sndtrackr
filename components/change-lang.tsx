@@ -8,6 +8,7 @@ import {
     PopoverTrigger,
 } from "@/components/ui/popover"
 import { Button } from "./ui/button";
+import { changeLang } from "@/app/actions/change-lang";
 
 export default function ChangeLang() {
     return (
@@ -22,6 +23,7 @@ export default function ChangeLang() {
                     variant="ghost"
                     type="button"
                     className="justify-start items-center"
+                    onClick={() => changeLang("pt")}
                 >
                     <BR />
                     <span>português</span>
@@ -30,6 +32,7 @@ export default function ChangeLang() {
                     variant="ghost"
                     type="button"
                     className="justify-start items-center"
+                    onClick={() => changeLang("en")}
                 >
                     <US />
                     <span>english</span>

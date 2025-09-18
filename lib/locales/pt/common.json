@@ -1,0 +1,135 @@
+{
+    "cancel": "cancelar",
+    "landing": {
+        "pronunciation": "pronunciado 'soundtracker'",
+        "description": "uma rede social para amantes de música",
+        "getStarted": "começar",
+        "whatIs": "o que é sndtrackr?",
+        "subdescription": "sndtrackr conecta os amantes de música através de reviews. registre os álbuns que ouve, avalie-os, escreva as suas ideias e compartilhe com os amigos. é como letterboxd, mas para álbuns.",
+        "features": {
+            "title": "funcionalidades",
+            "f1": "feed de atividade de amigos com últimas reivews",
+            "f2": "perfil com estatísticas e avaliações",
+            "f3": "pesquisa de álbuns via integração com spotify",
+            "f4": "sistema de avaliação detalhado com reviews"
+        },
+        "greet": "feito com ❤ por"
+    },
+    "register": {
+        "title": "criar conta",
+        "description": "crie sua conta",
+        "success": "sua conta foi criada com sucesso",
+        "form": {
+            "username": "nome de usuário",
+            "actualName": "nome real",
+            "email": "email",
+            "password": "senha"
+        }
+    },
+    "login": {
+        "prompt": "já tem uma conta?",
+        "title": "entrar",
+        "description": "entre na sua conta",
+        "success": "entrou com sucesso",
+        "submit": "entrar",
+        "error": {
+            "invalid": "nome de usuário ou senha inválidos"
+        }
+    },
+    "edit": {
+        "success": "perfil editado com sucesso",
+        "title": "editar perfil",
+        "description": "edite seu perfil",
+        "bio": "adicione uma seção sobre você",
+        "submit": "salvar alterações"
+    },
+    "explore": {
+        "title": "buscar outros usuários",
+        "search": "pesquisar"
+    },
+    "feed": {
+        "title": "feed de atividade de amigos",
+        "error": {
+            "404": "erro ao buscar feed de atividade de amigos",
+            "session": "você deve estar logado para ver o feed de atividade de amigos"
+        }
+    },
+    "log": {
+        "title": "registre um novo álbum",
+        "search": "pesquisar",
+        "successStart": "review para ",
+        "successEnd": " foi criada com sucesso",
+        "error": {
+            "notSelected": "você deve selecionar um álbum para fazer a review",
+            "session": "você deve estar logado para fazer isso",
+            "existing": "você já fez uma review deste álbum",
+            "fetch": "erro ao buscar review",
+            "user": "usuário não encontrado",
+            "404": "review não encontrada"
+        },
+        "rating": "avaliação",
+        "reviewText": "escreva sua review",
+        "submit": "enviar"
+    },
+    "notifications": {
+        "error": {
+            "auth": "você deve estar logado para ver as notificações",
+            "fetch": "erro ao buscar notificações"
+        },
+        "empty": "sem notificações",
+        "title": "notificações",
+        "follow": "seguiu você"
+    },
+    "profile": {
+        "self": "seu perfil",
+        "other": "perfil de {{username}}",
+        "reviews": "últimas reviews para este usuário",
+        "follow": {
+            "error": "erro ao seguir usuário",
+            "follow": "deixar de seguir",
+            "unfollow": "seguir"
+        },
+        "followers": {
+            "title": "seguidores",
+            "description": "usuários que seguem este usuário"
+        },
+        "following": {
+            "title": "seguindo",
+            "description": "usuários que este usuário segue"
+        },
+        "aka": "vulgo",
+        "totalReviews": "total de reviews",
+        "averageRating": "avaliação média",
+        "logout": "sair",
+        "logoff": "saiu com sucesso"
+    },
+    "forms": {
+        "usernameTooShort": "nome de usuário muito curto",
+        "usernameTooLong": "nome de usuário muito longo",
+        "nameTooLong": "nome muito longo",
+        "emailInvalid": "por favor, insira um email válido",
+        "fileSizeTooLarge": "o tamanho do arquivo deve ser menor que 5MB",
+        "passwordTooShort": "senha muito curta",
+        "passwordOneLetter": "senha deve conter pelo menos uma letra",
+        "passwordOneNumber": "senha deve conter pelo menos um número",
+        "passwordOneSpecial": "senha deve conter pelo menos um caractere especial",
+        "reviewTooLong": "review deve ter no máximo 256 caracteres"
+    },
+    "follows": {
+        "status": {
+            "followed": "seguiu",
+            "unfollowed": "deixou de seguir"
+        },
+        "error": {
+            "session": "você deve estar logado para seguir",
+            "followYourself": "você não pode seguir você mesmo"
+        }
+    },
+    "users": {
+        "error": {
+            "session": "você deve estar logado para fazer isso",
+            "fetch": "erro ao buscar usuários",
+            "user": "usuário não encontrado"
+        }
+    }
+}
