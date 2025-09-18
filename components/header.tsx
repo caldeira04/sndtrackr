@@ -1,5 +1,5 @@
 "use client"
-import { EllipsisIcon, LogOutIcon } from "lucide-react"
+import { EllipsisIcon, Languages, LogOutIcon } from "lucide-react"
 import {
     Popover,
     PopoverContent,
@@ -31,7 +31,7 @@ export default function Header({ children }: HeaderProps) {
                         <EllipsisIcon />
                     </Button>
                 </PopoverTrigger>
-                <PopoverContent className="flex gap-2 p-0 border-0">
+                <PopoverContent className="flex flex-col gap-2 p-0 border-0">
                     <Button
                         variant="ghost"
                         type="button"
@@ -39,7 +39,7 @@ export default function Header({ children }: HeaderProps) {
                         onClick={handleLogout}
                     >
                         <span><LogOutIcon /></span>
-                        <span>logout</span>
+                        <span>{t('profile.logout')}</span>
                     </Button>
                 </PopoverContent>
             </Popover>
