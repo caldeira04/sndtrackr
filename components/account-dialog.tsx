@@ -54,15 +54,16 @@ export function RegisterDialog() {
         formData.append("email", data.email)
         formData.append("password", data.password)
         if (data.profileImage) formData.append("profileImage", data.profileImage)
-        try {
-            await signup(undefined, formData)
-            toast.success(t('register.success'))
-        } catch (error) {
-            console.error(error)
-        } finally {
-            redirect('/profile')
+
+        const res = await signup(undefined, formData)
+
+        if (!res.success) {
+            toast.error(JSON.stringify(res.errors, null, 2))
+            return
         }
 
+        toast.success(t('register.success'))
+        redirect('/profile')
     }
 
     return (
@@ -194,15 +195,14 @@ export function LoginDialog() {
         formData.append("username", data.username)
         formData.append("password", data.password)
 
-        try {
-            await login(undefined, formData)
-            toast.success(t('login.success'))
 
-        } catch (error) {
-            console.error(error)
-        } finally {
-            redirect(`/feed/`)
+        const res = await login(undefined, formData)
+        if (!res.success) {
+            toast.error(res.errors?.password)
+            return
         }
+        toast.success(t('login.success'))
+        redirect(`/feed/`)
     }
 
     return (

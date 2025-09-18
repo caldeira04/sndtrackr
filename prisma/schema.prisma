@@ -79,7 +79,7 @@ model Follow {
     followerId  String
     followingId String
     follower    User?  @relation("Followers", fields: [followerId], references: [id], onDelete: Cascade)
-    following   User?  @relation("Following", fields: [followingId], references: [id])
+    following   User?  @relation("Following", fields: [followingId], references: [id], onDelete: Cascade)
 
     @@unique([followerId, followingId])
     @@index([followerId])
