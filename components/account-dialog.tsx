@@ -57,10 +57,12 @@ export function RegisterDialog() {
         try {
             await signup(undefined, formData)
             toast.success(t('register.success'))
-            redirect('/profile')
         } catch (error) {
             console.error(error)
+        } finally {
+            redirect('/profile')
         }
+
     }
 
     return (
@@ -195,10 +197,11 @@ export function LoginDialog() {
         try {
             await login(undefined, formData)
             toast.success(t('login.success'))
-            redirect('/profile')
 
         } catch (error) {
             console.error(error)
+        } finally {
+            redirect(`/feed/`)
         }
     }
 

@@ -8,15 +8,18 @@ import {
 import { Button } from "./ui/button"
 import { toast } from "sonner"
 import { deleteSession } from "@/app/actions/session"
+import { getTranslation } from "@/lib/i18n/server"
 
 interface HeaderProps {
     children: React.ReactNode
 }
 
 export default function Header({ children }: HeaderProps) {
+    const t = getTranslation()
+
     function handleLogout() {
         deleteSession()
-        toast("logoff")
+        toast.success(t('profile.logoff'))
     }
 
     return (

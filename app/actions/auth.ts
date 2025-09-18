@@ -4,7 +4,9 @@ import { registerSchema, formState, loginSchema } from '@/lib/validations/auth'
 import { PrismaClient } from "@prisma/client"
 import { v2 as cloudinary } from 'cloudinary'
 import { createSession } from "@/app/actions/session"
-import { redirect } from "next/navigation"
+import { getTranslation } from "@/lib/i18n/server"
+
+const t = getTranslation()
 
 cloudinary.config({
     cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -62,7 +64,7 @@ export async function signup(state: formState, formData: FormData) {
             actualName: actualName ? actualName : "",
             email,
             password: hashedPassword,
-            profileImage: imageUrl ? imageUrl : "https://placehold.jp/150x150.png",
+            profileImage: imageUrl ?? "https://placehold.jp/150x150.png",
         },
     })
 
@@ -95,7 +97,7 @@ export async function login(state: formState, formData: FormData) {
     if (!user) {
         return {
             errors: {
-                username: "Invalid username or password",
+                username: t('login.error.invalid'),
             }
         }
     }
@@ -105,7 +107,7 @@ export async function login(state: formState, formData: FormData) {
     if (!isPasswordValid) {
         return {
             errors: {
-                password: "Invalid username or password",
+                password: t('login.error.invalid'),
             }
         }
     }
@@ -113,5 +115,6 @@ export async function login(state: formState, formData: FormData) {
     await createSession(String(user.id), user.username)
     return {
         success: true,
+        data: user.username
     }
 }

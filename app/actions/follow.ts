@@ -1,14 +1,16 @@
 "use server"
 
 import { PrismaClient } from "@prisma/client"
+import { getTranslation } from "@/lib/i18n/server"
 
 const prisma = new PrismaClient()
+const t = getTranslation()
 
 export async function toggleFollow(followerId: string, followingId: string) {
-    if (!followerId) throw new Error("you must be logged in to follow")
+    if (!followerId) throw new Error(t('follows.error.session'))
 
     if (followerId === followingId) {
-        throw new Error("you can't follow yourself")
+        throw new Error(t('follows.error.followYourself'))
     }
 
     const existingFollow = await prisma.follow.findUnique({
@@ -27,7 +29,7 @@ export async function toggleFollow(followerId: string, followingId: string) {
             }
         })
         return {
-            status: "unfollowed",
+            status: t('follows.status.unfollowed'),
             success: true
         }
 
@@ -58,7 +60,7 @@ export async function toggleFollow(followerId: string, followingId: string) {
         }
 
         return {
-            status: "followed",
+            status: t('follows.status.followed'),
             success: true
         }
     }

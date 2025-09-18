@@ -3,8 +3,10 @@
 import { PrismaClient } from "@prisma/client"
 import { formSchema } from "@/lib/validations/review"
 import { getSession } from "./session"
+import { getTranslation } from "@/lib/i18n/server"
 
 const prisma = new PrismaClient()
+const t = getTranslation()
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function createReview(formData: FormData, body: any) {
@@ -12,7 +14,7 @@ export async function createReview(formData: FormData, body: any) {
     if (!session) {
         return {
             errors: {
-                "session": "You must be logged in to create a review"
+                "session": t('log.error.session')
             }
         }
     }
@@ -42,7 +44,7 @@ export async function createReview(formData: FormData, body: any) {
     if (existing) {
         return {
             errors: {
-                "review": "you have already reviewed this album"
+                "review": t('log.error.existing')
             }
         }
     }
@@ -77,7 +79,7 @@ export async function createReview(formData: FormData, body: any) {
     if (!user) {
         return {
             errors: {
-                "user": "User not found"
+                "user": t('log.error.user')
             }
         }
     }
@@ -93,22 +95,17 @@ export async function getReview(reviewId: string) {
     const session = await getSession()
     if (!session) {
         return {
-            errors: {
-                "session": "You must be logged in to get a review"
-            }
+            errors: t('log.error.session')
         }
     }
     const userId = session.userId
     if (!userId) {
         return {
-            errors: {
-                "session": "You must be logged in to get a review"
-            }
+            errors: t('log.error.session')
         }
     }
 
     try {
-
         const review = await prisma.post.findUnique({
             where: {
                 id: Number(reviewId)
@@ -129,7 +126,7 @@ export async function getReview(reviewId: string) {
 
         if (!review) return {
             errors: {
-                "review": "Review not found"
+                "review": t('log.error.404')
             }
         }
 
@@ -146,7 +143,7 @@ export async function getReview(reviewId: string) {
 
         if (!user) return {
             errors: {
-                "user": "User not found"
+                "user": t('log.error.user')
             }
         }
 
@@ -162,7 +159,7 @@ export async function getReview(reviewId: string) {
         console.error(error)
         return {
             errors: {
-                "database": "Something went wrong while fetching review"
+                "database": t('log.error.fetch')
             }
         }
     }
@@ -174,7 +171,7 @@ export async function editReview(formData: FormData, reviewId: string) {
     if (!session) {
         return {
             errors: {
-                "session": "You must be logged in to edit a review"
+                "session": t('log.error.session')
             }
         }
     }
@@ -208,7 +205,7 @@ export async function editReview(formData: FormData, reviewId: string) {
         console.error(error)
         return {
             errors: {
-                "database": "Something went wrong while editing review"
+                "database": t('log.error.fetch')
             }
         }
     }
@@ -219,7 +216,7 @@ export async function deleteReview(reviewId: string) {
     if (!session) {
         return {
             errors: {
-                "session": "You must be logged in to delete a review"
+                "session": t('log.error.session')
             }
         }
     } else {

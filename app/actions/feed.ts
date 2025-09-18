@@ -2,19 +2,20 @@
 
 import { PrismaClient } from "@prisma/client"
 import { getSession } from "./session"
+import { getTranslation } from "@/lib/i18n/server"
 
 const prisma = new PrismaClient()
+const t = getTranslation()
 
 export async function getFollowingFeed() {
     const session = await getSession()
     if (!session) {
         return {
             errors: {
-                "session": "You must be logged in to get feed"
+                "session": t('feed.error.session')
             }
         }
     }
-
 
     const userId = session.userId
 

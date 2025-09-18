@@ -2,14 +2,17 @@
 
 import { PrismaClient } from "@prisma/client"
 import { getSession } from "./session"
+import { getTranslation } from "@/lib/i18n/server"
+
 const prisma = new PrismaClient()
+const t = getTranslation()
 
 export async function getNotifications() {
     const session = await getSession()
     if (!session) {
         return {
             errors: {
-                "session": "You must be logged in to get notifications"
+                "session": t('notifications.error.auth')
             }
         }
     }
@@ -18,7 +21,7 @@ export async function getNotifications() {
     if (!userId) {
         return {
             errors: {
-                "session": "You must be logged in to get notifications"
+                "session": t('notifications.error.auth')
             }
         }
     }
@@ -56,7 +59,7 @@ export async function getNotifications() {
         console.error(error)
         return {
             errors: {
-                "database": "Something went wrong while fetching notifications"
+                "database": t('notifications.error.fetch')
             }
         }
     }
@@ -67,7 +70,7 @@ export async function markNotificationsAsSeen() {
     if (!session) {
         return {
             errors: {
-                "session": "You must be logged in to mark notifications as seen"
+                "session": t('notifications.error.auth')
             }
         }
     }
@@ -76,7 +79,7 @@ export async function markNotificationsAsSeen() {
     if (!userId) {
         return {
             errors: {
-                "session": "You must be logged in to mark notifications as seen"
+                "session": t('notifications.error.auth')
             }
         }
     }
@@ -100,7 +103,7 @@ export async function markNotificationsAsSeen() {
         console.error(error)
         return {
             errors: {
-                "database": "Something went wrong while marking notifications as seen"
+                "database": t('notifications.error.fetch')
             }
         }
     }
@@ -111,7 +114,7 @@ export async function getUnseen() {
     if (!session) {
         return {
             errors: {
-                "session": "You must be logged in to get unseen notifications"
+                "session": t('notifications.error.auth')
             }
         }
     }
@@ -119,7 +122,7 @@ export async function getUnseen() {
     if (!userId) {
         return {
             errors: {
-                "session": "You must be logged in to get unseen notifications"
+                "session": t('notifications.error.auth')
             }
         }
     }
@@ -145,7 +148,7 @@ export async function getUnseen() {
         console.error(error)
         return {
             errors: {
-                "database": "Something went wrong while fetching unseen notifications"
+                "database": t('notifications.error.fetch')
             }
         }
     }

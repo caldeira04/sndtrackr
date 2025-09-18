@@ -31,7 +31,10 @@
         "title": "log in",
         "description": "log in to your account",
         "success": "logged in successfully!",
-        "submit": "log in"
+        "submit": "log in",
+        "error": {
+            "invalid": "invalid username or password"
+        }
     },
     "edit": {
         "success": "data edited successfully",
@@ -45,8 +48,11 @@
         "search": "search"
     },
     "feed": {
-        "404": "error finding friend's activity feed",
-        "title": "friend's activity feed"
+        "title": "friend's activity feed",
+        "error": {
+            "404": "error finding friend's activity feed",
+            "session": "you must be logged in to view friend's activity feed"
+        }
     },
     "log": {
         "title": "log a new album",
@@ -54,7 +60,12 @@
         "successStart": "review for ",
         "successEnd": " has been created successfully",
         "error": {
-            "notSelected": "you must select an album to review"
+            "notSelected": "you must select an album to review",
+            "session": "you must be logged in to do this",
+            "existing": "you have already reviewed this album",
+            "fetch": "error fetching review",
+            "user": "user not found",
+            "404": "review not found"
         },
         "rating": "rating",
         "reviewText": "write your review",
@@ -88,6 +99,36 @@
         },
         "aka": "a.k.a.",
         "totalReviews": "total reviews",
-        "averageRating": "average rating"
+        "averageRating": "average rating",
+        "logoff": "logged out successfully"
+    },
+    "forms": {
+        "usernameTooShort": "username is too short",
+        "usernameTooLong": "username is too long",
+        "nameTooLong": "name is too long",
+        "emailInvalid": "please provide a valid email",
+        "fileSizeTooLarge": "file size must be less than 5MB",
+        "passwordTooShort": "is too short",
+        "passwordOneLetter": "must contain at least one letter",
+        "passwordOneNumber": "must contain at least one number",
+        "passwordOneSpecial": "must contain at least one special character",
+        "reviewTooLong": "review must be at max 256 characters long"
+    },
+    "follows": {
+        "status": {
+            "followed": "followed",
+            "unfollowed": "unfollowed"
+        },
+        "error": {
+            "session": "you must be logged in to follow",
+            "followYourself": "you can't follow yourself"
+        }
+    },
+    "users": {
+        "error": {
+            "session": "you must be logged in to do this",
+            "fetch": "error fetching users",
+            "user": "user not found"
+        }
     }
 }

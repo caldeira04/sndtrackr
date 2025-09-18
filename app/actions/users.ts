@@ -4,6 +4,7 @@ import { PrismaClient } from "@prisma/client"
 import { getSession } from "./session"
 import { editSchema } from "@/lib/validations/user"
 import { v2 as cloudinary } from 'cloudinary'
+import { getTranslation } from "@/lib/i18n/server"
 
 cloudinary.config({
     cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -12,13 +13,14 @@ cloudinary.config({
 })
 
 const prisma = new PrismaClient()
+const t = getTranslation()
 
 export async function getUser(username: string) {
     const session = await getSession()
     if (!session) {
         return {
             errors: {
-                "session": "You must be logged in to get user"
+                "session": t('users.error.session')
             }
         }
     }
@@ -62,7 +64,7 @@ export async function getUser(username: string) {
         if (!user) {
             return {
                 errors: {
-                    "user": "User not found"
+                    "user": t('users.error.user')
                 }
             }
         }
@@ -84,7 +86,7 @@ export async function getUser(username: string) {
         console.error(error)
         return {
             errors: {
-                "database": "Something went wrong while fetching user"
+                "database": t('users.error.fetch')
             }
         }
     }
@@ -95,7 +97,7 @@ export async function getUsers(query: string) {
     if (!session) {
         return {
             errors: {
-                "session": "You must be logged in to get users"
+                "session": t('users.error.session')
             }
         }
     }
@@ -139,7 +141,7 @@ export async function editUser(formData: FormData) {
     if (!session) {
         return {
             errors: {
-                "session": "You must be logged in to edit user"
+                "session": t('users.error.session')
             }
         }
     }
@@ -203,7 +205,7 @@ export async function editUser(formData: FormData) {
         console.error(error)
         return {
             errors: {
-                "database": "Something went wrong while editing user"
+                "database": t('users.error.fetch')
             }
         }
     }
