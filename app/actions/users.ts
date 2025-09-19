@@ -136,6 +136,48 @@ export async function getUsers(query: string) {
     }
 }
 
+export async function adminGetUsers() {
+    const session = await getSession()
+    if (!session) {
+        return {
+            errors: {
+                "session": t('users.error.session')
+            }
+        }
+    }
+
+    if (session.role !== "admin") {
+        return {
+            errors: {
+                "notAdmin": t('admin.notAdmin')
+            }
+        }
+    }
+
+    const users = await prisma.user.findMany({
+        select: {
+            username: true,
+            email: true,
+            role: true,
+            id: true,
+            createdAt: true,
+            _count: {
+                select: {
+                    posts: true
+                }
+            }
+        },
+        orderBy: {
+            createdAt: "desc"
+        }
+    })
+
+    return {
+        success: true,
+        data: users
+    }
+}
+
 export async function editUser(formData: FormData) {
     const session = await getSession()
     if (!session) {

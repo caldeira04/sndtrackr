@@ -53,4 +53,5 @@ export type SessionPayload = {
     userId: string
     username: string
     expiresAt: Date
+    role: string
 }

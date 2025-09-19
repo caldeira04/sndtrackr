@@ -33,6 +33,8 @@ export default async function Page(props: { params: Promise<{ username: string }
 
     const isSelf = res.isSelf
 
+    const isAdmin = cookie?.role === "admin"
+
     const isFollowing = !!user.followers?.find(f => f.follower?.id === viewerId)
 
     const followerList = user.followers
@@ -94,6 +96,7 @@ export default async function Page(props: { params: Promise<{ username: string }
                 </div>
                 <Buttons
                     isSelf={isSelf ?? false}
+                    isAdmin={isAdmin ?? false}
                     isFollowing={isFollowing}
                     followerId={String(cookie?.userId)}
                     followingId={String(user.id)}

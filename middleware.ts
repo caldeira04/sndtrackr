@@ -6,6 +6,7 @@ const protectedRoutes = [
     '/log',
     '/explore',
     '/feed',
+    '/admin'
 ]
 
 const publicRoutes = [

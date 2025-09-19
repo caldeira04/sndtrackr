@@ -65,10 +65,13 @@ export async function signup(state: formState, formData: FormData) {
             email,
             password: hashedPassword,
             profileImage: imageUrl ?? "https://placehold.jp/150x150.png",
+            role: "user",
         },
     })
 
-    await createSession(String(data.id), username)
+    const role = "user"
+
+    await createSession(String(data.id), username, role)
     return {
         success: true,
     }
@@ -92,6 +95,12 @@ export async function login(state: formState, formData: FormData) {
         where: {
             username
         },
+        select: {
+            id: true,
+            username: true,
+            password: true,
+            role: true
+        }
     })
 
     if (!user) {
@@ -112,7 +121,7 @@ export async function login(state: formState, formData: FormData) {
         }
     }
 
-    await createSession(String(user.id), user.username)
+    await createSession(String(user.id), user.username, user.role)
     return {
         success: true,
         data: user.username

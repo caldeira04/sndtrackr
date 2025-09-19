@@ -132,5 +132,8 @@
             "fetch": "erro ao buscar usuários",
             "user": "usuário não encontrado"
         }
+    },
+    "admin": {
+        "notAdmin": "acesso restrito à administradores"
     }
 }
