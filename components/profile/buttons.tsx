@@ -28,7 +28,7 @@ export default async function Buttons({
                     />
                 </div>
             )}
-            {isAdmin && (
+            {isAdmin && isSelf && (
                 <div className="flex flex-col gap-2 w-full py-2">
                     <Button variant="outline" asChild>
                         <Link

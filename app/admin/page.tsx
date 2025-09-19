@@ -31,8 +31,6 @@ export default async function Page() {
         return <div>error fetching users</div>
     }
 
-    console.log(users.data)
-
     return (
         <div className="m-auto w-full h-full flex flex-col items-center justify-center gap-4 p-4">
             <div className="flex items-center w-full">
@@ -60,7 +58,11 @@ export default async function Page() {
                 <TableBody>
                     {users.data.map((user) => (
                         <TableRow key={user.id}>
-                            <TableCell>{user.username}</TableCell>
+                            <TableCell>
+                                <Link href={`/profile/${user.username}`}>
+                                    {user.username}
+                                </Link>
+                            </TableCell>
                             <TableCell>{user.email}</TableCell>
                             <TableCell>{user.role}</TableCell>
                             <TableCell>{new Date(user.createdAt).toLocaleDateString()}</TableCell>
