@@ -4,19 +4,25 @@ import { Button } from "./ui/button"
 import { toast } from "sonner"
 import { deleteReview } from "@/app/actions/review"
 import { useRouter } from "next/navigation"
+import { useState } from "react"
 
 export function ReviewButtons({ reviewId }: { reviewId: string }) {
     const router = useRouter()
+    const [isDeleting, setIsDeleting] = useState<boolean>(false)
 
     function handleDelete() {
-        try {
-            deleteReview(reviewId)
-            toast("review deleted successfully.")
-            router.push(`/profile`)
+        if (isDeleting) {
+            try {
+                deleteReview(reviewId)
+                toast("review deleted successfully.")
+                router.push(`/profile`)
 
-        } catch (error) {
-            console.error(error)
-            toast.error("error deleting review.")
+            } catch (error) {
+                console.error(error)
+                toast.error("error deleting review.")
+            }
+        } else {
+            setIsDeleting(!isDeleting)
         }
     }
 
@@ -44,8 +50,10 @@ export function ReviewButtons({ reviewId }: { reviewId: string }) {
             </Button>
             <div className="flex gap-2 justify-end">
                 <Button variant="outline" onClick={handleEdit}>edit review</Button>
-                <Button variant="destructive" onClick={handleDelete}>delete review</Button>
+                <Button variant="destructive" onClick={handleDelete}>
+                    {isDeleting ? "confirm delete?" : "delete review"}
+                </Button>
             </div>
-        </div>
+        </div >
     )
 }

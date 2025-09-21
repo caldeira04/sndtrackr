@@ -135,5 +135,10 @@
     },
     "admin": {
         "notAdmin": "acesso restrito à administradores"
+    },
+    "review": {
+        "open": "abrir no spotify",
+        "edit": "editar review",
+        "delete": "excluir review"
     }
 }
