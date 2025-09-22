@@ -44,7 +44,7 @@ export function FeedCard({ id, username, profileImage, role, rating, albumImage,
                                 alt={username}
                                 width={50}
                                 height={50}
-                                className='rounded-full'
+                                className='rounded-full w-14 h-14'
                             />
                             <div>
                                 <CardTitle className='font-normal text-sm flex items-center gap-2'>
