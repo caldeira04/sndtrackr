@@ -33,12 +33,11 @@ export function ExportedReview({ year, profileImage, rating, albumName, artistNa
         if (!containerRef.current) return
 
         try {
-            const dataUrl = await toPng(containerRef.current, {
-                skipFonts: true,
-                style: {
-                    fontFamily: "sans-serif",
-                }
-            })
+            const dataUrl = await toPng(containerRef.current,
+                {
+                    skipFonts: true,
+                    fontEmbedCSS: `@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap')`
+                })
             setSrc(dataUrl)
 
         } catch (err) {
@@ -48,7 +47,7 @@ export function ExportedReview({ year, profileImage, rating, albumName, artistNa
 
     return (
         <>
-            <div style={{ position: "absolute", left: "-9999px", top: "-9999px" }}>
+            <div style={{ position: "absolute", left: "-9999px", top: "-9999px", fontFamily: "Inter, sans-serif" }}>
                 <div ref={containerRef} className="bg-card py-[250px] px-[150px] justify-between flex flex-col items-center w-[1080px] h-[1920px]">
                     <Image
                         src={profileImage}
