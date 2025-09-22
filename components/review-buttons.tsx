@@ -4,9 +4,15 @@ import { Button } from "./ui/button"
 import { toast } from "sonner"
 import { deleteReview } from "@/app/actions/review"
 import { useRouter } from "next/navigation"
-import { useState } from "react"
+import { RefObject, useState } from "react"
+import { ExportedReviewHandle } from "./exported-review"
 
-export function ReviewButtons({ reviewId }: { reviewId: string }) {
+interface ReviewButtonsProps {
+    reviewId: string;
+    reviewRef?: RefObject<ExportedReviewHandle | null>;
+}
+
+export function ReviewButtons({ reviewId, reviewRef }: ReviewButtonsProps) {
     const router = useRouter()
     const [isDeleting, setIsDeleting] = useState<boolean>(false)
 
@@ -40,7 +46,7 @@ export function ReviewButtons({ reviewId }: { reviewId: string }) {
     }
 
     function handleShare() {
-        toast.error("work in progress!")
+        reviewRef?.current?.exportImage()
     }
 
     return (

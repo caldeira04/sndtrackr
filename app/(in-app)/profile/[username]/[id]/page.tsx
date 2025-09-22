@@ -35,6 +35,7 @@ export default async function Page(props: { params: Promise<{ username: string, 
                 </Button>
             </Link>
             <ReviewDetails
+                reviewId={String(params.id)}
                 albumLink={review.albumLink!}
                 albumImage={review.albumImage}
                 albumName={review.albumName}
@@ -46,14 +47,8 @@ export default async function Page(props: { params: Promise<{ username: string, 
                 username={user.username}
                 profileImage={user.profileImage ?? ""}
                 role={user.role}
+                isSelf={isSelf}
             />
-            {
-                isSelf && (
-                    <ReviewButtons
-                        reviewId={String(review.id)}
-                    />
-                )
-            }
         </div >
     )
 }

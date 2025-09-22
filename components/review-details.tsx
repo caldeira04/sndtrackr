@@ -1,3 +1,4 @@
+"use client"
 import {
     Card,
     CardContent,
@@ -7,8 +8,12 @@ import Image from 'next/image';
 import { StarIcon } from 'lucide-react';
 import { Button } from "./ui/button";
 import Link from "next/link";
+import { ExportedReview, ExportedReviewHandle } from "./exported-review";
+import { useRef } from "react";
+import { ReviewButtons } from "./review-buttons";
 
 interface CardProps {
+    reviewId: string
     albumLink: string;
     albumImage: string;
     albumName: string;
@@ -20,6 +25,7 @@ interface CardProps {
     username: string;
     profileImage: string;
     role: string;
+    isSelf: boolean
 }
 
 interface ProfileProps {
@@ -52,6 +58,7 @@ function ProfileDetails({ username, profileImage, role }: ProfileProps) {
 }
 
 export function ReviewDetails({
+    reviewId,
     albumLink,
     albumImage,
     albumName,
@@ -63,7 +70,10 @@ export function ReviewDetails({
     username,
     profileImage,
     role,
+    isSelf
 }: CardProps) {
+    const reviewRef = useRef<ExportedReviewHandle | null>(null)
+
     return (
         <Card className='min-w-full max-h-full bg-transparent border-0'>
             <CardHeader className="flex items-center gap-4">
@@ -102,7 +112,27 @@ export function ReviewDetails({
                     ))}
                 </div>
                 <p className="text-main whitespace-pre-wrap">{reviewText}</p>
+                {
+                    isSelf && (
+                        <ReviewButtons
+                            reviewRef={reviewRef}
+                            reviewId={String(reviewId)}
+                        />
+                    )
+                }
             </CardContent>
+            <div className="absolute left-[-9999px] top-[-9999px]">
+                <ExportedReview
+                    albumImage={albumImage}
+                    albumName={albumName}
+                    artistName={artistName}
+                    rating={rating}
+                    profileImage={profileImage}
+                    year={year}
+                    username={username}
+                    ref={reviewRef}
+                />
+            </div>
         </Card>
     )
 }
