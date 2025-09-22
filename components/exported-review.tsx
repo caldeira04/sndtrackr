@@ -13,6 +13,7 @@ import { ShareIcon, StarIcon } from "lucide-react"
 import { useRef, useState } from "react"
 import { Button } from "./ui/button"
 import Image from "next/image"
+import Link from "next/link"
 
 interface ExportedReviewProps {
     profileImage: string
@@ -93,6 +94,14 @@ export function ExportedReview({ year, profileImage, rating, albumName, artistNa
                     {src &&
                         <img src={src} alt="exported review" className="border-1" />
                     }
+                    <DialogFooter>
+                        <Button asChild>
+                            <Link download={`${albumName} - ${artistName} (${year}) - sndtrackr.png`} href={src}>
+                                <ShareIcon />
+                                baixar imagem
+                            </Link>
+                        </Button>
+                    </DialogFooter>
                 </DialogContent>
             </Dialog>
         </>

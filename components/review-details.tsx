@@ -31,27 +31,31 @@ interface ProfileProps {
     username: string;
     profileImage: string;
     role: string;
+    children: React.ReactNode
 }
 
-function ProfileDetails({ username, profileImage, role }: ProfileProps) {
+function ProfileDetails({ username, profileImage, role, children }: ProfileProps) {
     return (
-        <Link href={`/profile/${username}`} className='flex items-center justify-start gap-4 w-full'>
-            <Image
-                className="rounded-md object-cover"
-                src={profileImage}
-                alt={`${username}'s profile image`}
-                width={48}
-                height={48}
-            />
-            <div className="flex items-center gap-2">
-                {role === "admin" && (
-                    <StarIcon fill="#fdc700"
-                        className="text-yellow-400"
-                        size={16}
-                    />
-                )}
-                <span>{username}</span>
+        <Link href={`/profile/${username}`} className='flex items-center justify-between gap-4 w-full'>
+            <div className="flex items-center gap-3">
+                <Image
+                    className="rounded-md object-cover w-13 h-13"
+                    src={profileImage}
+                    alt={`${username}'s profile image`}
+                    width={48}
+                    height={48}
+                />
+                <div className="flex items-center gap-2">
+                    {role === "admin" && (
+                        <StarIcon fill="#fdc700"
+                            className="text-yellow-400"
+                            size={16}
+                        />
+                    )}
+                    <span>{username}</span>
+                </div>
             </div>
+            {children}
         </Link>
     )
 }
@@ -71,6 +75,11 @@ export function ReviewDetails({
     role,
     isSelf
 }: CardProps) {
+    const timeAgo = new Date(createdAt).toLocaleDateString('pt', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+    })
 
     return (
         <Card className='min-w-full max-h-full bg-transparent border-0'>
@@ -79,8 +88,9 @@ export function ReviewDetails({
                     role={role}
                     profileImage={profileImage}
                     username={username}
-                />
-                <span className="opacity-50">{new Date(createdAt).toLocaleDateString()}</span>
+                >
+                    <span className="opacity-50">{timeAgo}</span>
+                </ProfileDetails>
             </CardHeader>
             <CardContent className="flex flex-col gap-4">
                 <div className="flex flex-col gap-4 items-center justify-center">
