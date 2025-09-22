@@ -46,11 +46,17 @@ export const ExportedReview = forwardRef<ExportedReviewHandle, ExportedReviewPro
             <div className="flex flex-col items-center justify-center gap-6 w-full">
                 <div className="flex flex-col items-center font-bold gap-4">
                     <img src={profileImage} alt="profile image"
+                        crossOrigin="anonymous"
                         className="rounded-full object-cover w-20 h-20"
                     />
                     <h2>{username}</h2>
                 </div>
-                <img src={albumImage} alt="album cover" width={(540 / 1.4)} height={0} />
+                <img
+                    crossOrigin="anonymous"
+                    src={albumImage}
+                    alt="album cover"
+                    width={(540 / 1.4)}
+                    height={0} />
                 <span className="font-bold text-center text-4xl">{albumName}</span>
                 <span className="text-2xl">{artistName} ({year})</span>
                 <div className="flex items-center">
