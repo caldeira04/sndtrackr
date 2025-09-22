@@ -1,7 +1,6 @@
 "use client"
 import { toPng } from "html-to-image"
 import { StarIcon } from "lucide-react"
-import Image from "next/image"
 import { forwardRef, useImperativeHandle, useRef } from "react"
 
 interface ExportedReviewProps {
@@ -45,7 +44,9 @@ export const ExportedReview = forwardRef<ExportedReviewHandle, ExportedReviewPro
         <div ref={containerRef} className="bg-card flex flex-col items-center justify-center w-[540px] h-[880px] border-2">
             <div className="flex flex-col items-center justify-center gap-6 w-full">
                 <div className="flex flex-col items-center font-bold gap-4">
-                    <img src={profileImage} alt="profile image"
+                    <img
+                        src={`/api/image-proxy?url=${encodeURIComponent(profileImage)}`}
+                        alt="profile image"
                         crossOrigin="anonymous"
                         className="rounded-full object-cover w-20 h-20"
                     />
@@ -53,7 +54,7 @@ export const ExportedReview = forwardRef<ExportedReviewHandle, ExportedReviewPro
                 </div>
                 <img
                     crossOrigin="anonymous"
-                    src={albumImage}
+                    src={`/api/image-proxy?url=${encodeURIComponent(albumImage)}`}
                     alt="album cover"
                     width={(540 / 1.4)}
                     height={0} />

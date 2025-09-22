@@ -121,16 +121,18 @@ export function ReviewDetails({
                     )
                 }
             </CardContent>
-            <ExportedReview
-                albumImage={albumImage}
-                albumName={albumName}
-                artistName={artistName}
-                rating={rating}
-                profileImage={profileImage}
-                year={year}
-                username={username}
-                ref={reviewRef}
-            />
+            <div className="absolute left-[-99999px]">
+                <ExportedReview
+                    albumImage={albumImage}
+                    albumName={albumName}
+                    artistName={artistName}
+                    rating={rating}
+                    profileImage={profileImage}
+                    year={year}
+                    username={username}
+                    ref={reviewRef}
+                />
+            </div>
         </Card>
     )
 }
