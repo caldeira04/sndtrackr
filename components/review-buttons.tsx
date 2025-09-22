@@ -1,18 +1,15 @@
 "use client"
-import { ShareIcon } from "lucide-react"
 import { Button } from "./ui/button"
 import { toast } from "sonner"
 import { deleteReview } from "@/app/actions/review"
 import { useRouter } from "next/navigation"
-import { RefObject, useState } from "react"
-import { ExportedReviewHandle } from "./exported-review"
+import { useState } from "react"
 
 interface ReviewButtonsProps {
     reviewId: string;
-    reviewRef?: RefObject<ExportedReviewHandle | null>;
 }
 
-export function ReviewButtons({ reviewId, reviewRef }: ReviewButtonsProps) {
+export function ReviewButtons({ reviewId }: ReviewButtonsProps) {
     const router = useRouter()
     const [isDeleting, setIsDeleting] = useState<boolean>(false)
 
@@ -45,15 +42,8 @@ export function ReviewButtons({ reviewId, reviewRef }: ReviewButtonsProps) {
         //     }
     }
 
-    function handleShare() {
-        reviewRef?.current?.exportImage()
-    }
-
     return (
-        <div className="flex gap-2 w-full justify-between">
-            <Button variant="secondary" onClick={handleShare}>
-                <ShareIcon />
-            </Button>
+        <div className="flex gap-2 w-full justify-end">
             <div className="flex gap-2 justify-end">
                 <Button variant="outline" onClick={handleEdit}>edit review</Button>
                 <Button variant="destructive" onClick={handleDelete}>

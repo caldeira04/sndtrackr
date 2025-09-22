@@ -8,8 +8,7 @@ import Image from 'next/image';
 import { StarIcon } from 'lucide-react';
 import { Button } from "./ui/button";
 import Link from "next/link";
-import { ExportedReview, ExportedReviewHandle } from "./exported-review";
-import { useRef } from "react";
+import { ExportedReview } from "./exported-review";
 import { ReviewButtons } from "./review-buttons";
 
 interface CardProps {
@@ -72,7 +71,6 @@ export function ReviewDetails({
     role,
     isSelf
 }: CardProps) {
-    const reviewRef = useRef<ExportedReviewHandle | null>(null)
 
     return (
         <Card className='min-w-full max-h-full bg-transparent border-0'>
@@ -114,25 +112,23 @@ export function ReviewDetails({
                 <p className="text-main whitespace-pre-wrap">{reviewText}</p>
                 {
                     isSelf && (
-                        <ReviewButtons
-                            reviewRef={reviewRef}
-                            reviewId={String(reviewId)}
-                        />
+                        <div className="flex w-full justify-between">
+                            <ExportedReview
+                                albumImage={albumImage}
+                                albumName={albumName}
+                                artistName={artistName}
+                                rating={rating}
+                                profileImage={profileImage}
+                                year={year}
+                                username={username}
+                            />
+                            <ReviewButtons
+                                reviewId={String(reviewId)}
+                            />
+                        </div>
                     )
                 }
             </CardContent>
-            <div className="absolute left-[-99999px]">
-                <ExportedReview
-                    albumImage={albumImage}
-                    albumName={albumName}
-                    artistName={artistName}
-                    rating={rating}
-                    profileImage={profileImage}
-                    year={year}
-                    username={username}
-                    ref={reviewRef}
-                />
-            </div>
         </Card>
     )
 }

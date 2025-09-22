@@ -1,7 +1,18 @@
 "use client"
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+} from "@/components/ui/dialog"
 import { toPng } from "html-to-image"
-import { StarIcon } from "lucide-react"
-import { forwardRef, useImperativeHandle, useRef } from "react"
+import { ShareIcon, StarIcon } from "lucide-react"
+import { useRef, useState } from "react"
+import { Button } from "./ui/button"
+import Image from "next/image"
 
 interface ExportedReviewProps {
     profileImage: string
@@ -13,68 +24,77 @@ interface ExportedReviewProps {
     year: number
 }
 
-export interface ExportedReviewHandle {
-    exportImage: () => void
-}
-
-export const ExportedReview = forwardRef<ExportedReviewHandle, ExportedReviewProps>((
-    { year, profileImage, rating, albumName, artistName, username, albumImage }: ExportedReviewProps, ref) => {
+export function ExportedReview({ year, profileImage, rating, albumName, artistName, username, albumImage }: ExportedReviewProps) {
     const containerRef = useRef<HTMLDivElement>(null)
+    const [src, setSrc] = useState("")
 
     const exportImage = async () => {
         if (!containerRef.current) return
 
         try {
             const dataUrl = await toPng(containerRef.current, { skipFonts: true })
-            const newTab = window.open()
+            setSrc(dataUrl)
 
-            if (newTab) {
-                newTab.document.write(`<img src="${dataUrl}" />`)
-            }
         } catch (err) {
             console.error(err)
         }
     }
 
-    useImperativeHandle(ref, () => ({
-        exportImage,
-    }))
-
     return (
-        <div ref={containerRef} className="bg-card flex flex-col items-center justify-center w-[540px] h-[880px] border-2">
-            <div className="flex flex-col items-center justify-center gap-6 w-full">
-                <div className="flex flex-col items-center font-bold gap-4">
-                    <img
-                        src={`/api/image-proxy?url=${encodeURIComponent(profileImage)}`}
+        <>
+            <div style={{ position: "absolute", left: "-9999px", top: "-9999px" }}>
+                <div ref={containerRef} className="bg-card py-[250px] px-[150px] justify-between flex flex-col items-center w-[1080px] h-[1920px]">
+                    <Image
+                        src={profileImage}
                         alt="profile image"
-                        crossOrigin="anonymous"
-                        className="rounded-full object-cover w-20 h-20"
+                        width={96}
+                        height={96}
+                        className="rounded-md object-cover w-42 h-42"
                     />
-                    <h2>{username}</h2>
+                    <Image
+                        src={albumImage}
+                        alt="album cover"
+                        width={540}
+                        height={540}
+                        className="rounded-md object-cover"
+                    />
+                    <h2 className={`text-center font-bold
+                        ${albumName.length < 25
+                            ? "text-7xl"
+                            : albumName.length < 35 ?
+                                "text-6xl"
+                                : "text-5xl"}
+                        `}>{albumName}</h2>
+                    <h2 className="text-center text-5xl">{artistName} ({year})</h2>
+                    <div className="flex items-center">
+                        {[...Array(5)].map((_, index) => (
+                            <StarIcon
+                                size={84}
+                                key={index}
+                                fill={rating <= index ? "#FFF" : "#0FF"}
+                                className={rating <= index ? "text-white" : "text-primary"}
+                            />
+                        ))}
+                    </div>
+                    <h1 className="text-primary font-bold text-4xl">sndtrackr</h1>
                 </div>
-                <img
-                    crossOrigin="anonymous"
-                    src={`/api/image-proxy?url=${encodeURIComponent(albumImage)}`}
-                    alt="album cover"
-                    width={(540 / 1.4)}
-                    height={0} />
-                <span className="font-bold text-center text-4xl">{albumName}</span>
-                <span className="text-2xl">{artistName} ({year})</span>
-                <div className="flex items-center">
-                    {[...Array(5)].map((_, index) => (
-                        <StarIcon
-                            size={48}
-                            key={index}
-                            fill={rating <= index ? "#FFF" : "#0FF"}
-                            className={rating <= index ? "text-white" : "text-primary"}
-                        />
-                    ))}
-                </div>
-                <h1 className="text-primary text-2xl">sndtrackr</h1>
             </div>
-        </div>
+            <Dialog>
+                <DialogTrigger asChild>
+                    <Button variant="secondary" onClick={exportImage}>
+                        <ShareIcon />
+                    </Button>
+                </DialogTrigger>
+                <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle>card exportado</DialogTitle>
+                        <DialogDescription>salve a imagem e compartilhe!</DialogDescription>
+                    </DialogHeader>
+                    {src &&
+                        <img src={src} alt="exported review" className="border-1" />
+                    }
+                </DialogContent>
+            </Dialog>
+        </>
     )
-
-})
-
-ExportedReview.displayName = "ExportedReview"
+}
