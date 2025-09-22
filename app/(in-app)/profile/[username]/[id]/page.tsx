@@ -1,7 +1,6 @@
 "use server"
 
 import { getReview } from "@/app/actions/review"
-import { ReviewButtons } from "@/components/review-buttons"
 import { ReviewDetails } from "@/components/review-details"
 import { Button } from "@/components/ui/button"
 import { decrypt } from "@/lib/session"
