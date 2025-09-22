@@ -1,5 +1,6 @@
 import ChangeLang from "@/components/change-lang";
 import Footer from "@/components/footer";
+import { version } from "@/lib/utils";
 
 export default function InAppLayout({ children }: Readonly<{ children: React.ReactNode }>) {
 
@@ -8,7 +9,7 @@ export default function InAppLayout({ children }: Readonly<{ children: React.Rea
             <header className="my-4 flex w-full justify-center items-center">
                 <div className="flex flex-col items-center self-center w-full">
                     <h1 className="text-4xl">sndtrackr</h1>
-                    <p className="text-center opacity-50">beta</p>
+                    <p className="text-center opacity-50">beta {version}</p>
                     <ChangeLang />
                 </div>
             </header>

@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { getTranslation } from "@/lib/i18n/server";
+import { version } from "@/lib/utils";
 
 export default function Home() {
     const t = getTranslation();
@@ -72,7 +73,7 @@ export default function Home() {
             {/* Footer */}
             <footer className="py-8 text-sm text-gray-500 flex flex-col items-center justify-center">
                 <div className="mb-2">
-                    beta {} — {" "}
+                    beta {version} — {" "}
                     <Link href="/" className="text-primary hover:text-accent-hover transition-colors duration-300">
                         sndtrackr.vercel.app
                     </Link>
