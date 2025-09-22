@@ -33,7 +33,12 @@ export function ExportedReview({ year, profileImage, rating, albumName, artistNa
         if (!containerRef.current) return
 
         try {
-            const dataUrl = await toPng(containerRef.current, { skipFonts: true })
+            const dataUrl = await toPng(containerRef.current, {
+                skipFonts: true,
+                style: {
+                    fontFamily: "sans-serif",
+                }
+            })
             setSrc(dataUrl)
 
         } catch (err) {
