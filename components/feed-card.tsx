@@ -57,18 +57,11 @@ export function FeedCard({ id, username, profileImage, role, rating, albumImage,
                                     }
                                     {username}
                                 </CardTitle>
-                                <CardDescription className='flex items-center pt-2'>
-                                    {[...Array(5)].map((_, index) => (
-                                        <StarIcon key={index}
-                                            size={20}
-                                            className={index < rating ? 'text-primary' : 'text-white'}
-                                            fill={index < rating ? '#0FF' : '#FFF'}
-                                        />
-                                    ))}
+                                <CardDescription className='text-xs'>
+                                    {timeAgo}
                                 </CardDescription>
                             </div>
                         </div>
-                        <p className='opacity-50 text-xs'>{timeAgo}</p>
                     </div>
                 </CardHeader>
                 <CardContent className='flex flex-col gap-4'>
@@ -76,24 +69,41 @@ export function FeedCard({ id, username, profileImage, role, rating, albumImage,
                         <Image
                             src={albumImage}
                             alt={albumName}
-                            width={64}
-                            height={64}
+                            width={128}
+                            height={128}
                         />
                         <div className='flex flex-col gap-2'>
-                            <span className='font-normal text-sm'>{albumName}</span>
-                            <span className='text-xs opacity-50'>
+                            <h2 className={`font-bold
+                        ${albumName.length < 25
+                                    ? "text-lg"
+                                    : albumName.length < 35 ?
+                                        ""
+                                        : "text-sm"}
+                        `}>{albumName}</h2>
+                            <span className='text-sm opacity-50'>
                                 {artistName} ({year})
                             </span>
                         </div>
                     </div>
-                    <div>
+                    <div className='flex flex-col gap-4 w-full'>
+                        <div className='flex items-center justify-center w-full'>
+                            {[...Array(5)].map((_, index) => (
+                                <StarIcon key={index}
+                                    size={25}
+                                    className={index < rating ? 'text-yellow-400' : 'text-white'}
+                                    fill={index < rating ? '#fcc800' : '#FFF'}
+                                />
+                            ))}
+                        </div>
                         {reviewText === "" ? (
                             <>
                             </>
                         ) : (
-                            <p className='text-primary text-4xl'>“</p>
+                            <div className='flex flex-col text-sm w-full'>
+                                <span className='text-primary text-4xl self-center'>“</span>
+                                <p className='text-white whitespace-pre-wrap'>{reviewText}</p>
+                            </div>
                         )}
-                        <p className='text-white whitespace-pre-wrap'>{reviewText}</p>
                     </div>
                 </CardContent>
             </Card>

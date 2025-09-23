@@ -94,14 +94,20 @@ export function ReviewDetails({
             </CardHeader>
             <CardContent className="flex flex-col gap-4">
                 <div className="flex flex-col gap-4 items-center justify-center">
-                    <h2 className="opacity-50">{artistName} ({year})</h2>
                     <Image
                         alt={`${albumName}'s cover art`}
                         src={albumImage}
-                        width={160}
-                        height={160}
+                        width={320}
+                        height={320}
                     />
-                    <h2>{albumName}</h2>
+                    <h2 className="opacity-50">{artistName} ({year})</h2>
+                    <h2 className={`font-bold text-center
+                        ${albumName.length < 25
+                            ? "text-2xl"
+                            : albumName.length < 35 ?
+                                "text-xl"
+                                : "text-lg"}
+                        `}>{albumName}</h2>
                     <Button variant="link">
                         <a
                             target="_blank"
@@ -110,12 +116,13 @@ export function ReviewDetails({
                             open on spotify
                         </a></Button>
                 </div>
-                <div className="flex gap-1 items-center justify-center">
+                <div className="flex items-center justify-center">
                     {[...Array(5)].map((_, index) => (
                         <StarIcon
                             key={index}
-                            fill={rating <= index ? "#FFF" : "#0FF"}
-                            className={rating <= index ? "text-white" : "text-primary"}
+                            size={32}
+                            fill={rating <= index ? "#FFF" : "#fcc800"}
+                            className={rating <= index ? "text-white" : "text-yellow-400"}
                         />
                     ))}
                 </div>

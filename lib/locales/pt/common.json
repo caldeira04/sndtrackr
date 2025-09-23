@@ -46,7 +46,7 @@
     },
     "explore": {
         "title": "buscar outros usuários",
-        "search": "pesquisar"
+        "search": "pesquisar por outros usuários"
     },
     "feed": {
         "title": "feed de atividade de amigos",
@@ -57,7 +57,7 @@
     },
     "log": {
         "title": "registre um novo álbum",
-        "search": "pesquisar",
+        "search": "pesquisar por álbuns",
         "successStart": "review para ",
         "successEnd": " foi criada com sucesso",
         "error": {

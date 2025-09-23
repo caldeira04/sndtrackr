@@ -162,8 +162,8 @@ export default function LogDialog({ album }: DialogProps) {
                                                         className="focus:outline-none"
                                                     >
                                                         <StarIcon
-                                                            className={`h-6 w-6 transition-colors ${isActive ? "text-primary" : ""}`}
-                                                            fill={isActive ? "#0FF" : "#FFF"}
+                                                            className={`h-6 w-6 transition-colors ${isActive ? "text-yellow-400" : ""}`}
+                                                            fill={isActive ? "#fcc800" : "#FFF"}
                                                         />
                                                     </button>
                                                 )

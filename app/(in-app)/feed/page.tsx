@@ -47,7 +47,7 @@ export default async function Feed() {
 
     return (
         <div className="w-full flex flex-col gap-4 pb-24">
-            <h2 className="text-primary" hidden>{t('feed.title')}</h2>
+            <h2 className="text-primary">{t('feed.title')}</h2>
             {reviews.map((review) => (
                 <FeedCard
                     key={String(review.id)}

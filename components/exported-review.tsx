@@ -48,7 +48,7 @@ export function ExportedReview({ year, profileImage, rating, albumName, artistNa
     return (
         <>
             <div style={{ position: "absolute", left: "-9999px", top: "-9999px", fontFamily: "Inter, sans-serif" }}>
-                <div ref={containerRef} className="bg-card py-[250px] px-[150px] justify-between flex flex-col items-center w-[1080px] h-[1920px]">
+                <div ref={containerRef} className="bg-card py-[250px] px-[150px] justify-between flex flex-col items-center w-[1080px] h-[1920px] border-x-2">
                     <Image
                         src={profileImage}
                         alt="profile image"
@@ -76,8 +76,8 @@ export function ExportedReview({ year, profileImage, rating, albumName, artistNa
                             <StarIcon
                                 size={84}
                                 key={index}
-                                fill={rating <= index ? "#FFF" : "#0FF"}
-                                className={rating <= index ? "text-white" : "text-primary"}
+                                fill={rating <= index ? "#FFF" : "#fcc800"}
+                                className={rating <= index ? "text-white" : "text-yellow-400"}
                             />
                         ))}
                     </div>
