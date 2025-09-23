@@ -166,6 +166,31 @@ export async function getReview(reviewId: string) {
 
 }
 
+export async function getReviewsForUser(userId: string) {
+    const reviews = await prisma.post.findMany({
+        where: {
+            userId
+        },
+        orderBy: {
+            createdAt: "desc"
+        },
+        include: {
+            user: {
+                select: {
+                    username: true,
+                    profileImage: true,
+                    role: true
+                }
+            }
+        }
+    })
+
+    return {
+        success: true,
+        data: reviews
+    }
+}
+
 export async function editReview(formData: FormData, reviewId: string) {
     const session = await getSession()
     if (!session) {

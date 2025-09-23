@@ -8,6 +8,7 @@ import { PrismaClient } from "@prisma/client"
 import { getSession } from "@/app/actions/session"
 import { getUser } from "@/app/actions/users"
 import { getTranslation } from "@/lib/i18n/server"
+import { getReviewsForUser } from "@/app/actions/review"
 
 
 const prisma = new PrismaClient()
@@ -44,25 +45,13 @@ export default async function Page(props: { params: Promise<{ username: string }
         .map(f => f.following)
         .filter((u): u is { id: string; username: string; profileImage: string | null } => !!u)
 
-    const reviews = await prisma.post.findMany({
-        where: {
-            userId: user.id
-        },
-        orderBy: {
-            createdAt: "desc"
-        },
-        take: 10,
-        include: {
-            user: {
-                select: {
-                    username: true,
-                    profileImage: true,
-                    role: true
-                }
-            }
-        }
+    const response = await getReviewsForUser(user.id)
 
-    })
+    if (!response.success) {
+        return <div>error fetching reviews</div>
+    }
+
+    const reviews = response.data
 
     const reviewAverage = reviews.reduce((acc, review) => acc + review.rating, 0) / reviews.length
 
