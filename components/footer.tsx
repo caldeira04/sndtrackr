@@ -16,30 +16,28 @@ export default async function Footer() {
     if (!unseenNotifications.success) return null;
 
     const items = [
-        { name: "/feed", icon: <GalleryVertical /> },
-        { name: "/explore", icon: <Compass /> },
-        { name: "/log", icon: <PlayButton /> },
-        { name: "/notifications", icon: <Bell /> },
-        { name: "/profile", icon: <User /> },
+        { href: "/feed", name: "feed", icon: <GalleryVertical /> },
+        { href: "/explore", name: "explore", icon: <Compass /> },
+        { href: "/log", name: "log", icon: <PlayButton /> },
+        { href: "/notifications", name: "notifications", icon: <Bell /> },
+        { href: "/profile", name: "profile", icon: <User /> },
     ]
 
     return (
         <footer className='text-[8pt] fixed bottom-0 left-0 w-full h-20 justify-center items-center' style={{ background: 'linear-gradient(180deg, #000 0%, #002F2F 100%)' }}>
             <div className='flex justify-between items-center h-full w-full mx-auto md:w-1/2 lg:w-1/2 xl:w-1/3'>
                 {items.map((item) => {
-                    const href = item.name
-
                     return (
-                        item.name === "log" ? (
-                            <Link key={item.name}
-                                href={href}
-                                className='w-20 h-20 rounded-full text-accent hover:opacity-80'
+                        item.name === "/log" ? (
+                            <Link key={item.href}
+                                href={item.href}
+                                className='rounded-full text-accent hover:opacity-80'
                             >
                                 <PlayButton />
                             </Link>
                         ) : item.name === "/notifications" ? (
-                            <Link key={item.name}
-                                href={href}
+                            <Link key={item.href}
+                                href={item.href}
                                 className='relative w-20 h-20 rounded-full text-main hover:opacity-80'
                             >
                                 <Button key={item.name}
@@ -55,8 +53,8 @@ export default async function Footer() {
                                 )}
                             </Link>
                         ) : (
-                            <Link key={item.name}
-                                href={href}
+                            <Link key={item.href}
+                                href={item.href}
                                 className='w-20 h-20 rounded-full text-main hover:opacity-80'
                             >
                                 <Button key={item.name}
