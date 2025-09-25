@@ -16,7 +16,6 @@ interface CardProps {
     message: string;
     username: string
     profileImage: string | null
-    role: string
 }
 
 export function NotificationCard({ type, username, profileImage }: CardProps) {

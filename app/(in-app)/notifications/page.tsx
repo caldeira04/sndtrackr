@@ -1,50 +1,59 @@
-"use server"
+"use client"
 
 import { getSession } from "@/app/actions/session"
 import { NotificationCard } from "@/components/notification-card"
 import { getNotifications, markNotificationsAsSeen } from "@/app/actions/notifications"
 import { getTranslation } from "@/lib/i18n/server"
+import { useEffect, useState } from "react"
 
 export interface Notification {
     id: number
     type: string
-    userId: number
+    userId: string
     seen: boolean
-    createdAt: string
+    createdAt: Date
     message: string
     fromUser: {
-        id: number
         username: string
-        profileImage: string
-    }
+        profileImage: string | null
+    } | null
 }
 
-export default async function Notifications() {
+export default function Notifications() {
     const t = getTranslation()
-    const session = await getSession()
-    const userId = session?.userId
+    const [notifications, setNotifications] = useState<Notification[]>()
 
-    if (!userId) {
-        return <div>{t('notifications.error.auth')}</div>
+    async function fetchNotifications() {
+        const session = await getSession()
+        const userId = session?.userId
+
+        if (!userId) {
+            return <div>{t('notifications.error.auth')}</div>
+        }
+        const res = await getNotifications()
+
+        if (!res.success) {
+            return <div>{t('notifications.error.fetch')}</div>
+        }
+
+        const notifications = res.data
+
+        if (!notifications) {
+            return <div>{t('notifications.empty')}</div>
+        }
+
+        await markNotificationsAsSeen()
+        setNotifications(notifications)
     }
-    const res = await getNotifications()
 
-    if (!res.success) {
-        return <div>{t('notifications.error.fetch')}</div>
-    }
-
-    const notifications = res.data
-
-    if (!notifications) {
-        return <div>{t('notifications.empty')}</div>
-    }
-
-    await markNotificationsAsSeen()
+    useEffect(() => {
+        fetchNotifications()
+    }, [])
 
     return (
         <div className="w-full flex flex-col gap-4 pb-24" >
             <h2 className="text-primary">{t('notifications.title')}</h2>
-            {notifications.map((notification) => (
+            {notifications?.map((notification) => (
                 <NotificationCard
                     key={notification.id}
                     type={notification.type}
@@ -54,7 +63,6 @@ export default async function Notifications() {
                     message={notification.message}
                     username={notification.fromUser!.username}
                     profileImage={notification.fromUser!.profileImage}
-                    role={notification.fromUser!.role}
                 />
             ))
             }
