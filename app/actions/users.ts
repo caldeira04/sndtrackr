@@ -5,6 +5,7 @@ import { getSession } from "./session"
 import { editSchema } from "@/lib/validations/user"
 import { v2 as cloudinary } from 'cloudinary'
 import { getTranslation } from "@/lib/i18n/server"
+import { success } from "zod"
 
 cloudinary.config({
     cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -250,5 +251,41 @@ export async function editUser(formData: FormData) {
                 "database": t('users.error.fetch')
             }
         }
+    }
+}
+
+export async function deleteUser(userId: string) {
+    const session = await getSession()
+    if (!session) {
+        return {
+            errors: {
+                "session": t('users.error.session')
+            }
+        }
+    }
+    if (session.role !== "admin") {
+        return {
+            errors: {
+                "session": t('users.error.session')
+            }
+        }
+    }
+
+    try {
+        const user = await prisma.user.delete({
+            where: {
+                id: userId
+            },
+            select: {
+                username: true
+            }
+        })
+
+        return {
+            success: true,
+            deletedUser: user.username
+        }
+    } catch (error) {
+        throw new Error("error while trying to delete user")
     }
 }

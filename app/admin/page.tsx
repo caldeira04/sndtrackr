@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/table"
 import { adminGetUsers } from "../actions/users"
 import { toast } from "sonner"
+import DeleteUserButton from "@/components/delete-user"
 
 export default async function Page() {
     const t = getTranslation()
@@ -67,10 +68,10 @@ export default async function Page() {
                             <TableCell>{user.role}</TableCell>
                             <TableCell>{new Date(user.createdAt).toLocaleDateString()}</TableCell>
                             <TableCell>{user._count.posts}</TableCell>
-                            <TableCell>
-                                <Button variant="default">
-                                    edit
-                                </Button>
+                            <TableCell className="flex gap-2 items-center">
+                                <DeleteUserButton
+                                    userId={user.id}
+                                />
                             </TableCell>
                         </TableRow>
                     ))}
