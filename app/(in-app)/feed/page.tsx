@@ -30,6 +30,8 @@ export default function Feed() {
         if (!res.success) {
             return <div>{t('feed.404')}</div>
         }
+
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const reviews: Review[] = res.data.map((review: any) => ({
             id: review.id,
             user: {
