@@ -55,3 +55,28 @@ export type SessionPayload = {
     expiresAt: Date
     role: string
 }
+
+export const passwordResetSchema = z.object({
+    username: z.string()
+        .min(3, { message: t('forms.usernameTooShort') })
+        .max(32, { message: t('forms.usernameTooLong') })
+        .trim(),
+    email: z.email({ message: t('forms.emailInvalid') })
+        .trim(),
+})
+
+export type PasswordResetSchema = z.infer<typeof passwordResetSchema>
+
+export const resetSchema = z.object({
+    password: z.string()
+        .min(8, { message: t('forms.passwordTooShort') })
+        .regex(/[a-zA-Z]/, { message: t('forms.passwordOneLetter') })
+        .regex(/[0-9]/, { message: t('forms.passwordOneNumber') })
+        .regex(/[^a-zA-Z0-9]/, { message: t('forms.passwordOneSpecial') }),
+    verifyPassword: z.string()
+}).refine((data) => data.password === data.verifyPassword, {
+    message: "as senhas são diferentes",
+    path: ["verifyPassword"]
+})
+
+export type ResetSchema = z.infer<typeof resetSchema>

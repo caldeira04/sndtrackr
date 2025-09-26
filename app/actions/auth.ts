@@ -1,10 +1,14 @@
 "use server"
 import bcrypt from "bcrypt"
-import { registerSchema, formState, loginSchema } from '@/lib/validations/auth'
+import { registerSchema, formState, loginSchema, passwordResetSchema } from '@/lib/validations/auth'
 import { PrismaClient } from "@prisma/client"
 import { v2 as cloudinary } from 'cloudinary'
 import { createSession } from "@/app/actions/session"
 import { getTranslation } from "@/lib/i18n/server"
+import { randomBytes } from "crypto"
+import { resend } from "@/lib/resend"
+import { ResetPasswordTemplate } from "@/components/email-template"
+import { safeParse } from "zod"
 
 const t = getTranslation()
 
@@ -126,4 +130,84 @@ export async function login(state: formState, formData: FormData) {
         success: true,
         data: user.username
     }
+}
+
+export async function resetPasswordEmail(state: formState, formData: FormData) {
+    const validatedFields = passwordResetSchema.safeParse({
+        username: formData.get('username'),
+        email: formData.get('email'),
+    })
+
+    if (!validatedFields.success) {
+        return {
+            errors: validatedFields.error.flatten().fieldErrors
+        }
+    }
+
+    const { username, email } = validatedFields.data
+
+    const user = await prisma.user.findUnique({
+        where: {
+            username,
+            email
+        }
+    })
+
+    if (!user) {
+        return {
+            errors: {
+                username: "não foi possível encontrar este usuário"
+            }
+        }
+    }
+
+    const token = randomBytes(32).toString("hex")
+    const expires = new Date(Date.now() + 1000 * 60 * 60)
+
+    const resetToken = await prisma.passwordResetTokens.create({
+        data: {
+            expires,
+            userId: user.id,
+            token,
+        }
+    })
+
+    if (!resetToken) {
+        return {
+            errors: {
+                resetToken: "ocorreu um erro ao processar sua solicitação, tente novamente mais tarde"
+            }
+        }
+    }
+
+    const resetUrl = `https://www.sndtrackr.app/reset-password?token=${token}`
+
+    await resend.emails.send({
+        from: 'sndtrackr <noreply@sndtrackr.app>',
+        to: [user.email],
+        subject: 'sndtrackr: redefinição de senha',
+        react: ResetPasswordTemplate({ username: user.username, resetUrl })
+    })
+
+    return {
+        success: true
+    }
+
+}
+
+export async function resetPassword(state: formState, data: FormData) {
+    const validatedFields = passwordResetSchema.safeParse({
+        password: data.get('password'),
+        verifyPassword: data.get('verifyPassword')
+    })
+
+    if (!validatedFields.success) {
+        return {
+            errors: {
+                password: "ocorreu um erro ao validar sua senha"
+            }
+        }
+    }
+
+
 }

@@ -7,6 +7,7 @@ import {
     DialogFooter,
     DialogHeader,
     DialogTitle,
+    DialogClose,
     DialogTrigger,
 } from "@/components/ui/dialog"
 import { getTranslation } from "@/lib/i18n/server";
@@ -22,7 +23,6 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form";
 import { Input } from "./ui/input";
-import { DialogClose } from "@radix-ui/react-dialog";
 import { toast } from "sonner";
 import { login, signup } from "@/app/actions/auth";
 import { registerSchema, loginSchema } from "@/lib/validations/auth";
@@ -30,6 +30,7 @@ import { editSchema } from "@/lib/validations/user";
 import { Textarea } from "./ui/textarea";
 import { editUser } from "@/app/actions/users";
 import { redirect } from "next/navigation";
+import PasswordReset from "./password-reset";
 
 
 export function RegisterDialog() {
@@ -244,16 +245,21 @@ export function LoginDialog() {
                                 </FormItem>
                             )}
                         />
-                        <DialogFooter>
-                            <DialogClose asChild>
-                                <Button variant="link">
-                                    {t('cancel')}
-                                </Button>
-                            </DialogClose>
-                            <Button type="submit" variant="default">
-                                {t('login.submit')}
-                            </Button>
-                        </DialogFooter>
+                        <div className="w-full flex gap-4 justify-between items-center">
+                            <PasswordReset />
+                            <DialogFooter>
+                                <div className="self-end">
+                                    <DialogClose asChild>
+                                        <Button variant="link">
+                                            {t('cancel')}
+                                        </Button>
+                                    </DialogClose>
+                                    <Button type="submit" variant="default">
+                                        {t('login.submit')}
+                                    </Button>
+                                </div>
+                            </DialogFooter>
+                        </div>
                     </form>
                 </Form>
             </DialogContent>
