@@ -61,6 +61,8 @@ export async function signup(state: formState, formData: FormData) {
         imageUrl = uploaded.url
     }
 
+    const role = "user"
+
     const data = await prisma.user.create({
         data: {
             username,
@@ -68,11 +70,16 @@ export async function signup(state: formState, formData: FormData) {
             email,
             password: hashedPassword,
             profileImage: imageUrl ?? "https://placehold.jp/150x150.png",
-            role: "user",
+            role
         },
     })
 
-    const role = "user"
+    await resend.emails.send({
+        to: ['jp.caldeira04@gmail.com'],
+        from: 'log <log@sndtrackr.app>',
+        subject: "novo usuário",
+        text: `novo usuário no aplicativo: ${username}`
+    })
 
     await createSession(String(data.id), username, role)
     return {
