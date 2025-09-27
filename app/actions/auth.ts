@@ -1,6 +1,6 @@
 "use server"
 import bcrypt from "bcrypt"
-import { registerSchema, formState, loginSchema, passwordResetSchema } from '@/lib/validations/auth'
+import { registerSchema, formState, loginSchema, passwordResetSchema, resetSchema } from '@/lib/validations/auth'
 import { PrismaClient } from "@prisma/client"
 import { v2 as cloudinary } from 'cloudinary'
 import { createSession } from "@/app/actions/session"
@@ -8,7 +8,6 @@ import { getTranslation } from "@/lib/i18n/server"
 import { randomBytes } from "crypto"
 import { resend } from "@/lib/resend"
 import { ResetPasswordTemplate } from "@/components/email-template"
-import { safeParse } from "zod"
 
 const t = getTranslation()
 
@@ -168,6 +167,7 @@ export async function resetPasswordEmail(state: formState, formData: FormData) {
         data: {
             expires,
             userId: user.id,
+            used: false,
             token,
         }
     })
@@ -195,8 +195,9 @@ export async function resetPasswordEmail(state: formState, formData: FormData) {
 
 }
 
-export async function resetPassword(state: formState, data: FormData) {
-    const validatedFields = passwordResetSchema.safeParse({
+export async function resetPassword(state: formState, data: FormData, token: string) {
+
+    const validatedFields = resetSchema.safeParse({
         password: data.get('password'),
         verifyPassword: data.get('verifyPassword')
     })
@@ -209,5 +210,48 @@ export async function resetPassword(state: formState, data: FormData) {
         }
     }
 
+    const { password } = validatedFields.data
+
+    const user = await prisma.passwordResetTokens.findUnique({
+        where: {
+            token,
+            used: false
+        },
+        select: {
+            userId: true,
+            used: true
+        }
+    })
+
+    if (!user) {
+        return {
+            errors: {
+                user: "não foi possível validar este token, tente novamente mais tarde"
+            }
+        }
+    }
+
+    if (user.used) {
+        return {
+            errors: {
+                user: "não foi possível validar este token, tente novamente mais tarde"
+            }
+        }
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10)
+
+    await prisma.user.update({
+        where: {
+            id: user.userId
+        },
+        data: {
+            password: hashedPassword
+        }
+    })
+
+    return {
+        success: true,
+    }
 
 }

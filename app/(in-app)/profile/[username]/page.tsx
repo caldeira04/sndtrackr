@@ -4,14 +4,10 @@ import { FollowDialog } from "@/components/profile/follow-dialog"
 import { Header } from "@/components/profile/header"
 import { Strip } from "@/components/profile/strip"
 import LogoutHeader from "@/components/header"
-import { PrismaClient } from "@prisma/client"
 import { getSession } from "@/app/actions/session"
 import { getUser } from "@/app/actions/users"
 import { getTranslation } from "@/lib/i18n/server"
 import { getReviewsForUser } from "@/app/actions/review"
-
-
-const prisma = new PrismaClient()
 
 export default async function Page(props: { params: Promise<{ username: string }> }) {
     const t = getTranslation()

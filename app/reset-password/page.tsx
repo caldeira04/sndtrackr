@@ -1,18 +1,20 @@
-"use client"
+"use server"
 import { PasswordReset } from "@/components/password-reset"
-import { redirect, useSearchParams } from "next/navigation"
+import { Loader2 } from "lucide-react"
+import { redirect } from "next/navigation"
+import { Suspense } from "react"
 
-export default function Page() {
-    const searchParams = useSearchParams()
-    const token = searchParams.get("token")
+export default async function Page({ searchParams }: { searchParams: Promise<{ token: string }> }) {
 
-    // if (!token) redirect("/")
+    const token = await searchParams
+
+    if (!token.token) redirect('/')
 
     return (
-        <div className="w-full h-screen m-auto flex items-center justify-center">
-            <PasswordReset
-                token={token ?? "a"}
-            />
-        </div>
+        <Suspense fallback={<Loader2 className="animate-spin" />}>
+            <div className="w-full h-screen m-auto flex items-center justify-center">
+                <PasswordReset token={token.token} />
+            </div>
+        </Suspense>
     )
 }

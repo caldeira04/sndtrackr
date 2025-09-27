@@ -92,6 +92,7 @@ model PasswordResetTokens {
     userId    String
     token     String   @unique
     user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+    used      Boolean  @default(false)
     expires   DateTime
     createdAt DateTime @default(now())
 }

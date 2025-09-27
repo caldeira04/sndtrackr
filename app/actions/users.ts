@@ -5,7 +5,6 @@ import { getSession } from "./session"
 import { editSchema } from "@/lib/validations/user"
 import { v2 as cloudinary } from 'cloudinary'
 import { getTranslation } from "@/lib/i18n/server"
-import { success } from "zod"
 
 cloudinary.config({
     cloud_name: process.env.CLOUDINARY_CLOUD_NAME,

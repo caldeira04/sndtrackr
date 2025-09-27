@@ -1,6 +1,5 @@
 import { getSession } from "@/app/actions/session"
 import { Button } from "@/components/ui/button"
-import { getTranslation } from "@/lib/i18n/server"
 import { ArrowLeft } from "lucide-react"
 import Link from "next/link"
 import { redirect } from "next/navigation"
@@ -18,7 +17,6 @@ import { toast } from "sonner"
 import DeleteUserButton from "@/components/delete-user"
 
 export default async function Page() {
-    const t = getTranslation()
     const cookie = await getSession()
 
     if (cookie?.role !== "admin") {

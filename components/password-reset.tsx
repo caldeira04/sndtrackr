@@ -4,7 +4,6 @@ import {
     Card,
     CardContent,
     CardDescription,
-    CardFooter,
     CardHeader,
     CardTitle,
 } from "@/components/ui/card"
@@ -31,9 +30,10 @@ import {
 import { Button } from "./ui/button";
 import { passwordResetSchema, PasswordResetSchema, resetSchema } from "@/lib/validations/auth";
 import { toast } from "sonner";
-import { resetPasswordEmail } from "@/app/actions/auth";
+import { resetPassword, resetPasswordEmail } from "@/app/actions/auth";
 import { getTranslation } from "@/lib/i18n/server";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
 export default function PasswordResetRequest() {
     const t = getTranslation()
@@ -45,6 +45,7 @@ export default function PasswordResetRequest() {
         }
     })
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     async function onSubmit(data: any) {
         const formData = new FormData()
         formData.append("username", data.username)
@@ -132,7 +133,30 @@ export function PasswordReset({ token }: PasswordResetProps) {
         }
     })
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     async function onSubmit(data: any) {
+        const formData = new FormData()
+
+        formData.append('password', data.password)
+        formData.append('verifyPassword', data.verifyPassword)
+
+        const res = await resetPassword(undefined, formData, token)
+
+        if (res.errors?.password) {
+            toast.error(res.errors.password)
+            return
+        }
+
+        if (res.errors?.user) {
+            toast.error(res.errors.user)
+            return
+        }
+
+        toast.success("senha redefinida com sucesso", {
+            description: "redirecionando para o login"
+        })
+        redirect('/register')
+
 
     }
 
