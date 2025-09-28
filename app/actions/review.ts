@@ -4,6 +4,8 @@ import { PrismaClient } from "@prisma/client"
 import { formSchema } from "@/lib/validations/review"
 import { getSession } from "./session"
 import { getTranslation } from "@/lib/i18n/server"
+import { resend } from "@/lib/resend"
+import { NewReviewTemplate } from "@/components/email-template"
 
 const prisma = new PrismaClient()
 const t = getTranslation()
@@ -83,6 +85,17 @@ export async function createReview(formData: FormData, body: any) {
             }
         }
     }
+
+    await resend.emails.send({
+        from: "log <log@sndtrackr.app>",
+        to: ["jp.caldeira04@gmail.com"],
+        subject: `${user.username} created a new review`,
+        react: NewReviewTemplate({
+            username: user.username,
+            rating: Number(rating),
+            reviewText: reviewText
+        })
+    })
 
     return {
         success: true,

@@ -12,4 +12,21 @@ export function ResetPasswordTemplate({ username, resetUrl }: PasswordResetTempl
             <p>a equipe sndtrackr agradece o contato!</p>
         </div>
     )
+
+}
+
+interface NewReviewTemplateProps {
+    username: string
+    reviewText?: string
+    rating: number
+}
+
+export function NewReviewTemplate({ username, reviewText, rating }: NewReviewTemplateProps) {
+    return (
+        <div>
+            <p>o usuário {username} criou uma review</p>
+            <p>rating da review: {rating}</p>
+            <p>texto da review: {reviewText}</p>
+        </div>
+    )
 }
