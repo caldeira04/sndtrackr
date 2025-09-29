@@ -86,17 +86,6 @@ export async function createReview(formData: FormData, body: any) {
         }
     }
 
-    await resend.emails.send({
-        from: "log <log@sndtrackr.app>",
-        to: ["jp.caldeira04@gmail.com"],
-        subject: `${user.username} created a new review`,
-        react: NewReviewTemplate({
-            username: user.username,
-            rating: Number(rating),
-            reviewText: reviewText
-        })
-    })
-
     return {
         success: true,
         data,
