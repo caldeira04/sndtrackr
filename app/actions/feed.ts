@@ -7,7 +7,7 @@ import { getTranslation } from "@/lib/i18n/server"
 const prisma = new PrismaClient()
 const t = getTranslation()
 
-export async function getFollowingFeed() {
+export async function getFollowingFeed(cursor?: number, limit = 20) {
     const session = await getSession()
     if (!session) {
         return {
@@ -48,8 +48,12 @@ export async function getFollowingFeed() {
             createdAt: true
         },
         orderBy: {
-            createdAt: "desc"
-        }
+            id: "desc"
+        },
+        take: limit,
+        skip: cursor ? 1 : 0,
+        ...(cursor && { cursor: { id: cursor } })
+
     })
 
     return {
