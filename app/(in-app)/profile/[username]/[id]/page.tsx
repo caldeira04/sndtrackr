@@ -24,14 +24,12 @@ export default async function Page(props: { params: Promise<{ username: string, 
 
     const { review, user } = res.data
 
-    const albumId = review.albumLink.split("/").splice(-1).toString()
-
     return (
         <div className="pb-24 w-full">
             <BackButton />
             <ReviewDetails
-                albumId={albumId}
                 reviewId={String(params.id)}
+                albumId={review.albumId}
                 albumLink={review.albumLink!}
                 albumImage={review.albumImage}
                 albumName={review.albumName}

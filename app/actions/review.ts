@@ -113,6 +113,7 @@ export async function getReview(reviewId: string) {
             select: {
                 id: true,
                 rating: true,
+                albumId: true,
                 albumLink: true,
                 albumImage: true,
                 albumName: true,
