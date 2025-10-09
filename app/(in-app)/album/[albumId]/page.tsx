@@ -24,9 +24,15 @@ export default async function Page(props: { params: Promise<{ albumId: string }>
         <div className="w-full flex flex-col gap-4 pb-24">
             <h2 className="text-primary">informações do álbum</h2>
             <div className="w-full flex flex-col items-center gap-4">
-                <div className="flex flex-col items-center gap-4 w-1/2">
+                <div className="flex flex-col items-center gap-4 w-full md:w-1/2 lg:w-1/2 xl:w-1/3 ">
                     <Image alt={`${album.name} cover art`} src={album.images[0].url} width={album.images[0].width} height={album.images[0].height} className="w-72 h-72" />
-                    <h2 className="font-bold text-2xl">{album.name}</h2>
+                    <h2 className={`font-bold text-center
+                        ${album.name.length < 25
+                            ? "text-2xl"
+                            : album.name.length < 35 ?
+                                "text-xl"
+                                : "text-lg"}
+                        `}>{album.name}</h2>
                     <h3 className="text-xl">{album.artists[0].name} ({album.release_date.split("-").at(0)})</h3>
                 </div>
                 <Link className="w-full text-center" href={album.url}>

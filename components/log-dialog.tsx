@@ -49,7 +49,6 @@ interface DialogProps {
 }
 
 export function AlbumCard({ album }: DialogProps) {
-
     return (
         <Link href={`/album/${album.id}`}>
             <Card className="min-w-full p-0 border-0 bg-secondary">
