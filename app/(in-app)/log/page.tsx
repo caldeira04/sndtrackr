@@ -1,6 +1,6 @@
 "use client"
 
-import LogDialog from "@/components/log-dialog"
+import { AlbumCard, LogDialog } from "@/components/log-dialog"
 import { Input } from "@/components/ui/input"
 import { useSpotifySearch } from "@/hooks/use-spotify-search"
 import { Loader2 } from "lucide-react"
@@ -38,7 +38,7 @@ export default function Log() {
 
             {loading && <div><Loader2 className="animate-spin" /></div>}
             {results?.map((album) => (
-                <LogDialog
+                <AlbumCard
                     key={album.id}
                     album={album}
                 />

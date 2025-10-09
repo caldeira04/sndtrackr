@@ -1,6 +1,7 @@
 "use server"
 
 import { getReview } from "@/app/actions/review"
+import BackButton from "@/components/back-button"
 import { ReviewDetails } from "@/components/review-details"
 import { Button } from "@/components/ui/button"
 import { decrypt } from "@/lib/session"
@@ -28,11 +29,7 @@ export default async function Page(props: { params: Promise<{ username: string, 
 
     return (
         <div className="pb-24 w-full">
-            <Link href={`/profile/${params.username}`}>
-                <Button variant="link">
-                    <ArrowLeft /> return to profile
-                </Button>
-            </Link>
+            <BackButton />
             <ReviewDetails
                 reviewId={String(params.id)}
                 albumLink={review.albumLink!}

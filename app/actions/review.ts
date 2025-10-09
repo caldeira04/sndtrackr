@@ -196,6 +196,41 @@ export async function getReviewsForUser(userId: string, cursor?: number, limit =
     }
 }
 
+export async function getReviewsForAlbum(albumId: string) {
+    const session = await getSession()
+
+    if (!session) {
+        return {
+            errors: {
+                "session": t('log-session-error')
+            }
+        }
+    }
+
+    const reviews = prisma.post.findMany({
+        where: {
+            albumId
+        },
+        orderBy: {
+            createdAt: "desc"
+        },
+        include: {
+            user: {
+                select: {
+                    username: true,
+                    profileImage: true,
+                    role: true
+                }
+            }
+        },
+    })
+
+    return {
+        success: true,
+        data: reviews
+    }
+}
+
 export async function editReview(formData: FormData, reviewId: string) {
     const session = await getSession()
     if (!session) {

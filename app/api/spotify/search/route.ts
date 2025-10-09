@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 let cachedToken: string | null = null
 let tokenExpiry = 0
 
-async function getToken() {
+export async function getToken() {
     const now = Date.now()
 
     if (cachedToken && now < tokenExpiry) {
