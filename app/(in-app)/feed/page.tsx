@@ -33,7 +33,7 @@ export default function Feed() {
 
         try {
 
-            const res = await getFollowingFeed(cursor)
+            const res = await getFollowingFeed()
             if (!res.success) {
                 return <div>{t('feed.404')}</div>
             }
@@ -56,17 +56,7 @@ export default function Feed() {
                 createdAt: review.createdAt
             }))
 
-            setReviews(prev => {
-                const ids = new Set(prev?.map(r => r.id))
-                const filtered = newReviews.filter(r => !ids.has(r.id))
-                return [...(prev ?? []), ...filtered]
-            })
-            const last = newReviews.at(-1)
-            if (last) {
-                setLastLoaded(last.id)
-            }
-            if (cursor) console.log("cursor enviado:", cursor)
-            console.log("último carregado:", newReviews[newReviews.length - 1]?.id)
+            setReviews(newReviews)
         } finally {
             setIsFetching(false)
         }
@@ -76,18 +66,6 @@ export default function Feed() {
     useEffect(() => {
         fetchPosts()
     }, [])
-
-    useEffect(() => {
-        function onScroll() {
-            if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 500) {
-                fetchPosts(lastLoaded) // pega os próximos
-            }
-        }
-        window.addEventListener("scroll", onScroll)
-        return () => window.removeEventListener("scroll", onScroll)
-    }, [lastLoaded])
-
-
 
     return (
         <div className="w-full flex flex-col gap-4 pb-24">
