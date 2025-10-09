@@ -1,5 +1,5 @@
 import { Album } from "../(in-app)/log/page"
-import { getToken } from "../api/spotify/search/route"
+import { getToken } from "./spotify-token"
 
 export async function fetchAlbum(query: string) {
 
