@@ -3,31 +3,12 @@ import { LogDialog } from "@/components/log-dialog"
 import { Album } from "../../log/page"
 import { fetchAlbum } from "@/app/actions/album"
 import { getReviewsForAlbum } from "@/app/actions/review"
-import {
-    Card,
-    CardAction,
-    CardContent,
-    CardDescription,
-    CardFooter,
-    CardHeader,
-    CardTitle,
-} from "@/components/ui/card"
 import Image from "next/image"
-import { getTranslation } from "@/lib/i18n/server"
 import { FeedCard } from "@/components/feed-card"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 
-interface Reviewimport {
-    username: string
-    profileImage: string
-    createdAt: string
-    rating: number
-    reviewText: string
-}
-
 export default async function Page(props: { params: Promise<{ albumId: string }> }) {
-    const t = getTranslation()
     const params = await props.params
     const album: Album = await fetchAlbum(params.albumId)
     const res = await getReviewsForAlbum(params.albumId)

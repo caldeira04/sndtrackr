@@ -4,8 +4,6 @@ import { PrismaClient } from "@prisma/client"
 import { formSchema } from "@/lib/validations/review"
 import { getSession } from "./session"
 import { getTranslation } from "@/lib/i18n/server"
-import { resend } from "@/lib/resend"
-import { NewReviewTemplate } from "@/components/email-template"
 
 const prisma = new PrismaClient()
 const t = getTranslation()

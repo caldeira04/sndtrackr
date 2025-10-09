@@ -24,17 +24,8 @@ import {
     CardHeader,
     CardTitle,
 } from "@/components/ui/card"
-import {
-    Dialog,
-    DialogContent,
-    DialogFooter,
-    DialogTitle,
-    DialogTrigger,
-} from "@/components/ui/dialog"
 import { Textarea } from "./ui/textarea"
 import { StarIcon } from "lucide-react"
-import { useState } from "react"
-import { Album } from "@/app/(in-app)/log/page"
 import { createReview } from "@/app/actions/review"
 import { useRouter } from "next/navigation"
 import { getTranslation } from "@/lib/i18n/server"
@@ -58,7 +49,6 @@ interface DialogProps {
 }
 
 export function AlbumCard({ album }: DialogProps) {
-    const t = getTranslation()
 
     return (
         <Link href={`/album/${album.id}`}>

@@ -3,11 +3,8 @@
 import { getReview } from "@/app/actions/review"
 import BackButton from "@/components/back-button"
 import { ReviewDetails } from "@/components/review-details"
-import { Button } from "@/components/ui/button"
 import { decrypt } from "@/lib/session"
-import { ArrowLeft } from "lucide-react"
 import { cookies } from "next/headers"
-import Link from "next/link"
 
 export default async function Page(props: { params: Promise<{ username: string, id: string }> }) {
     const params = await props.params;

@@ -1,6 +1,6 @@
 "use client"
 
-import { AlbumCard, LogDialog } from "@/components/log-dialog"
+import { AlbumCard } from "@/components/log-dialog"
 import { Input } from "@/components/ui/input"
 import { useSpotifySearch } from "@/hooks/use-spotify-search"
 import { Loader2 } from "lucide-react"
