@@ -12,6 +12,7 @@ import { ExportedReview } from "./exported-review";
 import { ReviewButtons } from "./review-buttons";
 
 interface CardProps {
+    albumId: string
     reviewId: string
     albumLink: string;
     albumImage: string;
@@ -61,6 +62,7 @@ function ProfileDetails({ username, profileImage, role, children }: ProfileProps
 }
 
 export function ReviewDetails({
+    albumId,
     reviewId,
     albumLink,
     albumImage,
@@ -111,10 +113,19 @@ export function ReviewDetails({
                     <Button variant="link">
                         <a
                             target="_blank"
+                            href={`/album/${albumId}#reviews`}
+                        >
+                            ver outros reviews
+                        </a>
+                    </Button>
+                    <Button variant="default">
+                        <a
+                            target="_blank"
                             href={albumLink}
                         >
-                            open on spotify
-                        </a></Button>
+                            abrir no spotify
+                        </a>
+                    </Button>
                 </div>
                 <div className="flex items-center justify-center">
                     {[...Array(5)].map((_, index) => (

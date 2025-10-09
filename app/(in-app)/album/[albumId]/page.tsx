@@ -40,7 +40,7 @@ export default async function Page(props: { params: Promise<{ albumId: string }>
                 </Link>
                 <LogDialog album={album} />
             </div>
-            <h2 className="text-primary">reviews de outros usuários</h2>
+            <h2 id="reviews" className="text-primary">reviews de outros usuários</h2>
             <div className="flex flex-col gap-4">
                 {reviews && reviews.map((r) => (
                     <FeedCard

@@ -120,7 +120,7 @@ export function LogDialog({ album }: DialogProps) {
 
     return (
         <Form {...form}>
-            <form onSubmit={form.handleSubmit(handleReview)} className="space-y-4 w-1/2">
+            <form onSubmit={form.handleSubmit(handleReview)} className="space-y-4 w-full md:w-1/2 lg:w-1/2 xl:w-1/3">
                 <FormField
                     control={form.control}
                     name="rating"
@@ -151,7 +151,6 @@ export function LogDialog({ album }: DialogProps) {
                                             </button>
                                         )
                                     })}
-
                                 </RadioGroup>
                             </FormControl>
                             <FormMessage />
