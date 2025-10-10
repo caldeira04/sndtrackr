@@ -4,6 +4,8 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { getTranslation } from "@/lib/i18n/server";
+import { SpeedInsights } from "@vercel/speed-insights/next"
+import { Analytics } from "@vercel/analytics/next"
 
 const inter = Inter({ subsets: ["latin"] });
 const t = getTranslation();
@@ -33,7 +35,10 @@ export default function RootLayout({
                 >
                     <Toaster />
                     {children}
+                    <SpeedInsights />
+                    <Analytics />
                 </ThemeProvider>
+
             </body>
         </html >
     );
