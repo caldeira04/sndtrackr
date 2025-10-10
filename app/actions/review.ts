@@ -167,7 +167,7 @@ export async function getReview(reviewId: string) {
 
 }
 
-export async function getReviewsForUser(userId: string, cursor?: number, limit = 20) {
+export async function getReviewsForUser(userId: string) {
     const reviews = await prisma.post.findMany({
         where: {
             userId
@@ -184,9 +184,6 @@ export async function getReviewsForUser(userId: string, cursor?: number, limit =
                 }
             }
         },
-        take: limit,
-        skip: cursor ? 1 : 0,
-        ...(cursor && { cursor: { id: cursor } })
     })
 
     return {
