@@ -203,7 +203,7 @@ export async function editUser(formData: FormData) {
 
     const { actualName, profileImage, bio } = validatedFields.data
 
-    let imageUrl: string | null = null
+    let imageUrl: string | undefined = undefined
 
     if (profileImage) {
         const bytes = await profileImage.arrayBuffer()
@@ -235,7 +235,7 @@ export async function editUser(formData: FormData) {
             },
             data: {
                 actualName,
-                profileImage: imageUrl ?? "https://placehold.jp/150x150.png",
+                profileImage: imageUrl,
                 bio
             }
         })

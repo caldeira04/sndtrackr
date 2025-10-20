@@ -282,7 +282,6 @@ export function EditDialog({
         resolver: zodResolver(editSchema),
         defaultValues: {
             actualName: actualName || "",
-            profileImage: undefined,
             bio: bio || ""
         }
     })
