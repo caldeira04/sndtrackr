@@ -8,6 +8,13 @@ interface User {
     profileImage: string
 }
 
+type SearchUser = {
+    id: string
+    username: string
+    actualName?: string | null
+    profileImage: string | null
+}
+
 const cache = new Map<string, User[]>()
 
 export function useUserSearch(query: string) {
@@ -33,11 +40,11 @@ export function useUserSearch(query: string) {
                     setResults([])
                     return
                 }
-                const users: User[] = res.data.map((user: any) => ({
+                const users: User[] = res.data.map((user: SearchUser) => ({
                     id: user.id,
                     username: user.username,
-                    actualName: user.actualName,
-                    profileImage: user.profileImage
+                    actualName: user.actualName ?? user.username,
+                    profileImage: user.profileImage ?? "https://placehold.jp/150x150.png"
                 }))
                 cache.set(query, users)
                 setResults(users)

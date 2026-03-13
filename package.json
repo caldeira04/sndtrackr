@@ -2,11 +2,28 @@
   "name": "sndtrackr",
   "version": "0.1.0",
   "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "dev": "next dev --turbopack",
-    "build": "next build --turbopack",
-    "start": "next start",
-    "lint": "eslint"
+    "dev": "npm run dev:legacy",
+    "dev:legacy": "next dev --turbopack",
+    "dev:rewrite": "bash ./scripts/dev-rewrite.sh",
+    "dev:api": "bun run --cwd apps/api dev",
+    "dev:web": "bun run --cwd apps/web dev",
+    "build": "npm run build:legacy",
+    "build:legacy": "next build --turbopack",
+    "build:api": "bun run --cwd apps/api build",
+    "build:web": "bun run --cwd apps/web build",
+    "start": "npm run start:legacy",
+    "start:legacy": "next start",
+    "start:api": "bun run --cwd apps/api start",
+    "lint": "eslint",
+    "typecheck": "npm run typecheck:api && npm run typecheck:web && npm run typecheck:contracts",
+    "typecheck:api": "bun run --cwd apps/api typecheck",
+    "typecheck:web": "bun run --cwd apps/web typecheck",
+    "typecheck:contracts": "bun run --cwd packages/contracts typecheck"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.1",

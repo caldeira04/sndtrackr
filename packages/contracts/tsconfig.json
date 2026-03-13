@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@sndtrackr/contracts": ["./src/index.ts"],
+      "@sndtrackr/contracts/*": ["./src/*"]
+    }
+  },
+  "include": ["src/**/*.ts"]
+}

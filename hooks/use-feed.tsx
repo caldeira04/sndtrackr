@@ -1,8 +1,25 @@
-import { Review } from "@/app/(in-app)/feed/page"
+import type { Review } from "@/app/(in-app)/feed/page"
 import { getFollowingFeed } from "@/app/actions/feed"
 import { useState, useEffect } from "react"
 
 const cache = new Map<string, Review[]>()
+
+type FeedReview = {
+    id: number
+    userId: string
+    user: {
+        username: string
+        profileImage: string | null
+        role: string
+    }
+    rating: number
+    albumImage: string
+    albumName: string
+    artistName: string
+    year: number
+    reviewText: string | null
+    createdAt: Date
+}
 
 export function useFeed(query: string) {
     const [results, setResults] = useState<Review[]>([])
@@ -27,12 +44,12 @@ export function useFeed(query: string) {
                     setResults([])
                     return
                 }
-                const reviews: Review[] = res.data.map((review: any) => ({
+                const reviews: Review[] = res.data.map((review: FeedReview) => ({
                     id: review.id,
                     user: {
                         id: review.userId,
                         username: review.user.username,
-                        profileImage: review.user.profileImage,
+                        profileImage: review.user.profileImage ?? "https://placehold.jp/150x150.png",
                         role: review.user.role
                     },
                     rating: review.rating,
@@ -40,7 +57,7 @@ export function useFeed(query: string) {
                     albumName: review.albumName,
                     artistName: review.artistName,
                     year: review.year,
-                    reviewText: review.reviewText,
+                    reviewText: review.reviewText ?? "",
                     createdAt: review.createdAt
                 }))
                 cache.set(query, reviews)

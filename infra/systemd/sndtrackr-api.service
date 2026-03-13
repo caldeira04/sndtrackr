@@ -1,0 +1,18 @@
+[Unit]
+Description=sndtrackr API (Bun + Elysia)
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=sndtrackr
+WorkingDirectory=/opt/sndtrackr
+EnvironmentFile=/opt/sndtrackr/.env
+ExecStart=/opt/sndtrackr/bin/sndtrackr-api
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

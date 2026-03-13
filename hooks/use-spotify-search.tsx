@@ -16,11 +16,26 @@ interface Album {
     url: string
 }
 
-function mapSpotifyAlbum(item: any): Album {
+type SpotifyAlbum = {
+    id: string
+    name: string
+    artists: { name: string }[]
+    release_date: string
+    images: {
+        height: number
+        url: string
+        width: number
+    }[]
+    external_urls: {
+        spotify: string
+    }
+}
+
+function mapSpotifyAlbum(item: SpotifyAlbum): Album {
     return {
         id: item.id,
         name: item.name,
-        artists: item.artists.map((artist: any) => ({ name: artist.name })),
+        artists: item.artists.map((artist) => ({ name: artist.name })),
         release_date: item.release_date,
         images: item.images,
         url: item.external_urls.spotify
@@ -48,7 +63,7 @@ export function useSpotifySearch(query: string) {
 
             try {
                 const res = await fetch(`/api/spotify/search?q=${encodeURIComponent(query)}`)
-                const data = await res.json()
+                const data: SpotifyAlbum[] = await res.json()
                 const albums: Album[] = data.map(mapSpotifyAlbum)
                 cache.set(query, albums)
                 setResults(albums)

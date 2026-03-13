@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# sndtrackr
 
-## Getting Started
+Monorepo migration in progress:
 
-First, run the development server:
+- Legacy app: Next.js (root `app/`)
+- Rewrite app: Bun + Elysia API (`apps/api`) and Vite React web (`apps/web`)
+
+## Bun-first setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Development
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Rewrite stack (recommended)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Runs web and API together with dev defaults:
 
-## Learn More
+```bash
+bun run dev:rewrite
+```
 
-To learn more about Next.js, take a look at the following resources:
+- Web: `http://localhost:3000`
+- API: `http://localhost:3001`
+- In development, API non-`/api/*` requests redirect to web dev server.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Optional env overrides before starting:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+export APP_ORIGIN="http://localhost:3000"
+export API_ORIGIN="http://localhost:3001"
+export SESSION_SECRET="replace-with-32+-chars"
+export DATABASE_URL="postgres://postgres:postgres@localhost:5432/sndtrackr"
+bun run dev:rewrite
+```
 
-## Deploy on Vercel
+### Legacy app
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+bun run dev:legacy
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Useful commands
+
+```bash
+bun run lint
+bun run typecheck
+bun run build:web
+bun run build:api
+```
+
+## Notes
+
+- Use `bun run --cwd <path> <script>` for workspace scripts (for example: `bun run --cwd apps/api dev`).

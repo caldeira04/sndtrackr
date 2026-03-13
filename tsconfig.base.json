@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "esModuleInterop": true,
+    "baseUrl": ".",
+    "paths": {
+      "@sndtrackr/contracts": ["packages/contracts/src/index.ts"],
+      "@sndtrackr/contracts/*": ["packages/contracts/src/*"],
+      "@sndtrackr/config": ["packages/config/src/index.ts"],
+      "@sndtrackr/config/*": ["packages/config/src/*"],
+      "@sndtrackr/auth": ["packages/auth/src/index.ts"],
+      "@sndtrackr/auth/*": ["packages/auth/src/*"],
+      "@sndtrackr/db": ["packages/db/src/index.ts"],
+      "@sndtrackr/db/*": ["packages/db/src/*"]
+    }
+  }
+}

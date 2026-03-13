@@ -1,0 +1,74 @@
+:root {
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  color: #f4f8ff;
+  background: radial-gradient(circle at 15% 20%, #2f7ea8 0, transparent 45%),
+    radial-gradient(circle at 75% 10%, #136f63 0, transparent 35%),
+    linear-gradient(135deg, #0f172a, #111827 55%, #1f2937);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.hero,
+.panel {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(6px);
+  padding: 1rem 1.2rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #67e8f9;
+  font-size: 0.75rem;
+}
+
+h1,
+h2 {
+  margin: 0 0 0.6rem;
+}
+
+p {
+  margin: 0.2rem 0;
+  line-height: 1.45;
+}
+
+ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+code {
+  font-family: "IBM Plex Mono", "Cascadia Code", monospace;
+  font-size: 0.82rem;
+  color: #67e8f9;
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    padding-top: 1.4rem;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+  }
+}

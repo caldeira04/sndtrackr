@@ -1,0 +1,15 @@
+[Unit]
+Description=PostgreSQL local database
+After=network.target
+
+[Service]
+Type=notify
+User=postgres
+ExecStart=/usr/lib/postgresql/16/bin/postgres -D /var/lib/postgresql/16/main -c listen_addresses=127.0.0.1
+ExecReload=/bin/kill -HUP $MAINPID
+KillMode=mixed
+KillSignal=SIGINT
+TimeoutSec=0
+
+[Install]
+WantedBy=multi-user.target
